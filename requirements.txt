@@ -1,0 +1,10 @@
+streamlit>=1.50,<1.69
+pandas
+numpy
+scikit-learn
+pypdf
+
+plotly
+Pillow
+reportlab
+graphviz

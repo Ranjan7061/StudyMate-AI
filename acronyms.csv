@@ -1,0 +1,154 @@
+acronym,full_form,subject
+AI,Artificial Intelligence,AI
+ML,Machine Learning,AI
+DL,Deep Learning,AI
+NLP,Natural Language Processing,AI
+LLM,Large Language Model,AI
+ANN,Artificial Neural Network,AI
+CNN,Convolutional Neural Network,AI
+RNN,Recurrent Neural Network,AI
+GAN,Generative Adversarial Network,AI
+LSTM,Long Short-Term Memory,AI
+RAG,Retrieval-Augmented Generation,AI
+OCR,Optical Character Recognition,AI
+TFIDF,Term Frequency-Inverse Document Frequency,AI
+SVM,Support Vector Machine,Machine Learning
+KNN,K-Nearest Neighbors,Machine Learning
+PCA,Principal Component Analysis,Machine Learning
+MAE,Mean Absolute Error,Machine Learning
+MSE,Mean Squared Error,Machine Learning
+RMSE,Root Mean Squared Error,Machine Learning
+EDA,Exploratory Data Analysis,Data Science
+DBMS,Database Management System,DBMS
+RDBMS,Relational Database Management System,DBMS
+SQL,Structured Query Language,DBMS
+DDL,Data Definition Language,DBMS
+DML,Data Manipulation Language,DBMS
+DCL,Data Control Language,DBMS
+TCL,Transaction Control Language,DBMS
+DQL,Data Query Language,DBMS
+CRUD,"Create, Read, Update, Delete",DBMS
+ACID,"Atomicity, Consistency, Isolation, Durability",DBMS
+OLAP,Online Analytical Processing,Data Mining
+OLTP,Online Transaction Processing,DBMS
+ER,Entity-Relationship,DBMS
+ERD,Entity-Relationship Diagram,DBMS
+KDD,Knowledge Discovery in Databases,Data Mining
+ETL,"Extract, Transform, Load",Data Mining
+ELT,"Extract, Load, Transform",Data Mining
+DW,Data Warehouse,Data Mining
+PK,Primary Key,DBMS
+FK,Foreign Key,DBMS
+BCNF,Boyce-Codd Normal Form,DBMS
+CPU,Central Processing Unit,Computer Organization
+GPU,Graphics Processing Unit,Computer Organization
+ALU,Arithmetic Logic Unit,Computer Organization
+CU,Control Unit,Computer Organization
+RAM,Random Access Memory,Computer Organization
+ROM,Read-Only Memory,Computer Organization
+EPROM,Erasable Programmable Read-Only Memory,Computer Organization
+EEPROM,Electrically Erasable Programmable Read-Only Memory,Computer Organization
+SRAM,Static Random Access Memory,Computer Organization
+DRAM,Dynamic Random Access Memory,Computer Organization
+SSD,Solid-State Drive,Computer Organization
+HDD,Hard Disk Drive,Computer Organization
+USB,Universal Serial Bus,Computer Organization
+BIOS,Basic Input/Output System,Computer Organization
+UEFI,Unified Extensible Firmware Interface,Computer Organization
+RISC,Reduced Instruction Set Computer,Computer Organization
+CISC,Complex Instruction Set Computer,Computer Organization
+DMA,Direct Memory Access,Computer Organization
+OS,Operating System,Operating Systems
+GUI,Graphical User Interface,Operating Systems
+CLI,Command-Line Interface,Operating Systems
+FIFO,First In First Out,Data Structures
+LIFO,Last In First Out,Data Structures
+FCFS,First-Come First-Served,Operating Systems
+SJF,Shortest Job First,Operating Systems
+LRU,Least Recently Used,Operating Systems
+PCB,Process Control Block,Operating Systems
+IPC,Interprocess Communication,Operating Systems
+VM,Virtual Machine,Cloud
+LAN,Local Area Network,Networking
+WAN,Wide Area Network,Networking
+MAN,Metropolitan Area Network,Networking
+PAN,Personal Area Network,Networking
+WLAN,Wireless Local Area Network,Networking
+IP,Internet Protocol,Networking
+TCP,Transmission Control Protocol,Networking
+UDP,User Datagram Protocol,Networking
+HTTP,Hypertext Transfer Protocol,Networking
+HTTPS,Hypertext Transfer Protocol Secure,Networking
+FTP,File Transfer Protocol,Networking
+SFTP,SSH File Transfer Protocol,Networking
+SMTP,Simple Mail Transfer Protocol,Networking
+POP3,Post Office Protocol Version 3,Networking
+IMAP,Internet Message Access Protocol,Networking
+DNS,Domain Name System,Networking
+DHCP,Dynamic Host Configuration Protocol,Networking
+ARP,Address Resolution Protocol,Networking
+ICMP,Internet Control Message Protocol,Networking
+MAC,Media Access Control,Networking
+NIC,Network Interface Card,Networking
+NAT,Network Address Translation,Networking
+VPN,Virtual Private Network,Networking
+OSI,Open Systems Interconnection,Networking
+ISP,Internet Service Provider,Networking
+URL,Uniform Resource Locator,Web Development
+URI,Uniform Resource Identifier,Web Development
+WWW,World Wide Web,Web Development
+HTML,Hypertext Markup Language,Web Development
+CSS,Cascading Style Sheets,Web Development
+XML,Extensible Markup Language,Web Development
+JSON,JavaScript Object Notation,Web Development
+AJAX,Asynchronous JavaScript and XML,Web Development
+DOM,Document Object Model,Web Development
+API,Application Programming Interface,Web Development
+REST,Representational State Transfer,Web Development
+SOAP,Simple Object Access Protocol,Web Development
+CORS,Cross-Origin Resource Sharing,Web Development
+MVC,Model-View-Controller,Software Engineering
+MVP,Minimum Viable Product,Software Engineering
+SDLC,Software Development Life Cycle,Software Engineering
+STLC,Software Testing Life Cycle,Software Engineering
+SRS,Software Requirements Specification,Software Engineering
+UML,Unified Modeling Language,Software Engineering
+OOP,Object-Oriented Programming,Java and OOP
+JVM,Java Virtual Machine,Java and OOP
+JDK,Java Development Kit,Java and OOP
+JRE,Java Runtime Environment,Java and OOP
+IDE,Integrated Development Environment,Software Engineering
+SDK,Software Development Kit,Software Engineering
+APK,Android Package Kit,Mobile App Development
+CSV,Comma-Separated Values,Data Science
+PDF,Portable Document Format,Data Science
+SVG,Scalable Vector Graphics,Computer Graphics
+PNG,Portable Network Graphics,Computer Graphics
+JPEG,Joint Photographic Experts Group,Computer Graphics
+GIF,Graphics Interchange Format,Computer Graphics
+RGB,"Red, Green, Blue",Computer Graphics
+AWS,Amazon Web Services,Cloud
+GCP,Google Cloud Platform,Cloud
+IOT,Internet of Things,Cloud
+SAAS,Software as a Service,Cloud
+PAAS,Platform as a Service,Cloud
+IAAS,Infrastructure as a Service,Cloud
+EC2,Elastic Compute Cloud,Cloud
+S3,Simple Storage Service,Cloud
+EBS,Elastic Block Store,Cloud
+RDS,Relational Database Service,Cloud
+IAM,Identity and Access Management,Cloud
+VPC,Virtual Private Cloud,Cloud
+CDN,Content Delivery Network,Cloud
+SLA,Service Level Agreement,Cloud
+TLS,Transport Layer Security,Cybersecurity
+SSL,Secure Sockets Layer,Cybersecurity
+AES,Advanced Encryption Standard,Cybersecurity
+SHA,Secure Hash Algorithm,Cybersecurity
+MFA,Multi-Factor Authentication,Cybersecurity
+OTP,One-Time Password,Cybersecurity
+IDS,Intrusion Detection System,Cybersecurity
+IPS,Intrusion Prevention System,Cybersecurity
+RBAC,Role-Based Access Control,Cybersecurity
+XSS,Cross-Site Scripting,Cybersecurity
+CSRF,Cross-Site Request Forgery,Cybersecurity

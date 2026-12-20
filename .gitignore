@@ -1,0 +1,15 @@
+.venv/
+venv/
+__pycache__/
+.env
+.streamlit/secrets.toml
+
+.studymate/
+.env
+*.sqlite3
+*.sqlite3-*
+*.db
+*.log
+.env.*
+*.zip
+.DS_Store
