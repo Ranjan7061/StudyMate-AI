@@ -9,7 +9,7 @@ A Python and Streamlit learning app that helps students practise coursework, und
 1. Open **Performance Predictor**. Change attendance or practice scores and compare the two model estimates. Review MAE, RMSE and R² in the evaluation section.
 2. Open **Case Practice → Data Mining**. Work through the grocery basket example to distinguish confidence from support.
 3. Take an **MCQ & Quiz** set. Retry missed questions and check the **Mistake Notebook** for corrected answers.
-4. Open **Visual binary search** on the dashboard. Explore how a sorted list is narrowed at each comparison.
+4. Open **Guided practice → Visual binary search** on the dashboard. Explore how a sorted list is narrowed at each comparison.
 
 ## How it works
 
@@ -46,6 +46,7 @@ The public entry point uses temporary guest sessions. Accounts, saved profiles, 
 ```bash
 python -m unittest
 python smoke_cloud.py
+python smoke_dashboard.py
 python smoke_test.py
 ```
 

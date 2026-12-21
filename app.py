@@ -20,6 +20,7 @@ import smart_calculator
 import local_tutor
 import learning
 import practice
+import dashboard as home
 from functools import lru_cache
 from contextlib import closing
 
@@ -1269,31 +1270,7 @@ def open_subject(st, subject):
 
 
 def sidebar(st, data):
-    if "navigation" not in st.session_state:
-        st.session_state["navigation"] = "Dashboard"
-
-    with st.sidebar:
-        st.markdown(
-            '<div class="sm-brand"><div class="sm-logo">S<span>.</span></div><div>'
-            '<div class="sm-brand-name">StudyMate<span> AI</span></div>'
-            '<div class="sm-brand-sub">Learning workspace</div></div></div>',
-            unsafe_allow_html=True,
-        )
-        current = st.session_state.navigation
-        st.button("Dashboard", icon=NAV_ICONS["Dashboard"], key="nav_Dashboard",
-                  type="primary" if current == "Dashboard" else "secondary",
-                  on_click=navigate, args=(st, "Dashboard"), width="stretch")
-        for group, names in NAV_GROUPS[1:]:
-            opened = current in names or (current == "Dashboard" and group in ("Study studio", "Learn"))
-            with st.expander(group, expanded=opened):
-                for name in names:
-                    st.button(NAV_LABELS.get(name, name), icon=NAV_ICONS[name],
-                              key=f"nav_{name}", type="primary" if current == name else "secondary",
-                              on_click=navigate, args=(st, name), width="stretch")
-        st.button("Account settings", icon=":material/settings:", key="quick_account_settings", on_click=navigate, args=(st, "Account & Settings"), width="stretch")
-        st.markdown('<div class="sm-sidebar-foot"><strong>StudyMate AI</strong><br>Python · NLP · Machine Learning</div>',
-                    unsafe_allow_html=True)
-    return st.session_state.navigation
+    return home.menu(st,sys.modules[__name__])
 
 
 def dashboard_summary(data, history, revised, mastered):
@@ -1324,32 +1301,14 @@ def weekly_quiz_activity(history, today=None):
 
 
 def dashboard(st, data):
-    """A compact workspace with direct learning actions and real progress."""
-    from html import escape
+    home.show(st,data,sys.modules[__name__])
 
-    history = st.session_state.get("quiz_history", [])
-    revised = st.session_state.get("revision_done", set())
-    mastered = st.session_state.get("flashcard_mastered", set())
-    concepts=concept_bank(data)
-    summary = dashboard_summary(concepts, history, revised, mastered)
-    saved = bool(st.session_state.get("profile_key"))
-    top, profile = st.columns([3.4, 1.15], vertical_alignment="center")
-    with top:
-        st.markdown(
-            f'<div class="hub-heading"><h1>StudyMate AI 2.1</h1>'
-            f'<p>{data["subject"].nunique()} subjects · {len(data):,} practice questions · {len(TOOLS)} learning tools</p></div>',
-            unsafe_allow_html=True)
-    with profile:
-        st.button("Preferences" if st.session_state.get("public_demo") else "My saved profile" if saved else "Sign in / save progress",
-                  icon=NAV_ICONS["Study Profile"], key="dashboard_profile",
-                  on_click=navigate, args=(st, "Account & Settings"), width="stretch")
 
-    search = st.text_input("Search study workspace", placeholder="Search any subject, topic or learning tool…",
-                           key="dashboard_search", label_visibility="collapsed")
+def workspace_search(st, data, search):
     if search.strip():
         term = search.strip()
         matching_tools = [(name, desc) for _, name, desc in TOOLS
-                          if term.casefold() in f"{name} {NAV_LABELS.get(name, name)} {desc}".casefold()]
+                          if (not st.session_state.public_demo or name not in home.PRIVATE) and term.casefold() in f"{name} {NAV_LABELS.get(name, name)} {desc}".casefold()]
         matching_topics = data[data["subject"].str.contains(term, case=False, regex=False) |
                                data["question"].str.contains(term, case=False, regex=False) |
                                data["answer"].str.contains(term, case=False, regex=False)]
@@ -1366,143 +1325,6 @@ def dashboard(st, data):
                               args=(st, row.subject))
             if not matching_tools and matching_topics.empty:
                 st.info("No results found. Try a subject or a shorter topic name.")
-
-    if summary["weak"]:
-        hero_title = "Review your weak topics"
-        hero_desc = f"{summary['weak']} topics need practice. Revisit your mistakes, then try a fresh quiz."
-        hero_action, hero_target = "Review missed questions", "Mistake Notebook"
-    elif history:
-        hero_title = "Continue where you left off"
-        hero_desc = "Practice another set of questions or revise a topic at your own pace."
-        hero_action, hero_target = "Start adaptive practice", "Adaptive AI Quiz"
-    else:
-        hero_title = "Can you solve a real-world problem?"
-        hero_desc = "Choose from 20 cases, check your reasoning and get a Hinglish hint if you need one."
-        hero_action, hero_target = "Start a case", "Case Practice"
-
-    learning.overview(st,sys.modules[__name__],history)
-    # Hero with a functional subject picker; both sections are meaningful actions.
-    with st.container(key="hub_start"):
-        hero, picker = st.columns([1.5, 1], gap="medium", vertical_alignment="center")
-        with hero:
-            st.markdown(f'<div class="hub-welcome"><h2>{escape(hero_title)}</h2>'
-                        f'<p>{escape(hero_desc)}</p></div>', unsafe_allow_html=True)
-            st.button(hero_action, type="primary", icon=":material/arrow_forward:",
-                      key="dashboard_hero_action", on_click=navigate, args=(st, hero_target))
-        with picker:
-            with st.container(key="hub_subject_picker"):
-                st.markdown('<div class="hub-picker-title">Choose your subject</div>', unsafe_allow_html=True)
-                selected = st.selectbox("Subject", list(data["subject"].unique()),
-                                        key="dashboard_subject", label_visibility="collapsed")
-                n = int((data["subject"] == selected).sum())
-                st.button(f"Open {selected} · {n:,} questions", key="dashboard_open_subject",
-                          icon=":material/menu_book:", on_click=open_subject, args=(st, selected), width="stretch")
-
-    # Four real performance metrics kept as a single balanced, easy-to-scan strip.
-    accuracy = "—" if summary["accuracy"] is None else f'{summary["accuracy"]}%'
-    cards = [
-        ("Practice question bank", f"{len(data):,}", f'{len(concepts):,} concepts + {len(data)-len(concepts):,} exercises', "blue"),
-        ("Quizzes completed", f"{len(history):,}", f'{summary["answered"]:,} answers submitted', "violet"),
-        ("Quiz accuracy", accuracy, f'{summary["correct"]:,} correct' if summary["answered"] else "No quiz taken yet", "teal"),
-        ("Topics revised", f'{summary["revised"]:,}', f'{len(concepts) - summary["revised"]:,} concepts left to revise', "sky"),
-    ]
-    html = '<div class="hub-stats">'
-    for label, value, detail, variant in cards:
-        html += (f'<div class="hub-stat {variant}"><span>{escape(label)}</span>'
-                 f'<strong>{escape(value)}</strong><small>{escape(detail)}</small></div>')
-    st.markdown(html + '</div>', unsafe_allow_html=True)
-
-    st.markdown('<div class="hub-section"><h2>Start learning</h2><p>Choose a tool for your next study task.</p></div>',
-                unsafe_allow_html=True)
-    # Core tasks above the fold, with descriptive labels and a consistent card grid.
-    actions = [
-        ("AI Chatbot", "Ask AI", "Ask a question and get an explanation from the study bank.", "Ask a question", "mint"),
-        ("Study Material", "Study material", "Browse notes, questions and answers across 20 subjects.", "Browse subjects", "sand"),
-        ("Adaptive AI Quiz", "Practice & revise", "Get questions based on your weak and untested topics.", "Practice adaptive quiz", "sage"),
-        ("Performance Predictor", "Score prediction", "Explore a practice-score estimate using sample study inputs.", "Calculate practice score", "teal"),
-    ]
-    for col, (name, title, description, button, color) in zip(st.columns(4, gap="small"), actions):
-        with col:
-            with st.container(border=True, key=f"hub_action_{color}"):
-                st.markdown(f'<div class="hub-action-copy {color}"><h3>{escape(title)}</h3>'
-                            f'<p>{escape(description)}</p></div>', unsafe_allow_html=True)
-                st.button(button, icon=NAV_ICONS[name], key=f"dash_quick_{name}",
-                          on_click=navigate, args=(st, name), width="stretch")
-
-    st.markdown('<div class="hub-section"><h2>Study lab & exam preparation</h2></div>', unsafe_allow_html=True)
-    for col, name, label in zip(st.columns(4), ["Voice Tutor", "Image to Answer", "Question Paper Generator", "Mock Test"], ["Voice tutor", "Photo to answer", "Make question paper", "Timed mock test"]):
-        col.button(label, key=f"lab_{name}", icon=NAV_ICONS[name], on_click=navigate, args=(st, name), width="stretch")
-    personal = studio.extra_state(st)
-    due = sum(item.get("due", "") <= datetime.now().date().isoformat() for item in personal["reviews"].values())
-    future = [e for e in personal["exams"] if e["date"] >= datetime.now().date().isoformat()]
-    first = min(future, key=lambda e: e["date"]) if future else None
-    with st.container(border=True):
-        cols = st.columns([2, 1, 1])
-        cols[0].write(f"Next exam: {first['subject']} · {first['date']}" if first else "No upcoming exam saved")
-        cols[1].write(f"Reviews due: {due}")
-        cols[2].button("Exam & revision", key="dash_exams", on_click=navigate, args=(st,"Exam & Revision"), width="stretch")
-
-    # Activity and learning progress use the same actual saved quiz and revision data.
-    st.markdown('<div class="hub-section"><h2>My learning progress</h2></div>', unsafe_allow_html=True)
-    activity, review = st.columns([1.25, 1], gap="medium")
-    weekly = weekly_quiz_activity(history)
-    high = max(1, max(count for _, count in weekly))
-    week_total = sum(count for _, count in weekly)
-    with activity:
-        with st.container(border=True, key="dashboard_activity"):
-            st.markdown('<div class="db-section-head"><h3>Questions practiced</h3><span>Last 7 days</span></div>', unsafe_allow_html=True)
-            st.markdown(f'<div class="db-activity-value">{week_total:,}<span>&nbsp;questions answered</span></div>',
-                        unsafe_allow_html=True)
-            if week_total:
-                bars = '<div class="db-bars" role="img" aria-label="Daily completed quiz questions for the last seven days">'
-                for day, count in weekly:
-                    bar_height = round(100 * count / high)
-                    bars += (f'<div class="db-bar-item" title="{day.isoformat()}: {count} completed questions">'
-                             f'<span class="db-bar-value">{count}</span><div class="db-bar-track">'
-                             f'<div style="height:{bar_height}%"></div></div>'
-                             f'<span class="db-bar-day">{day.strftime("%a")}</span></div>')
-                st.markdown(bars + '</div>', unsafe_allow_html=True)
-            else:
-                st.markdown('<div class="hub-empty-state"><strong>No study activity yet</strong>'
-                            '<p>Your completed quiz questions will appear here.</p></div>', unsafe_allow_html=True)
-            if history:
-                last = history[-1]
-                st.caption(f"Last quiz: {last['subject']} · {last['score']}/{last['total']} correct")
-            st.button("View my progress", icon=NAV_ICONS["Learning Analytics"],
-                      key="dashboard_analytics", on_click=navigate, args=(st, "Learning Analytics"), width="stretch")
-    with review:
-        with st.container(border=True, key="hub_revision"):
-            st.markdown('<div class="db-section-head"><h3>Revision & mistakes</h3></div>', unsafe_allow_html=True)
-            for label, value in [("Revised topics", summary["revised"]), ("Mastered flashcards", summary["mastered"])]:
-                st.markdown(f'<div class="hub-progress-text"><b>{escape(label)}</b><span>{value:,} / {len(concepts):,}</span></div>',
-                            unsafe_allow_html=True)
-                st.progress(min(1.0, value / max(1,len(concepts))))
-            st.button(f"Review mistakes ({summary['weak']})", icon=NAV_ICONS["Mistake Notebook"],
-                      key="dash_quick_Mistake Notebook", on_click=navigate, args=(st, "Mistake Notebook"), width="stretch")
-            a,b=st.columns(2)
-            a.button("Revision checklist", icon=NAV_ICONS["Revision Tracker"],
-                     key="hub_revision_open", on_click=navigate, args=(st, "Revision Tracker"), width="stretch")
-            b.button("Flashcards", icon=NAV_ICONS["Flashcards"],
-                     key="hub_flashcards", on_click=navigate, args=(st, "Flashcards"), width="stretch")
-
-    # Full tool directory stays accessible without showing seventeen repetitive cards at once.
-    st.markdown('<div class="hub-section"><h2>All learning tools</h2><p>Choose a category to explore the complete workspace.</p></div>',
-                unsafe_allow_html=True)
-    groups = NAV_GROUPS[1:]
-    tabs = st.tabs([group for group, _ in groups])
-    descriptions = {name: description for _, name, description in TOOLS}
-    for tab, (_, names) in zip(tabs, groups):
-        with tab:
-            for start in range(0, len(names), 3):
-                for col, name in zip(st.columns(3), names[start:start + 3]):
-                    with col:
-                        with st.container(border=True, key=f"dashboard_tool_{name.replace(' ', '_').replace('&', 'and')}"):
-                            st.markdown(f'<div class="db-tool"><h3>{escape(NAV_LABELS.get(name, name))}</h3>'
-                                        f'<p>{escape(descriptions.get(name, "Learn about StudyMate and its technology."))}</p></div>',
-                                        unsafe_allow_html=True)
-                            st.button(f"Open {NAV_LABELS.get(name, name)}", icon=NAV_ICONS[name],
-                                      key=f"open_{name}", on_click=navigate, args=(st, name), width="stretch")
-
 
 def chatbot(st, data):
     page_header(st, "AI Study Chatbot", "Ask a study question and get an answer from the study question bank.", "💬")
@@ -2479,10 +2301,11 @@ def main(public_demo=False):
         return
 
     concepts=concept_bank(data)
+    home.theme(st)
     page = sidebar(st, data)
     if st.session_state.get("progress_error"):
         st.warning(st.session_state.progress_error)
-    if public_demo:
+    if public_demo and page != "Dashboard":
         st.caption("StudyMate AI  •  Public demo  /  Progress lasts for this session. Use sample documents only.")
         if page in {"Admin Workspace","Feedback","Study Profile"}:
             st.info("This feature is available in the local edition. The public demo uses temporary guest sessions.")

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 370 208" fill="none">
+<defs>
+<linearGradient id="lid" x2="1" y2="1"><stop stop-color="#5551b6"/><stop offset="1" stop-color="#181b52"/></linearGradient>
+<linearGradient id="paper" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#d3d3ff"/></linearGradient>
+<linearGradient id="cover"><stop stop-color="#ffae62"/><stop offset="1" stop-color="#ffda85"/></linearGradient>
+<path id="spark" d="M0 -11 Q1 -1 9 0 Q1 1 0 11 Q-1 1 -9 0 Q-1 -1 0 -11"/>
+</defs>
+<circle cx="187" cy="115" r="98" fill="#fff" opacity=".09"/>
+<ellipse cx="186" cy="178" rx="117" ry="13" fill="#1d136b" opacity=".32"/>
+<g transform="rotate(5 185 146)">
+<path d="M91 140H275V176H91Q72 159 91 140" fill="#212460"/>
+<path d="M106 145H272Q264 158 272 170H106" fill="url(#paper)"/>
+<path d="M120 153H265M120 163H265" stroke="#bfbee4" stroke-width="2"/>
+<path d="M96 140V176M104 140V176" stroke="#8988ea" stroke-width="3"/>
+</g>
+<g transform="rotate(-5 180 130)">
+<path d="M103 112H273Q292 130 273 147H103" fill="url(#cover)"/>
+<path d="M105 117H253Q267 130 253 142H105Q112 130 105 117" fill="url(#paper)"/>
+<path d="M111 125H242M111 135H242" stroke="#d2c5cf" stroke-width="2"/>
+<path d="M143 123H160V155L151 148L143 155Z" fill="#f46778"/>
+</g>
+<g transform="rotate(4 180 98)">
+<rect x="82" y="86" width="177" height="31" rx="13" fill="#a39cff"/>
+<path d="M109 91H260Q253 101 260 112H109Q97 102 109 91" fill="url(#paper)"/>
+<path d="M115 99H254M115 105H254" stroke="#c5c4ed" stroke-width="2"/>
+</g>
+<g transform="rotate(-9 182 60)">
+<path d="M126 53V87Q183 117 239 87V53" fill="#161945"/>
+<path d="M126 53V83Q183 110 239 83V53" fill="url(#lid)"/>
+<path d="M78 51V58L182 95L289 58V51" fill="#191947"/>
+<path d="M78 51L182 15L289 51L182 88Z" fill="url(#lid)" stroke="#8c8cfe" stroke-width="1.5"/>
+<path d="M183 50L253 65V104" stroke="#ffce64" stroke-width="3" stroke-linejoin="round"/>
+<ellipse cx="182" cy="50" rx="8" ry="4" fill="#ffdf86"/>
+<path d="M253 100Q245 109 246 123H260Q261 109 253 100" fill="#ffba45"/><circle cx="253" cy="100" r="5" fill="#ffdf86"/>
+</g>
+<use href="#spark" x="61" y="97" fill="#ffde86"/><use href="#spark" x="304" y="52" fill="#fff"/><use href="#spark" x="318" y="134" fill="#ffde86"/>
+<path d="M36 153Q4 75 135 24M258 185Q360 175 326 76" stroke="#fff" stroke-dasharray="4 6" opacity=".42"/>
+<circle cx="89" cy="31" r="4" fill="#c5bfff"/><circle cx="299" cy="94" r="4" fill="#fff"/>
+</svg>

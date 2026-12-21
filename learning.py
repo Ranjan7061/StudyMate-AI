@@ -75,26 +75,6 @@ def streak(history,today=None):
         day-=timedelta(days=1)
     return n
 
-def overview(st,core,history):
-    extra=studio.extra_state(st)
-    done=extra["lab_done"]
-    with st.container(border=True):
-        left,right=st.columns([2,1])
-        with left:
-            st.markdown("**Your daily practice**")
-            today=sum(h["total"] for h in history if h["time"][:10]==date.today().isoformat())
-            st.progress(min(today/10,1.0),text=f"{today} / 10 quiz questions today · {streak(history)} day streak")
-            st.caption(f"{len(done)} of {len(LESSONS)} concept checks passed  ·  "+("Concept explorer" if len(done)>=5 else "Pass 5 checks to earn Concept explorer"))
-            solved=sum(v["passed"] for v in extra["case_progress"].values())
-            st.progress(solved/len(practice.CASES),text=f"{solved} of {len(practice.CASES)} real-world cases solved")
-        with right:
-            st.button("Case Practice",key="overview_case",on_click=core.navigate,args=(st,"Case Practice"),width="stretch")
-            def demo():
-                st.session_state.lab_target="Binary search"
-                core.navigate(st,"Concept Lab")
-            st.button("Visual binary search",key="overview_lab",on_click=demo,width="stretch")
-            st.button("Practice interviews",key="overview_job",on_click=core.navigate,args=(st,"Interview Studio"),width="stretch")
-
 def lab(st,data,core):
     core.page_header(st,"Concept Lab","Understand the rule, predict the result and check your reasoning.","")
     done=studio.extra_state(st)["lab_done"]

@@ -9,13 +9,13 @@
 
 ## Naya demo • Kirana Store aur quiz retry
 
-Dashboard par Start a case ya Case Practice kholo. Subject mein Data Mining select karo. Kirana baskets mein pehle 12% select karke Check answer dabao. Yeh support hai kyunki 12 bills mein dono items the aur total 100 bills the. Try again par 30% choose karo. Confidence ke liye 40 milk bills mein se 12 bills count honge. Ab PDF se revision notes dikhao.
+Dashboard par Try a real-world case ya Case Practice kholo. Subject mein Data Mining select karo. Kirana baskets mein pehle 12% select karke Check answer dabao. Yeh support hai kyunki 12 bills mein dono items the aur total 100 bills the. Try again par 30% choose karo. Confidence ke liye 40 milk bills mein se 12 bills count honge. Ab PDF se revision notes dikhao.
 
 MCQ & Quiz mein ek question galat karne par Schedule missed questions for tomorrow dabao. Retry only missed questions se usi question ko dobara solve karo. Mistake Notebook mein Corrected dikhega. Signed-in profile mein progress save hoti hai.
 
 ## 3-minute presentation
 
-**0:00–0:45 • Dashboard → Visual binary search**
+**0:00–0:45 • Dashboard → Guided practice → Visual binary search**
 
 Target 23 choose karo. Pehle middle value 11 hai. 23 bada hai, isliye left half aur 11 ko hata do. Comparison 2 pe 23 index 6 par milega. Phir 24 try karo. Search empty interval par rukti hai. Sorted input zaroori hai. Har step par bachi hui range lagbhag aadhi hoti hai, isliye time complexity O(log n) hai.
 

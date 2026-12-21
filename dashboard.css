@@ -1,0 +1,111 @@
+:root{--sm-bg:#f5f6fc;--sm-text:#17213e;--sm-border:#e3e6f0;--surface:#fff;--ink:#17213e;--muted:#616c86;--line:#e4e7f1;--violet:#664add;--wash:#efebff}
+[data-testid=stHeader]{background:var(--sm-bg)!important}
+[data-testid=stMain] .block-container{padding:4rem clamp(18px,3vw,52px) 2.5rem;max-width:1370px}
+[data-testid=stSidebar],[data-testid=stSidebar] [data-testid=stSidebarContent]{background:#111a36!important;border:none!important}
+[data-testid=stSidebar] [data-testid=stSidebarUserContent]{padding:0 18px 28px!important;overflow-x:hidden}
+[data-testid=stSidebar] [data-testid=stSidebarHeader]{height:48px;min-height:42px}
+.brand21{display:flex;align-items:center;gap:11px;font-size:23px;font-weight:760;letter-spacing:-.7px;color:white;padding:3px 6px 21px}
+.brand21 b{display:grid;place-items:center;color:white;background:linear-gradient(140deg,#a890ff,#6241e5);width:38px;height:38px;border-radius:12px;font-size:24px}
+.brand21 em{color:#b5a8ff;font-style:normal}
+.navlabel{color:#a6b3d6;font-weight:680;font-size:11px;letter-spacing:1.5px;padding:18px 12px 6px}
+[data-testid=stSidebar] [data-testid=stVerticalBlock]{gap:4px!important}
+[data-testid=stSidebar] .stButton>button,[data-testid=stSidebar] [data-testid=stExpander] summary{background:transparent!important;min-height:42px!important;border:none!important;border-radius:9px!important;padding:8px 12px!important}
+[data-testid=stSidebar] [data-testid=stExpander] details,[data-testid=stSidebar] [data-testid=stExpanderDetails]{background:transparent!important;border:none!important}
+[data-testid=stSidebar] .stButton>button * , [data-testid=stSidebar] [data-testid=stExpander] summary *{color:#dee5fb!important}
+[data-testid=stSidebar] .stButton>button p,[data-testid=stSidebar] [data-testid=stExpander] summary p{font-size:14px!important;font-weight:520!important}
+[data-testid=stSidebar] .stButton>button:hover,[data-testid=stSidebar] [data-testid=stExpander] summary:hover{background:#253159!important}
+[data-testid=stSidebar] .stButton>button[kind=primary]{background:#6550dc!important}
+[data-testid=stSidebar] .stButton>button[kind=primary] *{color:white!important}
+[data-testid=stSidebar] [data-testid=stExpanderDetails]{padding:0 0 0 12px!important}
+[data-testid=stSidebar] [data-testid=stCaptionContainer] p{color:#a9b7d6!important;padding:12px 6px;letter-spacing:0;font-size:12px!important}
+[data-testid=stMain] .stButton button[kind=primary],[data-testid=stMain] .stFormSubmitButton button[kind=primary]{background:#6548da!important;border-color:#6548da!important}
+[data-testid=stMain] .hub-page-heading h1{color:var(--ink)!important}
+[data-testid=stMain] .hub-page-heading p{color:var(--muted)!important}
+[data-testid=stMain]:has(.st-key-homeheader) [data-testid=stButton] button[kind=secondary]{background:var(--surface)!important;border:1px solid var(--line)!important}
+[data-testid=stMain]:has(.st-key-homeheader) [data-testid=stButton] button[kind=secondary] *{color:var(--ink)!important}
+[data-testid=stMain]:has(.st-key-homeheader) [data-testid=stButton] button[kind=secondary]:hover{border-color:#9684f4!important;box-shadow:0 4px 12px #3623ac12}
+[data-testid=stMain] h1.home21{color:var(--ink)!important;font-size:28px!important;letter-spacing:-1px;padding:0!important;margin:0}
+.st-key-homeheader [data-baseweb=input]{border:1px solid var(--line)!important;border-radius:12px!important}
+.st-key-homeheader input::placeholder{color:#75819c!important}
+.st-key-home_theme button{width:44px!important;float:right}
+.st-key-welcome21{background:url("data:image/svg+xml;base64,STUDY_ART") right 5% center/auto 100% no-repeat,linear-gradient(111deg,#4733b9,#7151e6 68%,#9077fa)!important;border-radius:20px!important;padding:23px 30px!important;gap:14px!important;box-shadow:0 5px 14px #5643bc20}
+.welcome-copy{color:#fff;max-width:64%}
+.welcome-copy div{font-size:11px;letter-spacing:1.7px;font-weight:680;color:#e0dcff}
+.welcome-copy strong{display:block;font-size:clamp(26px,2.5vw,38px);letter-spacing:-1px;line-height:1.2;margin:7px 0}
+.welcome-copy span{font-size:15px;color:#f1efff}
+[data-testid=stMain]:has(.st-key-homeheader) .st-key-welcome21 [data-testid=stButton] button[kind=secondary]{background:white!important;border:none!important;min-height:39px!important;padding:6px 15px!important}
+[data-testid=stMain]:has(.st-key-homeheader) .st-key-welcome21 [data-testid=stButton] button[kind=secondary] *{color:#4935ac!important}
+.stats21{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.stat21,.st-key-goal21,.st-key-week21{display:flex;align-items:center;gap:13px;border-radius:15px;background:var(--surface);border:1px solid var(--line);padding:17px;color:var(--ink);box-shadow:0 2px 4px #22397003}
+.stat21 span,.panel21 span,.daily21,.bars21 span{font-size:13px;color:var(--muted)}
+.stat21 b{display:block;font-size:25px;line-height:1.25;color:var(--ink)}
+.purple,.st-key-launch_purple{--tint:#eee9ff;--accent:#6745d9}
+.blue,.st-key-launch_blue{--tint:#e5efff;--accent:#2465da}
+.amber,.st-key-launch_amber{--tint:#fff0dd;--accent:#d36b0a}
+.mint,.st-key-launch_mint{--tint:#dff8f0;--accent:#05876d}
+.st-key-launch_pink{--tint:#ffe8ee;--accent:#d13c66}
+.st-key-launch_indigo{--tint:#e9ebff;--accent:#4859d0}
+.stat21 i,[data-testid=stMain]:has(.st-key-homeheader) .st-key-quick21 [data-testid=stButton] button[kind=secondary] [data-testid=stIconMaterial]{display:grid;place-items:center;flex-shrink:0;width:43px;height:43px;border-radius:13px;background:var(--tint);color:var(--accent)!important;font:normal 24px 'Material Symbols Rounded','Material Symbols Outlined';overflow:hidden}
+[data-testid=stMain] h2.section21{font-size:20px!important;color:var(--ink)!important;padding:3px 0 0!important;margin:0!important}
+.st-key-quick21{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px!important}
+.st-key-quick21 .stButton button{min-height:74px!important;justify-content:flex-start!important;padding:12px 16px!important;gap:12px!important;border-radius:14px!important;text-align:left}
+.st-key-quick21 button p{font-size:16px!important;font-weight:630!important}
+.st-key-quick21 button:after{content:"›";font:24px/1 sans-serif;margin-left:auto;color:#929ab0}
+.st-key-goal21,.st-key-week21{align-items:stretch!important;gap:10px!important}
+.panel21,.daily21,.bars21{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.panel21 strong,.daily21 strong{font-size:17px;color:var(--ink);letter-spacing:-.3px}
+.daily21,.bars21{height:104px}
+.daily21{justify-content:flex-start;gap:18px}
+.ring21{border-radius:50%;background:conic-gradient(#7052df var(--pct),var(--line) 0);display:grid;place-items:center;width:83px;aspect-ratio:1;flex-shrink:0}
+.ring21 b{background:var(--surface);border-radius:50%;display:grid;place-items:center;width:67px;height:67px;font-size:19px;color:var(--ink)}
+.bars21{align-items:flex-end}
+.bars21>div{flex:1;display:grid;justify-items:center;gap:4px}
+.bars21 i{width:60%;max-width:36px;border-radius:5px;background:#ac9cf4}
+.bars21>div:last-child i{background:#6945db}
+.bars21 b{font-size:12px;color:var(--muted)}
+.st-key-insights21 button{min-height:38px!important}
+@media(max-width:1100px){
+.stat21{padding:12px;gap:8px}.stat21 i{width:32px;height:34px;font-size:20px}
+.st-key-quick21 .stButton button{padding:9px!important;gap:7px!important}
+.st-key-quick21 button p{font-size:14px!important}
+.st-key-welcome21{background-size:34% auto,cover!important}
+}
+@media(max-width:930px){
+.stats21{grid-template-columns:repeat(2,1fr);gap:10px}
+.st-key-quick21{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px!important}
+}
+@media(max-width:700px){
+[data-testid=stMain] .block-container{padding:3.8rem 14px 2rem}
+.st-key-homeheader [data-testid=stHorizontalBlock]{display:grid!important;grid-template-columns:minmax(0,1fr) 46px;gap:8px}
+.st-key-homeheader [data-testid=stColumn]{width:100%!important;min-width:0!important}
+.st-key-homeheader [data-testid=stColumn]:nth-child(2){grid-column:1/3;grid-row:2}
+.st-key-welcome21{padding:18px!important;background-position:right -8px top 4px,center!important;background-size:37% auto,cover!important}
+.welcome-copy{max-width:74%}.welcome-copy div{font-size:9px;letter-spacing:1px}.welcome-copy strong{font-size:22px}
+.welcome-copy span{display:block;font-size:13px;max-width:90%}
+.st-key-quick21 button:after{display:none}
+.st-key-quick21 .stButton button{min-height:70px!important}
+[data-testid=stMain] .st-key-quick21 button [data-testid=stIconMaterial]{width:31px!important;height:34px!important;font-size:20px!important;border-radius:9px!important}
+.stat21 b{font-size:21px}.stat21 span{font-size:12px}
+[data-testid=stSidebar] .stButton>button{min-height:44px!important}
+}
+.st-key-quick21 button>div,.st-key-quick21 button [data-has-shortcut]{display:flex!important;justify-content:flex-start!important;align-items:center!important;gap:12px!important;width:100%!important}
+.st-key-quick21 button [data-has-shortcut]>span:first-child{width:43px!important;min-width:43px!important;height:43px!important}
+.st-key-quick21 button [data-has-shortcut] p{text-align:left!important}
+.st-key-home_start{margin-top:12px}
+[data-testid=stMain] h2.section21{padding:12px 0 10px!important}
+[data-testid=stMain]:has(.st-key-homeheader) .block-container{padding-top:3.8rem!important}
+[data-testid=stSidebar] [data-testid=stSidebarUserContent]{padding:0 16px 24px!important}
+[data-testid=stSidebar] [data-testid=stSidebarContent]>.block-container{padding-inline:0!important}
+@media(max-width:700px){
+.st-key-quick21 button [data-has-shortcut]>span:first-child{width:31px!important;min-width:31px!important;height:34px!important}
+.st-key-quick21 button [data-has-shortcut]{gap:8px!important}
+.st-key-quick21 .stButton button{gap:0!important}
+}
+[data-testid=stMain] .st-key-dashboard_search [data-testid=stTextInputRootElement],
+[data-testid=stMain] .st-key-dashboard_search [data-testid=stTextInputRootElement] div,
+[data-testid=stMain] .st-key-dashboard_search [data-baseweb=input] div,
+[data-testid=stMain] .st-key-dashboard_search input{background:var(--surface)!important;color:var(--ink)!important}
+[data-testid=stMain] .st-key-dashboard_search input::placeholder{color:var(--muted)!important}
+[data-testid=stMain] .st-key-dashboard_search [data-testid=stIconMaterial]{color:var(--muted)!important}
+[data-testid=stHeader] button,[data-testid=stHeader] button *{color:var(--muted)!important}
+[role=tooltip],[role=tooltip] *{color:#fff!important;background:#243251!important}
