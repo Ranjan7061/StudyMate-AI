@@ -1327,43 +1327,52 @@ def workspace_search(st, data, search):
             if not matching_tools and matching_topics.empty:
                 st.info("No results found. Try a subject or a shorter topic name.")
 
+def queue_chat_question(st, question):
+    st.session_state.chat_prompt = question
+
+
 def chatbot(st, data):
-    page_header(st, "AI Study Chatbot", "Ask a study question and get an answer from the study question bank.", "💬")
-    if "messages" not in st.session_state:
-        st.session_state.messages = []
-
-    left, right = st.columns([3, 1], gap="large")
-    quick_question = None
-    with right:
-        with st.container(border=True):
-            language = st.selectbox("Answer language", list(LANGUAGE_FIELDS), key="chat_language")
-            style=st.radio("Guided answer",["Detailed","Short"],horizontal=True)
-            st.caption("Try Primary key kya hai, then example do or common mistake. Guided examples are in English.")
-            st.subheader("Try a question")
-            examples = ["Primary key kya hai", "example do", "DBMS ka full form", "What is Python?", "Calculate 25 + 42", "Convert 101101 to decimal"]
-            for idx, example in enumerate(examples):
-                if st.button(example, key=f"quick_{idx}", width="stretch"):
-                    quick_question = example
-            st.divider()
-            use_local_model=False
-            if not st.session_state.get("public_demo"):
-                use_local_model=st.checkbox("Use optional local AI for unmatched study questions",key="local_tutor_enabled",value=False)
-                with st.expander("Local AI setup"):
-                    st.caption("Optional. Requires Ollama and a compatible installed local model. No questions are sent outside this computer by StudyMate. Generated answers may be incorrect. Keep it disabled for the fully offline knowledge bank.")
-                    st.code("ollama pull gemma3:1b",language="powershell")
-                    st.caption("Start Ollama on the same computer first. See README for setup details.")
-            if st.button("Clear chat history", width="stretch"):
+    st.session_state.setdefault("messages", [])
+    st.markdown("""
+    <style>
+    .st-key-study_chat {max-width: 920px; margin-inline: auto;}
+    .st-key-study_chat [data-testid="stChatMessage"] {min-width:0; overflow-wrap:anywhere;}
+    .st-key-study_chat [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) {
+        border-inline-start:4px solid #7659dc;
+    }
+    .st-key-study_chat [data-testid="stChatMessage"] p {overflow-wrap:anywhere;}
+    .st-key-chat_starters button {text-align:left; min-height:46px;}
+    @media(max-width:640px) {
+        .st-key-chat_starters button {min-height:42px;}
+    }
+    </style>
+    """, unsafe_allow_html=True)
+    with st.container(key="study_chat"):
+        page_header(st, "AI Study Chatbot", "Ask a question in English, Hindi or Hinglish.", "💬")
+        active = bool(st.session_state.messages)
+        quick_question = st.session_state.pop("chat_prompt", None)
+        with st.container(horizontal=True, vertical_alignment="center"):
+            with st.popover("Settings", icon=":material/tune:"):
+                language = st.selectbox("Answer language", list(LANGUAGE_FIELDS), key="chat_language")
+                style = st.radio("Guided answer", ["Detailed", "Short"], horizontal=True)
+                st.caption("Answers use the study bank, glossary and calculator. Hindi and Hinglish cover translated topics. Guided examples are in English.")
+                use_local_model = False
+                if not st.session_state.get("public_demo"):
+                    use_local_model = st.checkbox("Use optional local AI for unmatched study questions", key="local_tutor_enabled", value=False)
+                    with st.expander("Local AI setup"):
+                        st.caption("Install Ollama on this computer. Generated answers may be incorrect.")
+                        st.code("ollama pull gemma3:1b", language="powershell")
+                        st.caption("Start Ollama first. See README for details.")
+            if active and st.button("Clear chat history", icon=":material/delete_outline:"):
                 st.session_state.messages = []
-                st.session_state.pop("chat_topic",None)
+                st.session_state.pop("chat_topic", None)
                 st.rerun()
-        st.info("Concept questions use the study bank, exact practice questions use the expanded exercise bank, and supported arithmetic is calculated directly. Hindi/Hinglish use the translated topics and shared glossary. Unsupported questions may not have a match.")
 
-    with left:
-        history = st.container(height=400, border=True)
+        if active:
+            history = st.container(height=310, border=False, key="chat_log")
+        else:
+            history = st.container()
         with history:
-            if not st.session_state.messages:
-                with st.chat_message("assistant"):
-                    st.write("Hello! Ask me a study question to get started.")
             for message in st.session_state.messages:
                 with st.chat_message(message["role"]):
                     st.write(message["content"])
@@ -1411,20 +1420,27 @@ def chatbot(st, data):
                 {"role": "user", "content": question},
                 {"role": "assistant", "content": answer, "source": source},
             ])
-            with history:
-                with st.chat_message("user"):
-                    st.write(question)
-                with st.chat_message("assistant"):
-                    st.write(answer)
-                    if source:
-                        st.caption(source)
+            st.rerun()
 
-
-        if st.session_state.get("chat_topic") in learning.LESSONS:
-            if st.button("Practice this concept"):
-                st.session_state.lab_target=st.session_state.chat_topic
-                navigate(st,"Concept Lab")
-                st.rerun()
+        if not active:
+            st.markdown("**Try a question**")
+            examples = [
+                ("Primary key kya hai", "key"), ("What is Python?", "code"),
+                ("DBMS ka full form", "menu_book"), ("Calculate 25 + 42", "calculate"),
+                ("Convert 101101 to decimal", "swap_horiz"),
+            ]
+            with st.container(horizontal=True, key="chat_starters"):
+                for idx, (example, icon) in enumerate(examples):
+                    st.button(example, icon=f":material/{icon}:", key=f"quick_{idx}",
+                              on_click=queue_chat_question, args=(st, example))
+        elif st.session_state.get("chat_topic") in learning.LESSONS:
+            with st.container(horizontal=True):
+                for prompt in ("example do", "common mistake"):
+                    st.button(prompt, on_click=queue_chat_question, args=(st, prompt))
+                if st.button("Practice this concept"):
+                    st.session_state.lab_target = st.session_state.chat_topic
+                    navigate(st, "Concept Lab")
+                    st.rerun()
 
 
 def study_material(st, data):
