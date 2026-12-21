@@ -1,0 +1,45 @@
+"""Run with python smoke_chat.py. All online requests are mocked."""
+from unittest.mock import patch
+import os
+from streamlit.testing.v1 import AppTest
+
+a = AppTest.from_file("cloud.py", default_timeout=120)
+a.session_state.navigation = "AI Chatbot"
+
+
+def run():
+    a.run()
+    assert not a.exception, [e.value for e in a.exception]
+
+
+def ask(prompt, expected):
+    a.chat_input[0].set_value(prompt)
+    run()
+    reply = a.session_state.messages[-1]["content"]
+    assert expected in reply, (prompt, reply)
+    print(prompt, reply[:44])
+
+
+with patch.dict(os.environ, {"STUDYMATE_OPENAI_KEY": "mock"}), patch("conversation.general_answer", return_value="Test reply") as model:
+    run()
+    ask("hello", "Hi")
+    ask("my name is ranjan", "Ranjan")
+    ask("mera naam kya hai", "Ranjan")
+    ask("58+69", "127")
+    ask("1+2+3", "6")
+    ask("Hello, Primary key kya hai", "primary key")
+    ask("thanks", "Ranjan")
+    ask("example do", "Asha")
+    ask("DBMS ka full form", "Database Management System")
+    assert not model.called
+    a.checkbox(key="chat_cloud").check()
+    run()
+    ask("Suggest a topic for a speech", "Test reply")
+    assert model.call_args.args[1] == []
+    ask("Make it shorter", "Test reply")
+    assert len(model.call_args.args[1]) == 2
+    next(b for b in a.button if b.label == "Clear chat history").click()
+    run()
+    assert not a.session_state.messages
+    ask("what is my name?", "What should I call you")
+    print("PASS")

@@ -56,3 +56,11 @@ python smoke_test.py
 ```
 
 The smoke tests run through Streamlit AppTest. Browser audio, system OCR and hosted deployment require separate checks.
+
+## Chatbot
+
+Greetings, introductions, name recall, arithmetic and the study bank run without an API key. Try “hello”, “my name is Ranjan”, “mera naam kya hai”, and “1+2+3”. Clear chat history to reset the name and topic.
+
+For general conversation, the owner can optionally add a top-level `STUDYMATE_OPENAI_KEY` in Streamlit Secrets. Keep the value out of Git. The OpenAI option appears under chatbot Settings and starts off. When enabled, general requests send the question and up to six recent messages since opt-in to the OpenAI Responses API with storage disabled. Avoid sensitive information. Clearing the chat resets local context only. Online answers can be wrong.
+
+On public deployments anyone can use the configured service at the owner's expense. Limit access and monitor provider usage before enabling it. The per-chat limit resets on a new session and is not a billing cap.

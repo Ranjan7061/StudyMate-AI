@@ -15,6 +15,40 @@ def _format(v):
 def _row(q,answer,explanation):
     return {"subject":"Built-in study calculator","question":q,"answer":f"{answer}\n\n{explanation}","answer_hi":f"उत्तर: {answer}\n{explanation}","answer_hinglish":f"Answer: {answer}\n{explanation}","source_type":"calculation"}
 
+
+def _expression(text):
+    """Parse only a bounded tree of numbers and arithmetic operations."""
+    import ast
+    import operator
+    text = re.sub(r"^(?:calculate|solve|evaluate|what is|find|kitna hai)\s+", "", text)
+    text = re.sub(r"\s*(?:ka answer|kitna hai|kya hoga|calculate karo|=)$", "", text).strip()
+    if not re.fullmatch(r"[0-9.+*/%() -]+", text) or "**" in text or "//" in text:
+        return None
+    ops = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul,
+           ast.Div: operator.truediv, ast.Mod: operator.mod}
+
+    def visit(node):
+        if isinstance(node, ast.Constant):
+            token = ast.get_source_segment(text, node)
+            if re.fullmatch(r"[0-9]{1,12}(?:\.[0-9]{1,8})?", token):
+                return _number(token)
+        if isinstance(node, ast.UnaryOp) and isinstance(node.op, (ast.UAdd, ast.USub)):
+            return visit(node.operand) * (-1 if isinstance(node.op, ast.USub) else 1)
+        if isinstance(node, ast.BinOp) and type(node.op) in ops:
+            return ops[type(node.op)](visit(node.left), visit(node.right))
+        raise ValueError
+
+    try:
+        tree = ast.parse(text, mode="eval")
+        if isinstance(tree.body, ast.BinOp) and sum(1 for _ in ast.walk(tree)) <= 100:
+            value = visit(tree.body)
+            return _format(value), f"{text} = {_format(value)}"
+    except ZeroDivisionError:
+        return "Undefined", "You cannot divide by zero."
+    except (SyntaxError, ValueError, OverflowError):
+        pass
+    return None
+
 def solve_question(query):
     if len(query)>240:return None
     text=query.casefold().strip().rstrip("?.।")
@@ -37,6 +71,9 @@ def solve_question(query):
             return _row(query,_format(v),f"Apply the operation {op} to {left} and {right}.")
         except ZeroDivisionError:return _row(query,"Undefined","Division or remainder by zero is undefined.")
         except (ValueError,OverflowError):return None
+    result = _expression(text)
+    if result:
+        return _row(query, *result)
     pct=re.fullmatch(rf"(?:what is\s+|calculate\s+|find\s+)?({num})\s*(?:%|percent|percentage)\s*(?:of|of the number)\s*({num})",text)
     if pct:
         try:

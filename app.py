@@ -17,6 +17,8 @@ import sys
 import advanced as studio
 import acronym_glossary as glossary
 import smart_calculator
+import conversation
+import os
 import local_tutor
 import learning
 import practice
@@ -572,7 +574,7 @@ def apply_progress(st, progress):
     for key in list(st.session_state.keys()):
         if (key.startswith(("written_", "case_", "retry_", "rev_", "answer_", "check_", "pick_", "draft_","show_","lab_","chat_topic")) or key in {
             "quiz", "quiz_id", "quiz_subject", "quiz_result", "quiz_mode",
-            "messages", "flash_mode", "flash_index", "flash_revealed",
+            "messages", "chat_name", "chat_prompt", "chat_cloud", "cloud_start", "flash_mode", "flash_index", "flash_revealed",
             "document_result", "progress_error", "profile_code", "answer_feedback",
             "tutor_upload", "tutor_question", "resume_profile",
         }):
@@ -592,7 +594,7 @@ def study_profile_page(st):
         st.button("Manage account and delete saved data", on_click=navigate, args=(st, "Account & Settings"))
         return
     page_header(st, "Personal Study Profile", "Save your quizzes, mistakes and revision. Use a private code to resume later.", "👤")
-    st.info("Saved profiles use a private recovery code. No name, email or password is required. Keep your code private. Chat messages and uploaded documents are not stored.")
+    st.info("Saved profiles use a private recovery code. No name, email or password is required. Keep your code private. Saved profiles exclude chat messages and uploaded documents.")
     if st.session_state.get("profile_key"):
         st.success("Saved profile connected — progress is saved automatically.")
         if st.session_state.get("profile_code"):
@@ -1348,7 +1350,7 @@ def chatbot(st, data):
     </style>
     """, unsafe_allow_html=True)
     with st.container(key="study_chat"):
-        page_header(st, "AI Study Chatbot", "Ask a question in English, Hindi or Hinglish.", "💬")
+        page_header(st, "AI Study Chatbot", "Say hello or ask a question in English, Hindi or Hinglish.", "💬")
         active = bool(st.session_state.messages)
         quick_question = st.session_state.pop("chat_prompt", None)
         with st.container(horizontal=True, vertical_alignment="center"):
@@ -1356,6 +1358,20 @@ def chatbot(st, data):
                 language = st.selectbox("Answer language", list(LANGUAGE_FIELDS), key="chat_language")
                 style = st.radio("Guided answer", ["Detailed", "Short"], horizontal=True)
                 st.caption("Answers use the study bank, glossary and calculator. Hindi and Hinglish cover translated topics. Guided examples are in English.")
+                api_key = os.getenv("STUDYMATE_OPENAI_KEY", "").strip()
+                if not api_key:
+                    try:
+                        api_key = str(st.secrets.get("STUDYMATE_OPENAI_KEY", "")).strip()
+                    except FileNotFoundError:
+                        pass
+                cloud = False
+                if api_key:
+                    st.caption("Optional general AI sends your question and up to six recent messages since enabling it to OpenAI. Avoid personal details.")
+                    cloud = st.checkbox("Use OpenAI for general questions", key="chat_cloud")
+                if cloud:
+                    st.session_state.setdefault("cloud_start", len(st.session_state.messages))
+                else:
+                    st.session_state.pop("cloud_start", None)
                 use_local_model = False
                 if not st.session_state.get("public_demo"):
                     use_local_model = st.checkbox("Use optional local AI for unmatched study questions", key="local_tutor_enabled", value=False)
@@ -1365,7 +1381,8 @@ def chatbot(st, data):
                         st.caption("Start Ollama first. See README for details.")
             if active and st.button("Clear chat history", icon=":material/delete_outline:"):
                 st.session_state.messages = []
-                st.session_state.pop("chat_topic", None)
+                for field in ("chat_topic", "chat_name", "cloud_start", "chat_prompt"):
+                    st.session_state.pop(field, None)
                 st.rerun()
 
         if active:
@@ -1378,46 +1395,70 @@ def chatbot(st, data):
                     st.write(message["content"])
                     if message.get("source"):
                         st.caption(message["source"])
-        typed = st.chat_input("Ask a question about your subjects…")
+        typed = st.chat_input("Type a message or a question…")
         question = typed or quick_question
 
         if question and question.strip():
-            lookup_query = question
-            if glossary.has_full_form_intent(question) and not glossary.recognized_terms(question):
-                # Only resolve a generic follow-up, never substitute for an unknown explicitly named term.
-                generic = normalize(question)
-                if generic in {"full form", "full form batao", "full form btao", "full form please", "what is its full form", "iska full form", "iska full form batao", "what is the full form"}:
-                    prior = next((m["content"] for m in reversed(st.session_state.messages) if m["role"] == "user"), "")
-                    terms = glossary.recognized_terms(prior)
-                    if terms:
-                        lookup_query = " ".join(terms) + " full form"
-            lesson,intent=learning.lookup(question,st.session_state.get("chat_topic"))
-            st.session_state.chat_topic=lesson["topic"] if lesson else None
-            if lesson:
-                row={"subject":lesson["subject"],"question":lesson["question"],
-                     LANGUAGE_FIELDS[language][1]:learning.lesson_text(lesson,language,style if intent=="normal" else intent,data)}
-            elif language == "English":
-                row = match_question(data, lookup_query)
-            else:
-                try:
-                    row = match_multilingual(load_multilingual(), lookup_query, language)
-                except (OSError, ValueError, pd.errors.ParserError):
+            original = question.strip()
+            answer = conversation.small_talk(original, st.session_state, language)
+            source = ""
+            if answer is None:
+                question = conversation.clean_question(question)
+                lookup_query = question
+                if glossary.has_full_form_intent(question) and not glossary.recognized_terms(question):
+                    # Only resolve a generic follow-up, never substitute for an unknown explicitly named term.
+                    generic = normalize(question)
+                    if generic in {"full form", "full form batao", "full form btao", "full form please", "what is its full form", "iska full form", "iska full form batao", "what is the full form"}:
+                        prior = next((m["content"] for m in reversed(st.session_state.messages) if m["role"] == "user"), "")
+                        terms = glossary.recognized_terms(prior)
+                        if terms:
+                            lookup_query = " ".join(terms) + " full form"
+                lesson,intent=learning.lookup(question,st.session_state.get("chat_topic"))
+                st.session_state.chat_topic=lesson["topic"] if lesson else None
+                if lesson:
+                    row={"subject":lesson["subject"],"question":lesson["question"],
+                         LANGUAGE_FIELDS[language][1]:learning.lesson_text(lesson,language,style if intent=="normal" else intent,data)}
+                elif cloud and not glossary.has_full_form_intent(question) and not smart_calculator.solve_question(question):
+                    # Avoid a weak keyword match for open-ended requests.
                     row = None
-            if row is None:
-                answer = ("I could not find that abbreviation in the glossary. Please check the spelling or try another term." if glossary.has_full_form_intent(question) else "I could not find a reliable matching answer in the study bank. Try a clearer question or the document tutor.")
-                source = ""
-                if use_local_model and not glossary.has_full_form_intent(question):
-                    with st.spinner("Asking the optional local study model..."):
-                        generated,problem=local_tutor.ask_local_tutor(question,language)
-                    if generated:
-                        answer=generated;source="Generated by optional local AI (not a verified source). Check with your course material."
-                    elif problem:
-                        answer+="\n\n"+problem
-            else:
-                answer = row[LANGUAGE_FIELDS[language][1]]
-                source = f"Source: {row['subject']} · {row['question']}"
+                elif language == "English":
+                    row = match_question(data, lookup_query)
+                else:
+                    try:
+                        row = match_multilingual(load_multilingual(), lookup_query, language)
+                    except (OSError, ValueError, pd.errors.ParserError):
+                        row = None
+                if row is None:
+                    answer = "Could you add a little detail? I can explain a study topic, give examples or solve maths."
+                    if language == "Hindi":
+                        answer = "थोड़ा और बताइए। आप किस विषय या उदाहरण के बारे में पूछ रहे हैं?"
+                    elif language == "Hinglish":
+                        answer = "Thoda aur batao. Kis topic ya example ke baare mein pooch rahe ho?"
+                    if glossary.has_full_form_intent(question):
+                        answer = "I don’t recognize that abbreviation. Which subject is it from?"
+                    elif cloud:
+                        recent = st.session_state.messages[st.session_state.cloud_start:]
+                        if len(recent) >= 40:
+                            answer = "This chat has reached its online question limit. You can still use study mode in Settings."
+                        else:
+                            with st.spinner("Thinking…"):
+                                generated = conversation.general_answer(question, recent, api_key, language, style)
+                            if generated:
+                                answer, source = generated, "OpenAI · Check important details"
+                            else:
+                                answer = "I couldn’t get an online answer. Try a shorter question or switch off general AI in Settings."
+                    elif use_local_model:
+                        with st.spinner("Asking the optional local study model..."):
+                            generated,problem=local_tutor.ask_local_tutor(question,language)
+                        if generated:
+                            answer=generated;source="Generated by optional local AI (not a verified source). Check with your course material."
+                        elif problem:
+                            answer+="\n\n"+problem
+                else:
+                    answer = row[LANGUAGE_FIELDS[language][1]]
+                    source = f"Source: {row['subject']} · {row['question']}"
             st.session_state.messages.extend([
-                {"role": "user", "content": question},
+                {"role": "user", "content": original},
                 {"role": "assistant", "content": answer, "source": source},
             ])
             st.rerun()
