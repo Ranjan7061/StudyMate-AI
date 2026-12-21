@@ -33,19 +33,21 @@ a.multiselect[0].set_value(a.multiselect[0].options[:6])
 run()
 button("Save unit")
 page("MCQ & Quiz")
+a.selectbox(key="quiz_source").select("All subjects · Question bank")
+run()
 a.selectbox(key="unit_standard").select(a.selectbox(key="unit_standard").options[1])
 run()
 button("Generate new quiz")
 assert len(a.session_state["quiz"])==5
 for i,q in enumerate(a.session_state["quiz"]):
     a.radio[i].set_value(q["correct"] if i else next(v for v in q["options"] if v!=q["correct"]))
-button("Submit quiz")
+button("Submit Test")
 button("Schedule missed questions for tomorrow")
 assert len(a.session_state["extra_progress"]["reviews"])==1
 button("Retry only missed questions (1)")
 assert len(a.session_state["quiz"])==1
 a.radio[0].set_value(a.session_state["quiz"][0]["correct"])
-button("Submit quiz")
+button("Submit Test")
 assert app.mistake_records(a.session_state["quiz_history"])[0]["Status"]=="Corrected"
 page("AI Chatbot")
 button("Primary key kya hai")

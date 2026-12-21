@@ -1,0 +1,51 @@
+question|A|B|C|D|key|explanation
+Who developed Python?|Dennis Ritchie|James Gosling|Guido van Rossum|Bjarne Stroustrup|C|Guido van Rossum created Python and released it in 1991.
+Which symbol starts a Python comment?|//|#|/*|<!--|B|Outside a string, # starts a comment that ends at the end of the line.
+Which extension is used for Python source files?|.pt|.py|.python|.pyt|B|Python source files usually end in .py.
+Which built-in function displays output?|print()|display()|show()|output()|A|print() writes values to standard output by default.
+Which built-in function takes user input?|get()|scan()|input()|read()|C|input() reads a line and returns a string.
+Which type stores whole numbers?|float|int|str|bool|B|An int stores an integer such as 7 or -3.
+Which type represents True or False?|int|str|bool|list|C|The two Boolean values are True and False.
+What does print(2 + 3) display?|23|5|6|Error|B|Both operands are integers, so + adds them.
+Which operator performs exponentiation?|^|**|//|%|B|2 ** 3 gives 8. The ^ operator performs bitwise XOR.
+What is 10 // 3?|3.33|3|1|4|B|Floor division rounds the quotient down to 3.
+Which keyword defines a named function?|function|define|def|fun|C|A function definition starts with def.
+Which collection is ordered and mutable?|Tuple|Set|List|String|C|A list keeps order and allows changes after creation.
+Which brackets create a list?|()|{}|[]|<>|C|Square brackets create a list, such as [1, 2].
+Which brackets create an empty tuple?|()|[]|{}|<>|A|An empty tuple is (). A one-item tuple needs a comma, as in (1,).
+Which type stores key-value pairs?|List|Dictionary|Tuple|Set|B|A dictionary maps keys to values.
+Which method adds one item to the end of a list?|add()|append()|insertEnd()|push()|B|items.append(x) adds x as one new element.
+Which list method removes the first matching value?|delete()|remove()|discardAll()|erase()|B|items.remove(x) deletes the first occurrence of x.
+What is the first nonnegative list index?|1|-1|0|2|C|Index 0 refers to the first item. Index -1 refers to the last.
+Which keyword starts a conditional statement?|when|if|for|case|B|if tests a condition before running a block.
+Which keyword checks another condition after if?|elseif|else if|elif|otherwise|C|elif runs its test if the earlier conditions failed.
+Which loop iterates over a sequence?|repeat|for|switch|do|B|A for loop visits the items of an iterable.
+Which keyword exits the current loop?|stop|exit|break|end|C|break ends the innermost loop immediately.
+Which keyword skips to the next iteration?|pass|skip|continue|next|C|continue skips the remaining statements in this iteration.
+What is len('Python')?|5|6|7|8|B|The string Python has six characters.
+Which string method converts text to uppercase?|upper()|uppercase()|capitalizeAll()|up()|A|upper() returns an uppercase copy.
+Which string method converts text to lowercase?|lower()|small()|tolowercase()|down()|A|lower() returns a lowercase copy.
+Which operator checks equality?|=|==|!=|===|B|== compares values. A single = performs assignment.
+Which operator means not equal in Python 3?|<>|=|!=|==|C|!= returns True when the values differ.
+What is bool(0)?|True|False|0|None|B|Numeric zero is false in a Boolean context.
+What is the type of 10?|float|str|int|bool|C|10 is an integer literal. type(10) returns the int class.
+Which keyword starts a block for exception handling?|catch|error|try|check|C|try encloses the code that may raise an exception.
+Which block handles a matching exception?|finally|except|else|raise|B|except handles a matching exception. finally runs whether an exception occurs or not.
+Which keyword imports a module?|include|using|import|require|C|For example, import math loads the math module.
+Which module provides mathematical functions?|random|math|os|sys|B|math includes functions such as sqrt and ceil.
+Which function returns the largest value?|min()|max()|large()|top()|B|max([2, 7, 1]) returns 7.
+Which function returns the smallest value?|min()|max()|small()|least()|A|min([2, 7, 1]) returns 1.
+Which built-in creates a sequence of integers?|sequence()|range()|numbers()|listRange()|B|range creates an integer sequence with a start, stop and step.
+Which values are in range(5)?|1 to 5|0 to 4|0 to 5|1 to 4|B|The default start is 0 and the stop value 5 is excluded.
+Which keyword defines a class?|object|class|struct|create|B|A class definition begins with class.
+Which method initializes a new instance?|__start__()|__init__()|__main__()|__create__()|B|__init__ initializes the instance after __new__ creates it.
+What is inheritance?|Deleting objects|Reusing properties of another class|Converting data|Looping|B|A child class can reuse or override attributes and methods of its parent.
+Which value represents the absence of a value?|0|False|None|Empty|C|None is distinct from zero, False and an empty string.
+Which method sorts a list in place?|sort()|sorted()|order()|arrange()|A|list.sort() changes the list. sorted() returns a new list.
+Which built-in returns the absolute value?|abs()|round()|pow()|sqrt()|A|abs(-5) returns 5.
+Which keyword returns a value from a function?|send|print|return|yieldValue|C|return sends a result to the caller and exits the function.
+Which type stores only distinct elements?|List|Tuple|Set|String|C|A set stores each distinct element once.
+Which operator tests membership?|in|is|==|not|A|x in items checks whether items contains x.
+Which keyword creates an anonymous function?|def|lambda|anonymous|func|B|lambda x: x + 1 defines a small anonymous function.
+Which function converts a suitable value to an integer?|str()|float()|int()|bool()|C|int('42') returns the integer 42.
+What type of language is Python?|Low-level|High-level|Machine-level|Assembly|B|Python provides high-level features such as built-in collections and automatic memory management.

@@ -96,7 +96,9 @@ def start_retry(st,data,core):
     keys=st.session_state.pop("retry_pending",None)
     if not keys:
         return
-    questions=core.make_quiz(data,"All Subjects",len(keys),preferred_keys=set(keys))
+    short=[core.mcq.LOOKUP[k] for k in keys if k in core.mcq.LOOKUP]
+    others=set(keys)-core.mcq.LOOKUP.keys()
+    questions=short+(core.make_quiz(data,"All Subjects",len(others),preferred_keys=others) if others else [])
     if not questions:
         st.warning("These questions are no longer available. Select another practice set.")
         return

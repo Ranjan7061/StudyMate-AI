@@ -12,7 +12,7 @@ ROOT = Path(__file__).parent
 FEATURES = [
     ("AI Chatbot", "Ask AI", "chat", "purple"),
     ("Study Material", "Study material", "menu_book", "blue"),
-    ("Adaptive AI Quiz", "Smart quiz", "quiz", "mint"),
+    ("MCQ & Quiz", "MCQ Test", "quiz", "mint"),
     ("Performance Predictor", "Score prediction", "insights", "amber"),
     ("PDF Assistant", "PDF assistant", "picture_as_pdf", "pink"),
     ("Study Planner", "Study planner", "calendar_month", "indigo"),

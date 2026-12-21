@@ -643,16 +643,20 @@ def revision_page(st,data,core):
 
 def mock_page(st,data,core):
     core.page_header(st,"Mock test","Practice under an optional self-paced time limit, then see corrections and quiz history.","📋")
-    subject,pool=select_pool(st,data,"mock")
+    quick=st.selectbox("Test type",["All subjects · Question bank","Python basics · MCQs"],key="mock_source")=="Python basics · MCQs"
+    if quick:
+        subject,pool="Python",core.mcq.BANK
+    else:
+        subject,pool=select_pool(st,data,"mock")
     a,b,c=st.columns(3)
-    level=a.selectbox("Difficulty",["Mixed","Easy","Medium","Hard"],key="mock_level")
-    count=b.selectbox("Questions",[5,10,15,20,30],index=1)
+    level=a.selectbox("Difficulty",["Basics"] if quick else ["Mixed","Easy","Medium","Hard"],key="mock_level")
+    count=b.selectbox("Questions",[5,10,15,20,25,30,50],index=1)
     duration=c.selectbox("Time limit (minutes)",[0,5,10,15,20,30],index=2,help="0 means no time limit.")
-    pool=difficulty_pool(pool,level)
+    if not quick: pool=difficulty_pool(pool,level)
     if st.button("Start new mock test",type="primary"):
         if len(pool)<count:st.warning("Not enough questions. Increase the selection or reduce question count.")
         else:
-            quiz=core.make_quiz(pool,"All Subjects",count)
+            quiz=core.mcq.build(count) if quick else core.make_quiz(pool,"All Subjects",count)
             if not quiz:st.warning("At least four distinct answers are needed.")
             else: st.session_state.mock_test={"id":secrets.token_hex(8),"items":quiz,"subject":subject,"deadline":time.time()+duration*60 if duration else None,"result":None}
     test=st.session_state.get("mock_test")
@@ -664,8 +668,8 @@ def mock_page(st,data,core):
         components.html(f"""<div id="clock" style="font:600 22px system-ui;color:#087f6d"></div><script>const end={int(deadline*1000)};function tick(){{let s=Math.max(0,Math.ceil((end-Date.now())/1000));document.getElementById('clock').textContent='Time left '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}}tick();setInterval(tick,500)</script>""",height=40)
     if test["result"] is None:
         with st.form("mock_"+test["id"]):
-            answers=[st.radio(f"{i+1}. {item['question']}",item["options"],index=None,key=f"mock_{test['id']}_{i}") for i,item in enumerate(test["items"])]
-            submit=st.form_submit_button("Submit mock test",type="primary")
+            answers=[core.mcq.question(st,item,i+1,f"mock_{test['id']}_{i}") for i,item in enumerate(test["items"])]
+            submit=st.form_submit_button("Submit Test",type="primary")
         if submit:
             if any(a is None for a in answers):st.warning("Answer every question before submitting.")
             else:
@@ -680,7 +684,8 @@ def mock_page(st,data,core):
         if test.get("late"):st.warning("Submitted after the time limit. Score is still valid as untimed practice.")
         for i,(ans,item) in enumerate(zip(test["result"],test["items"]),1):
             with st.expander(f"Q{i} · {'Correct' if ans==item['correct'] else 'Review'}"):
-                st.write(item["question"]);st.write("Your answer: "+ans);st.write("Reference: "+item["correct"])
+                st.text(item["question"]);st.text("Your answer: "+ans);st.text("Correct answer: "+item["correct"])
+                if item.get("explanation"):st.text(item["explanation"])
 
 def papers_page(st,data,core):
     core.page_header(st,"Previous year paper practice","Upload a question paper you are allowed to use. Practice its questions with source-based help.","📑")

@@ -20,6 +20,7 @@ import smart_calculator
 import local_tutor
 import learning
 import practice
+import mcq
 import dashboard as home
 from functools import lru_cache
 from contextlib import closing
@@ -569,7 +570,7 @@ def sync_progress(st):
 def apply_progress(st, progress):
     # Keep learning sessions isolated when switching saved profiles.
     for key in list(st.session_state.keys()):
-        if (key.startswith(("case_", "retry_", "rev_", "answer_", "check_", "pick_", "draft_","show_","lab_","chat_topic")) or key in {
+        if (key.startswith(("written_", "case_", "retry_", "rev_", "answer_", "check_", "pick_", "draft_","show_","lab_","chat_topic")) or key in {
             "quiz", "quiz_id", "quiz_subject", "quiz_result", "quiz_mode",
             "messages", "flash_mode", "flash_index", "flash_revealed",
             "document_result", "progress_error", "profile_code", "answer_feedback",
@@ -1228,7 +1229,7 @@ NAV_ICONS = {
 NAV_LABELS = {
     "AI Chatbot": "Ask AI Chatbot", "Multilingual Learning": "Hindi & Hinglish",
     "PDF Assistant": "PDF Search", "Document Tutor": "Document Q&A",
-    "Notes Generator": "Make Notes", "MCQ & Quiz": "Practice Quiz",
+    "Notes Generator": "Make Notes", "MCQ & Quiz": "MCQ Test",
     "Adaptive AI Quiz": "Adaptive Quiz", "Mistake Notebook": "Review Mistakes",
     "Answer Practice": "Check Written Answer", "Performance Predictor": "Score Prediction",
     "Revision Tracker": "Revision Checklist", "Learning Analytics": "My Learning Progress",
@@ -1554,36 +1555,49 @@ def quiz_page(st, data, adaptive=False):
         st.caption("Rule-based adaptive selection uses your quiz history. Without history, it starts with new questions.")
     else:
         page_header(st, "MCQ & Quiz", "Choose a subject, take a quiz, and review your answers.", "📝")
-    with st.container(border=True):
-        col1, col2 = st.columns([2, 1])
-        with col1:
-            subject = st.selectbox("Subject", ["All Subjects"] + data["subject"].unique().tolist(), key=f"quiz_subject_{mode}")
-        kind=st.selectbox("Question type",["All questions","Concept Q&A","Generated exercises"],key=f"quiz_kind_{mode}")
-        filtered=filter_bank(data,kind)
-        if kind=="All questions":
-            st.caption("Mixed sets aim for half concepts and half exercises where available. Adaptive practice prioritizes previous mistakes.")
-        units=studio.extra_state(st)["units"]
-        unit=st.selectbox("Saved syllabus unit",["No unit filter"]+list(units),key="unit_"+mode) if units else "No unit filter"
-        if unit in units:
-            subject=unit.split(" / ")[1]
-            filtered=data[(data.subject==subject)&data.question.isin(units[unit])]
-            st.caption("The selected unit overrides subject and question type.")
-        pool = filtered if subject == "All Subjects" else filtered[filtered["subject"] == subject]
-        max_questions = min(100, pool["question"].nunique())
-        if max_questions==0:
-            st.info("No questions in this selection. Choose another type or subject.")
-            return
-        sizes = sorted(set([max_questions] + [size for size in [5, 10, 15, 20, 25, 30, 35, 40, 50, 75, 100] if size <= max_questions]))
-        with col2:
-            count = st.selectbox("Number of questions", sizes,
-                                 index=sizes.index(10) if 10 in sizes else 0, key=f"quiz_count_{mode}_{subject}")
-        st.caption(f"{pool['question'].nunique()} questions available for this selection.")
-        generate = st.button("Generate adaptive quiz" if adaptive else "Generate new quiz", type="primary")
+    source = "bank" if adaptive else st.selectbox("Test type",["Python basics · MCQs","Python · Short answers","All subjects · Question bank"],key="quiz_source")
+    if source=="Python · Short answers":
+        mcq.written(st)
+        return
+    quick=source=="Python basics · MCQs"
+    if quick:
+        subject="Python"
+        with st.container(border=True):
+            count,generate=mcq.setup(st)
+    else:
+        with st.container(border=True):
+            col1, col2 = st.columns([2, 1])
+            with col1:
+                subject = st.selectbox("Subject", ["All Subjects"] + data["subject"].unique().tolist(), key=f"quiz_subject_{mode}")
+            kind=st.selectbox("Question type",["All questions","Concept Q&A","Generated exercises"],key=f"quiz_kind_{mode}")
+            filtered=filter_bank(data,kind)
+            if kind=="All questions":
+                st.caption("Mixed sets aim for half concepts and half exercises where available. Adaptive practice prioritizes previous mistakes.")
+            units=studio.extra_state(st)["units"]
+            unit=st.selectbox("Saved syllabus unit",["No unit filter"]+list(units),key="unit_"+mode) if units else "No unit filter"
+            if unit in units:
+                subject=unit.split(" / ")[1]
+                filtered=data[(data.subject==subject)&data.question.isin(units[unit])]
+                st.caption("The selected unit overrides subject and question type.")
+            pool = filtered if subject == "All Subjects" else filtered[filtered["subject"] == subject]
+            max_questions = min(100, pool["question"].nunique())
+            if max_questions==0:
+                st.info("No questions in this selection. Choose another type or subject.")
+                return
+            sizes = sorted(set([max_questions] + [size for size in [5, 10, 15, 20, 25, 30, 35, 40, 50, 75, 100] if size <= max_questions]))
+            with col2:
+                count = st.selectbox("Number of questions", sizes,
+                                     index=sizes.index(10) if 10 in sizes else 0, key=f"quiz_count_{mode}_{subject}")
+            st.caption(f"{pool['question'].nunique()} questions available for this selection.")
+            generate = st.button("Generate adaptive quiz" if adaptive else "Generate new quiz", type="primary")
 
     if generate:
-        quiz = (make_adaptive_quiz(filtered, subject, count, st.session_state.get("quiz_history", []),option_bank=data if unit in units else None)
-                if adaptive else make_quiz(data if unit in units else filtered, subject, count,
-                      preferred_keys=set(zip(filtered.subject,filtered.question)) if unit in units else None))
+        if quick:
+            quiz=mcq.build(count)
+        else:
+            quiz = (make_adaptive_quiz(filtered, subject, count, st.session_state.get("quiz_history", []),option_bank=data if unit in units else None)
+                    if adaptive else make_quiz(data if unit in units else filtered, subject, count,
+                          preferred_keys=set(zip(filtered.subject,filtered.question)) if unit in units else None))
         if not quiz:
             st.warning("At least four different answers are needed to generate MCQs.")
             return
@@ -1595,11 +1609,13 @@ def quiz_page(st, data, adaptive=False):
 
     quiz = st.session_state.get("quiz")
     if not quiz or st.session_state.get("quiz_mode", "standard") != mode:
-        st.info("Choose a subject and generate a quiz to begin.")
+        st.info("Choose the test length and press Start Test." if quick else "Choose a subject and generate a quiz to begin.")
         return
     quiz_id = st.session_state.quiz_id
+    if not adaptive and st.session_state.quiz_subject!="Mistake review" and bool(quiz[0].get("short"))!=quick:
+        return
     st.subheader(f"Practice quiz · {st.session_state.quiz_subject}")
-    st.caption(f"Choose one answer for each of the {len(quiz)} questions.")
+    st.caption(f"{len(quiz)} questions · Choose one answer per question.")
     if adaptive:
         focus = [item.get("adaptive_focus") for item in quiz]
         st.info(f"{focus.count('Weak topic')} weak topics · {focus.count('New topic')} new topics · {focus.count('Review')} review topics")
@@ -1608,30 +1624,23 @@ def quiz_page(st, data, adaptive=False):
                        file_name="StudyMate_Practice_Questions.txt",
                        mime="text/plain", key=f"paper_{quiz_id}")
 
-    answers = []
-    completed = "quiz_result" in st.session_state
-    with st.form(f"quiz_form_{quiz_id}", border=True):
-        for index, question in enumerate(quiz):
-            st.markdown(f"**Question {index + 1}. {question['question']}**")
-            answers.append(st.radio("Choose an answer", question["options"],
-                                    index=question["options"].index(st.session_state.quiz_result[index]) if completed else None, key=f"answer_{quiz_id}_{index}",
-                                    label_visibility="collapsed", disabled=completed))
-            if index != len(quiz) - 1:
-                st.divider()
-        submitted = st.form_submit_button("Submit quiz", type="primary", width="stretch", disabled=completed)
-
-    if submitted:
-        if any(answer is None for answer in answers):
-            st.warning("Please answer all questions before submitting.")
-        else:
-            st.session_state.quiz_result = answers
-            history = st.session_state.get("quiz_history", [])
-            record = quiz_record(quiz_id, st.session_state.quiz_subject, quiz, answers, mode)
-            st.session_state.quiz_history = [
-                attempt for attempt in history if attempt["id"] != quiz_id
-            ] + [record]
-            sync_progress(st)
-            st.rerun()
+    if "quiz_result" not in st.session_state:
+        with st.form(f"quiz_form_{quiz_id}",border=True):
+            answers=[]
+            for index,item in enumerate(quiz):
+                answers.append(mcq.question(st,item,index+1,f"answer_{quiz_id}_{index}"))
+            submitted=st.form_submit_button("Submit Test",type="primary",width="stretch")
+        if submitted:
+            missing=[str(i) for i,v in enumerate(answers,1) if v is None]
+            if missing:
+                st.warning("Select an answer for Q"+", Q".join(missing)+".")
+            else:
+                st.session_state.quiz_result=answers
+                history=st.session_state.get("quiz_history",[])
+                record=quiz_record(quiz_id,st.session_state.quiz_subject,quiz,answers,mode)
+                st.session_state.quiz_history=[x for x in history if x["id"]!=quiz_id]+[record]
+                sync_progress(st)
+                st.rerun()
 
     if "quiz_result" in st.session_state:
         result = st.session_state.quiz_result
@@ -1643,21 +1652,23 @@ def quiz_page(st, data, adaptive=False):
         c3.metric("Accuracy", f"{score / len(quiz):.0%}")
         st.progress(score / len(quiz))
         practice.actions(st,sys.modules[__name__],practice.missed(quiz,result))
-        for index, (answer, item) in enumerate(zip(result, quiz), start=1):
-            if answer == item["correct"]:
-                st.success(f"Q{index}: Correct")
-            else:
-                st.error(f"Q{index} · {item['question']}")
-                st.write("Your answer",answer)
-                st.write("Correct answer",item["correct"])
-            lesson=learning.BY_QUESTION.get(item["question"])
-            if item.get("explanation"):
-                st.caption(item["explanation"])
-            elif lesson:
-                st.write(lesson["example"])
-                st.caption(lesson["trap"])
-            elif answer!=item["correct"]:
-                st.caption("Review this topic in the Mistake Notebook and retry in Adaptive AI Quiz.")
+        only_wrong=st.checkbox("Show only wrong answers",key="wrong_"+quiz_id) if score<len(quiz) else False
+        for index,(answer,item) in enumerate(zip(result,quiz),1):
+            correct=answer==item["correct"]
+            if only_wrong and correct:
+                continue
+            with st.expander(f"Q{index}. {item['question']} · {'Correct' if correct else 'Review'}",expanded=not correct):
+                for label,value in [("Your answer",answer),("Correct answer",item["correct"])]:
+                    if correct and label=="Correct answer":
+                        continue
+                    letter="ABCD"[item["options"].index(value)]
+                    st.text(f"{label} · {letter}. {value}")
+                lesson=learning.BY_QUESTION.get(item["question"])
+                if item.get("explanation"):
+                    st.text(item["explanation"])
+                elif lesson:
+                    st.write(lesson["example"])
+                    st.caption(lesson["trap"])
         st.download_button("Download answer key",
                            quiz_document(quiz, st.session_state.quiz_subject, answer_key=True),
                            file_name="StudyMate_Answer_Key.txt", mime="text/plain",

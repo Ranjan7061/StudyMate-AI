@@ -109,3 +109,10 @@
 [data-testid=stMain] .st-key-dashboard_search [data-testid=stIconMaterial]{color:var(--muted)!important}
 [data-testid=stHeader] button,[data-testid=stHeader] button *{color:var(--muted)!important}
 [role=tooltip],[role=tooltip] *{color:#fff!important;background:#243251!important}
+.mcq-title{font-size:1.02rem;line-height:1.5;font-weight:680;color:var(--ink);padding-top:12px;overflow-wrap:anywhere}
+[data-testid=stForm]:has(.mcq-title) [data-testid=stRadio]{padding-bottom:12px;border-bottom:1px solid var(--line)}
+[data-testid=stForm]:has(.mcq-title) [role=radiogroup]{gap:4px}
+[data-testid=stForm]:has(.mcq-title) [role=radiogroup] label{padding:6px 10px;border:1px solid transparent;border-radius:9px;min-height:38px;cursor:pointer}
+[data-testid=stForm]:has(.mcq-title) [role=radiogroup] label:hover{border-color:#9487e8}
+[data-testid=stForm]:has(.mcq-title) [role=radiogroup] label:has(input:checked){border-color:#8064ee;background:#7754df17}
+[data-testid=stForm]:has(.mcq-title) [role=radiogroup] p{color:var(--ink)!important;overflow-wrap:anywhere}

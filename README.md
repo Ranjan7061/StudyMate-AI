@@ -11,6 +11,10 @@ A Python and Streamlit learning app that helps students practise coursework, und
 3. Take an **MCQ & Quiz** set. Retry missed questions and check the **Mistake Notebook** for corrected answers.
 4. Open **Guided practice → Visual binary search** on the dashboard. Explore how a sorted list is narrowed at each comparison.
 
+## Python practice
+
+Open **MCQ Test** on the dashboard. Pick 5, 10, 20 or 25 random questions, or select 50 for the complete ordered test. Choose A, B, C or D and press **Submit Test**. Review explanations and retry missed questions. Choose **Python · Short answers** for five or ten written prompts with model answers. The **All subjects** option retains the original question bank. For a timer, open **Mock Test** and choose Python basics.
+
 ## How it works
 
 | Feature | Implementation |
@@ -47,6 +51,7 @@ The public entry point uses temporary guest sessions. Accounts, saved profiles, 
 python -m unittest
 python smoke_cloud.py
 python smoke_dashboard.py
+python smoke_mcq.py
 python smoke_test.py
 ```
 
