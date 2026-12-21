@@ -2,12 +2,13 @@
 No model download or external network request is performed by this module.
 """
 import json
+import academic
 import re
 import urllib.request
 import urllib.error
 LOCAL_ENDPOINT="http://127.0.0.1:11434/api/chat"
 MODEL="gemma3:1b"
-PROMPT=("You are a school-appropriate educational study tutor for learners including minors. "
+PROMPT=(academic.PROMPT + "\n"
         "Answer only benign academic study questions, definitions, explanations, practice and calculations. "
         "Use the requested language and clear explanations. If uncertain, say so; do not invent references. "
         "Do not provide unsafe, age-restricted, explicit, self-harm, dangerous, illegal or privacy-invasive instructions, "
@@ -19,12 +20,12 @@ class _NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         return None
 
-def ask_local_tutor(question,language,timeout=60):
+def ask_local_tutor(question,language,timeout=60, *, history=(), style="Detailed"):
     question=str(question).strip()
     if not question or len(question)>1600:return None,"Enter a study question of up to 1,600 characters."
     if RESTRICTED.search(question):return None,"This tutor is intended for safe academic study questions."
     language=language if language in ("English","Hindi","Hinglish") else "English"
-    body={"model":MODEL,"stream":False,"messages":[{"role":"system","content":PROMPT+" Answer language: "+language+"."},{"role":"user","content":question}],"options":{"temperature":0.2,"num_predict":350}}
+    body={"model":MODEL,"stream":False,"messages":[{"role":"system","content":PROMPT+" Answer language: "+language+". Default style: "+style+"."},*academic.context(history, limit=8, chars=900),{"role":"user","content":question}],"options":{"temperature":0.2,"num_predict":800}}
     req=urllib.request.Request(LOCAL_ENDPOINT,data=json.dumps(body).encode("utf-8"),headers={"Content-Type":"application/json"},method="POST")
     # Explicit loopback endpoint; ignore environment HTTP proxies.
     opener=urllib.request.build_opener(urllib.request.ProxyHandler({}), _NoRedirect())

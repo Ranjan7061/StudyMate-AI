@@ -29,6 +29,16 @@ class ChatTests(unittest.TestCase):
         self.assertEqual(conversation.general_answer("hi", history, "mock", "English", "Short"), "hello")
         payload = json.loads(opener.return_value.open.call_args.args[0].data)
         self.assertFalse(payload["store"])
-        self.assertEqual(len(payload["input"]), 7)
+        self.assertEqual(len(payload["input"]), 11)
+        self.assertEqual(payload["input"][0]["content"], "0")
+        for term in ("BCA", "Pandas", "auxiliary space", "nursing", "jurisdiction", "continue"):
+            self.assertIn(term, payload["instructions"])
         opener.return_value.open.side_effect = TimeoutError()
         self.assertIsNone(conversation.general_answer("hi", [], "mock", "English", "Short"))
+
+    def test_context_limits(self):
+        from academic import context
+        history = [{"role": "user", "content": str(i)} for i in range(48)]
+        self.assertEqual(context(history), history[-40:])
+        self.assertEqual(context(history, limit=8), history[-8:])
+        self.assertEqual(context([{"role":"system", "content":"skip"}]), [])

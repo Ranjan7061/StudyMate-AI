@@ -27,6 +27,12 @@ class TutorTests(unittest.TestCase):
             title = item[0].split("|")[0]
             self.assertIn(item[1], tutor.explain(title, state))
             self.assertIn(item[2], tutor.explain("long answe", state))
+            expanded = tutor.explain("give me a long answer", state)
+            self.assertIn(item[2], expanded)
+            self.assertFalse(expanded.startswith(item[1]))
+            if title in tutor.FLOWS:
+                self.assertIn("Time complexity", expanded)
+                self.assertIn("Auxiliary space", tutor.explain("time complexity", state))
             self.assertEqual(item[1], tutor.explain("short answer", state))
             self.assertIn(item[4], tutor.explain("code with output", state))
         self.assertIsNone(tutor.explain("long answer", {}))

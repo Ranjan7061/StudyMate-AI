@@ -98,19 +98,52 @@ LESSONS = [
      "for row in range(1, 4):\n    for col in range(row):\n        print('*', end='')\n    print()", "*\n**\n***"),
 ]
 TOPICS = {alias: item for item in LESSONS for alias in item[0].split("|")}
-LONG = r"(?:long|detailed|full|big)(?: (?:ans(?:w(?:e(?:r)?)?)?|explanation))?|explain in detail|in detail|detail (?:me|mein)(?: samjhao)?|aur batao+|विस्तार से"
+LONG = r"(?:long|detailed|full|big)(?: (?:ans(?:w(?:e(?:r)?)?)?|explanation))?|explain in detail|explain more|expand on that|expand|in detail|detail (?:me|mein)(?: samjhao)?|aur batao+|विस्तार से"
 SHORT = r"short(?: ans(?:wer)?)?|short me|briefly|संक्षेप में"
 CODE = r"(?:python )?(?:code|program|example)(?: do| with output| dikhao)?|give (?:me )?an example|with example|उदाहरण दो"
+
+
+# Costs use fixed-width arithmetic and exclude the input and printed output.
+FLOWS = {
+    "python": ("Read n marks", "Add each mark once to total", "Divide by n when n is positive", "O(n)", "O(1)"),
+    "fibonacci": ("Set a = 0 and b = 1", "Print a, then replace (a, b) with (b, a + b)", "Repeat for n terms. The first four outputs are 0, 1, 1, 2", "O(n)", "O(1)"),
+    "loop": ("Create a range of n values", "Visit and print each value once", "Stop before the upper bound", "O(n)", "O(1)"),
+    "while": ("Start with n = 3", "Print and decrement while n is positive", "Stop at zero after 3, 2, 1", "O(n)", "O(1)"),
+    "if": ("Compare 65 with 75", "Since the first test fails, compare 65 with 40", "Print Pass and skip the remaining branch", "O(1)", "O(1)"),
+    "factorial": ("Start the product at 1", "Multiply by each integer from 1 to n", "For n = 5 the products are 1, 2, 6, 24, 120", "O(n)", "O(1)"),
+    "prime": ("Reject n below 2", "Try factors up to the integer square root of n", "Stop on a divisor. For 17 none of 2, 3 or 4 divides evenly", "O(√n)", "O(1)"),
+    "nested loop": ("Visit rows 1 through n", "Print as many stars as the row number", "The total is n(n + 1)/2 stars", "O(n²)", "O(1)"),
+    "average": ("Count n values", "Sum the values in one pass", "Divide the sum by n if n is positive", "O(n)", "O(1)"),
+    "palindrome": ("Read a string of length n", "Build its reversed copy", "Compare the copy with the original", "O(n)", "O(n)"),
+    "largest of three numbers": ("Start with the first of n values", "Compare each remaining value with the current largest", "Keep the larger value each time", "O(n)", "O(1)"),
+    "multiplication table": ("Choose a base number", "Multiply by each index from 1 to n", "Print each product in order", "O(n)", "O(1)"),
+    "break and continue": ("Visit each value in order", "Skip 2 and stop at 4", "Only 1 and 3 are printed", "O(n) worst case for n iterations", "O(1)"),
+    "even odd": ("Read the integer", "Compute its remainder modulo 2", "Choose Even for zero and Odd otherwise", "O(1)", "O(1)"),
+    "function": ("Pass 6 to square", "Multiply the argument by itself", "Return and print 36", "O(1)", "O(1)"),
+    "swap": ("Read a and b", "Evaluate the pair b, a", "Assign both values together", "O(1)", "O(1)"),
+}
+
+
+def walkthrough(topic):
+    if topic not in FLOWS:
+        return ""
+    first, second, third, time, space = FLOWS[topic]
+    return (f"**Step by step**\n\n1. {first}.\n2. {second}.\n3. {third}."
+            f"\n\n**Time complexity** {time} · **Auxiliary space** {space}"
+            "\n\n_Assumes constant-cost arithmetic and excludes input and printed output._")
 
 
 def explain(text, state, detailed=False, language="English", translations=None):
     q = re.sub(r"[-_\s]+", " ", text.casefold().strip(" ?!.।")).strip()
     q = re.sub(r"\bf[ie]b+[oa]n+a?c+h?i\b", "fibonacci", q)
     q = re.sub(r" (?:please|chahiye|batao+|do)$", "", q)
+    q = re.sub(r"^(?:please )?(?:(?:give|show|tell) me |mujhe )?(?:a |an )?", "", q)
     mode = None
-    for kind, pattern in (("long", LONG), ("short", SHORT), ("code", CODE)):
+    follow_up = False
+    for kind, pattern in (("steps", r"(?:time |space |time and space )?complexity|step by step|explain the logic|dry run"), ("long", LONG), ("short", SHORT), ("code", CODE)):
         if re.fullmatch(pattern, q):
             mode = kind
+            follow_up = True
             q = state.get("chat_topic") or ""
             break
         match = re.fullmatch(rf"(.+?) (?:{pattern})", q)
@@ -138,10 +171,31 @@ def explain(text, state, detailed=False, language="English", translations=None):
         return summary
     if mode is None and not detailed:
         return summary
-    body = summary
+    flow = walkthrough(state["chat_topic"])
+    if mode == "steps" and flow:
+        return flow
+    parts = [] if follow_up else [summary]
+    if follow_up and mode == "long":
+        # Extend an already detailed example with a new exercise.
+        previous = next((m["content"] for m in reversed(state.get("messages", []))
+                         if m.get("role") == "assistant" and m.get("source") == "StudyMate · Python examples"), "")
+        if detail in previous:
+            extra = {
+                "fibonacci": "Trace a fifth iteration. After printing 0, 1, 1, 2, the pair is (3, 5). Print 3 and advance to (5, 8). With zero requested terms the loop prints nothing. Storing the full sequence instead of printing each term needs O(n) slots.",
+                "loop": "Try range(2, 9, 2). Start at 2 and add 2 after each pass. You get 2, 4, 6, 8. The next value is 10, so the loop stops. A positive step with a start above the stop produces no iterations.",
+                "while": "Set n to 0 before entering the loop. The first condition is false, so nothing prints. Now try n = 2. It prints 2 and 1. Removing the decrement would leave the condition true indefinitely.",
+                "if": "Check the boundaries. A score of 39 fails, 40 passes, 74 passes and 75 earns a distinction. Testing the lower threshold first would incorrectly send 75 to the Pass branch.",
+                "nested loop": "For four rows the inner loop runs 1 + 2 + 3 + 4 = 10 times. Eight rows require 36 iterations. Doubling the row count nearly quadruples the work for large inputs.",
+                "python": "Consider an empty marks list. Its length is zero, so the division would fail. Check that marks contains values before computing the mean. For a single mark, the mean equals that mark.",
+            }.get(state["chat_topic"])
+            if extra:
+                return "**Try a variation**\n\n" + extra + "\n\n" + flow
     if mode == "long" or (detailed and mode != "code" and q != "python"):
-        body += "\n\n" + detail
-    return body + "\n\n**Python example**\n\n```python\n" + code + "\n```\n\n**Output**\n\n```text\n" + output + "\n```"
+        parts.append(detail)
+    if flow and mode != "code":
+        parts.append(flow)
+    parts.append("**Python example**\n\n```python\n" + code + "\n```\n\n**Output**\n\n```text\n" + output + "\n```")
+    return "\n\n".join(parts)
 
 
 def calculate(text, state):

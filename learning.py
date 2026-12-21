@@ -45,8 +45,8 @@ def balanced(pool,count,rng):
 def lookup(text,previous=None):
     q=re.sub(r"[?!.।]","",text.casefold()).strip()
     follow={"example":"example","example do":"example","give me an example":"example","उदाहरण दो":"example","common mistake":"trap","mistake":"trap","short answer":"short","short me":"short"}
-    if re.fullmatch(r"(?:long|full|detailed)(?: ans(?:w(?:e(?:r)?)?)?)?|explain in detail|detail me", q):
-        return LESSONS.get(previous), "Detailed"
+    if re.fullmatch(r"(?:please )?(?:give me )?(?:a )?(?:long|full|detailed)(?: ans(?:w(?:e(?:r)?)?)?)?|explain in detail|detail me", q):
+        return LESSONS.get(previous), "expand"
     if q in follow:
         return LESSONS.get(previous),follow[q]
     for name,item in LESSONS.items():
@@ -60,6 +60,9 @@ def lesson_text(item,language,style,data):
         ans=data.loc[data.question==item["question"],"answer"].iloc[0]
     else:
         ans=item[language.lower()]
+    if style == "expand":
+        return (f"**Worked example**\n\n{item['example']}\n\n**Common mistake**\n\n{item['trap']}"
+                f"\n\n**Apply it**\n\n{item['challenge']}\n\n**Answer** {item['right']}\n\n{item['why']}")
     if style in ("example","trap"):
         return item[style]
     if style=="Detailed":

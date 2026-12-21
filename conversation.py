@@ -1,5 +1,6 @@
 """Small talk and opt-in general answers. No shared conversation state."""
 import json
+import academic
 import re
 import urllib.request
 from local_tutor import RESTRICTED, _NoRedirect
@@ -75,17 +76,13 @@ def small_talk(text, state, language):
 
 def general_answer(question, history, api_key, language, style):
     """Only invoked with explicit opt-in. Never expose provider errors in the UI."""
-    if not question.strip() or len(question) > 1600 or RESTRICTED.search(question):
+    if not question.strip() or len(question) > 4000 or RESTRICTED.search(question):
         return None
-    messages = [{"role": m["role"], "content": m["content"][:900]} for m in history[-6:]]
+    messages = academic.context(history)
     messages.append({"role": "user", "content": question})
-    payload = dict(model="gpt-5-mini", store=False, max_output_tokens=1200,
+    payload = dict(model="gpt-5-mini", store=False, max_output_tokens=2600,
                    reasoning={"effort":"minimal"}, input=messages,
-                   instructions=("You are StudyMate AI, a friendly AI assistant for students. "
-                                 "Answer everyday and academic questions naturally. Use examples when helpful. "
-                                 "Ask for clarification if needed. Do not invent facts, sources or live information. "
-                                 "Keep responses suitable for minors. Avoid risky instructions and professional advice. "
-                                 f"Language preference: {language}. Match Hindi or Hinglish when used. Style: {style}."))
+                   instructions=academic.PROMPT + f"\nPreferred language: {language}. Default style: {style}.")
     req = urllib.request.Request("https://api.openai.com/v1/responses", data=json.dumps(payload).encode(),
                                  headers={"Authorization": "Bearer " + api_key, "Content-Type": "application/json"})
     try:
