@@ -18,6 +18,7 @@ import advanced as studio
 import acronym_glossary as glossary
 import smart_calculator
 import conversation
+import coding_tutor
 import os
 import local_tutor
 import learning
@@ -574,7 +575,7 @@ def apply_progress(st, progress):
     for key in list(st.session_state.keys()):
         if (key.startswith(("written_", "case_", "retry_", "rev_", "answer_", "check_", "pick_", "draft_","show_","lab_","chat_topic")) or key in {
             "quiz", "quiz_id", "quiz_subject", "quiz_result", "quiz_mode",
-            "messages", "chat_name", "chat_prompt", "chat_cloud", "cloud_start", "flash_mode", "flash_index", "flash_revealed",
+            "messages", "chat_name", "chat_pending", "chat_prompt", "chat_cloud", "cloud_start", "flash_mode", "flash_index", "flash_revealed",
             "document_result", "progress_error", "profile_code", "answer_feedback",
             "tutor_upload", "tutor_question", "resume_profile",
         }):
@@ -1381,7 +1382,7 @@ def chatbot(st, data):
                         st.caption("Start Ollama first. See README for details.")
             if active and st.button("Clear chat history", icon=":material/delete_outline:"):
                 st.session_state.messages = []
-                for field in ("chat_topic", "chat_name", "cloud_start", "chat_prompt"):
+                for field in ("chat_topic", "chat_name", "chat_pending", "cloud_start", "chat_prompt"):
                     st.session_state.pop(field, None)
                 st.rerun()
 
@@ -1404,6 +1405,14 @@ def chatbot(st, data):
             source = ""
             if answer is None:
                 question = conversation.clean_question(question)
+                answer = coding_tutor.calculate(question, st.session_state)
+                if answer:
+                    source = "StudyMate calculator"
+                else:
+                    answer = coding_tutor.explain(question, st.session_state, style == "Detailed", language, load_multilingual)
+                    if answer:
+                        source = "StudyMate · Python examples"
+            if answer is None:
                 lookup_query = question
                 if glossary.has_full_form_intent(question) and not glossary.recognized_terms(question):
                     # Only resolve a generic follow-up, never substitute for an unknown explicitly named term.
@@ -1468,12 +1477,16 @@ def chatbot(st, data):
             examples = [
                 ("Primary key kya hai", "key"), ("What is Python?", "code"),
                 ("DBMS ka full form", "menu_book"), ("Calculate 25 + 42", "calculate"),
-                ("Convert 101101 to decimal", "swap_horiz"),
+                ("Convert 101101 to decimal", "swap_horiz"), ("Fibonacci series", "functions"),
             ]
             with st.container(horizontal=True, key="chat_starters"):
                 for idx, (example, icon) in enumerate(examples):
                     st.button(example, icon=f":material/{icon}:", key=f"quick_{idx}",
                               on_click=queue_chat_question, args=(st, example))
+        elif st.session_state.get("chat_topic") in coding_tutor.TOPICS:
+            with st.container(horizontal=True):
+                for prompt in ("Long answer", "Short answer", "Code with output"):
+                    st.button(prompt, on_click=queue_chat_question, args=(st, prompt))
         elif st.session_state.get("chat_topic") in learning.LESSONS:
             with st.container(horizontal=True):
                 for prompt in ("example do", "common mistake"):

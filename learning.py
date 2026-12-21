@@ -45,6 +45,8 @@ def balanced(pool,count,rng):
 def lookup(text,previous=None):
     q=re.sub(r"[?!.।]","",text.casefold()).strip()
     follow={"example":"example","example do":"example","give me an example":"example","उदाहरण दो":"example","common mistake":"trap","mistake":"trap","short answer":"short","short me":"short"}
+    if re.fullmatch(r"(?:long|full|detailed)(?: ans(?:w(?:e(?:r)?)?)?)?|explain in detail|detail me", q):
+        return LESSONS.get(previous), "Detailed"
     if q in follow:
         return LESSONS.get(previous),follow[q]
     for name,item in LESSONS.items():
