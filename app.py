@@ -1555,13 +1555,13 @@ def quiz_page(st, data, adaptive=False):
         st.caption("Rule-based adaptive selection uses your quiz history. Without history, it starts with new questions.")
     else:
         page_header(st, "MCQ & Quiz", "Choose a subject, take a quiz, and review your answers.", "📝")
-    source = "bank" if adaptive else st.selectbox("Test type",["Python basics · MCQs","Python · Short answers","All subjects · Question bank"],key="quiz_source")
-    if source=="Python · Short answers":
-        mcq.written(st)
-        return
-    quick=source=="Python basics · MCQs"
-    if quick:
-        subject="Python"
+    source = "bank" if adaptive else st.selectbox("Test type",["Subject MCQs","Short answers","All subjects · Question bank"],key="quiz_source")
+    quick = source == "Subject MCQs"
+    if quick or source == "Short answers":
+        subject = st.selectbox("Subject", mcq.SUBJECTS, key="short_subject")
+        if source == "Short answers":
+            mcq.written(st, subject)
+            return
         with st.container(border=True):
             count,generate=mcq.setup(st)
     else:
@@ -1593,7 +1593,7 @@ def quiz_page(st, data, adaptive=False):
 
     if generate:
         if quick:
-            quiz=mcq.build(count)
+            quiz=mcq.build(count, subject=subject)
         else:
             quiz = (make_adaptive_quiz(filtered, subject, count, st.session_state.get("quiz_history", []),option_bank=data if unit in units else None)
                     if adaptive else make_quiz(data if unit in units else filtered, subject, count,
@@ -1612,8 +1612,9 @@ def quiz_page(st, data, adaptive=False):
         st.info("Choose the test length and press Start Test." if quick else "Choose a subject and generate a quiz to begin.")
         return
     quiz_id = st.session_state.quiz_id
-    if not adaptive and st.session_state.quiz_subject!="Mistake review" and bool(quiz[0].get("short"))!=quick:
-        return
+    if not adaptive and st.session_state.quiz_subject != "Mistake review":
+        if bool(quiz[0].get("short")) != quick or st.session_state.quiz_subject != subject:
+            return
     st.subheader(f"Practice quiz · {st.session_state.quiz_subject}")
     st.caption(f"{len(quiz)} questions · Choose one answer per question.")
     if adaptive:

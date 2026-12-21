@@ -1,0 +1,951 @@
+subject,question,correct,explanation
+AI,What enables machines to perform tasks that normally require human intelligence?,Artificial Intelligence,Artificial Intelligence enables machines to perform tasks that normally require human intelligence.
+AI,What enables computers to learn patterns from data?,Machine Learning,Machine Learning enables computers to learn patterns from data.
+AI,What uses multilayer neural networks to learn complex patterns?,Deep Learning,Deep Learning uses multilayer neural networks to learn complex patterns.
+AI,What helps computers understand and process human language?,NLP,Natural Language Processing helps computers understand and process human language.
+AI,What creates new content such as text and images?,Generative AI,Generative AI creates new content such as text and images.
+AI,What trains a model using examples that include known target labels or values?,supervised learning,Supervised learning trains a model using examples that include known target labels or values.
+AI,What discovers patterns or groups in data without known target labels?,unsupervised learning,Unsupervised learning discovers patterns or groups in data without known target labels.
+AI,What learns a strategy through interactions and reward feedback?,reinforcement learning,Reinforcement learning learns a strategy through interactions and reward feedback.
+AI,What uses domain knowledge and rules to support decisions in a specific field?,expert system,An expert system uses domain knowledge and rules to support decisions in a specific field.
+AI,What evaluates whether a machine can produce conversation indistinguishable from a human in a particular test setup?,Turing Test,The Turing Test evaluates whether a machine can produce conversation indistinguishable from a human in a particular test setup.
+AI,What is a model built from connected computational units that transform information through learned parameters?,neural network,A neural network is a model built from connected computational units that transform information through learned parameters.
+AI,What enables computers to analyze visual information such as images and video?,computer vision,Computer vision enables computers to analyze visual information such as images and video.
+AI,What identifies the emotional polarity or opinion expressed in text?,sentiment analysis,Sentiment analysis identifies the emotional polarity or opinion expressed in text.
+AI,What estimates how promising a search state is to guide problem solving?,heuristic,A heuristic estimates how promising a search state is to guide problem solving.
+AI,What explores neighboring states level by level using a queue?,breadth first search,Breadth first search explores neighboring states level by level using a queue.
+AI,What explores one branch as far as possible before backtracking?,depth first search,Depth first search explores one branch as far as possible before backtracking.
+AI,What is software that interacts with users through natural language conversation?,chatbot,A chatbot is software that interacts with users through natural language conversation.
+AI,What weights words according to their frequency in a document and their rarity across a document collection?,TF-IDF,TF-IDF weights words according to their frequency in a document and their rarity across a document collection.
+AI,What measures the directional similarity of two nonzero vectors using their normalized dot product?,cosine similarity,Cosine similarity measures the directional similarity of two nonzero vectors using their normalized dot product.
+AI,What is a systematic tendency for a system to produce unfair or distorted outcomes?,AI bias,AI bias is a systematic tendency for a system to produce unfair or distorted outcomes.
+AI,What perceives its environment and selects actions to achieve a goal?,intelligent agent,An intelligent agent perceives its environment and selects actions to achieve a goal.
+AI,What represents the possible configurations and actions of a problem?,state space,A state space represents the possible configurations and actions of a problem.
+AI,What explores states without using a problem-specific estimate of the remaining distance to a goal?,uninformed search,Uninformed search explores states without using a problem-specific estimate of the remaining distance to a goal.
+AI,What uses additional knowledge such as a heuristic to guide the exploration of states?,informed search,Informed search uses additional knowledge such as a heuristic to guide the exploration of states.
+AI,What prioritizes states by combining the cost already incurred with an estimate of the remaining goal cost?,A-star search,A-star search prioritizes states by combining the cost already incurred with an estimate of the remaining goal cost.
+AI,What repeatedly moves toward a neighboring state with a better evaluation until no improvement is found?,hill climbing,Hill climbing repeatedly moves toward a neighboring state with a better evaluation until no improvement is found.
+AI,What selects a move by assuming opposing players choose actions that optimize their own outcomes?,minimax algorithm,Minimax selects a move by assuming opposing players choose actions that optimize their own outcomes.
+AI,What skips irrelevant branches of a minimax search without changing its final decision?,alpha-beta pruning,Alpha-beta pruning skips irrelevant branches of a minimax search without changing its final decision.
+AI,What organizes information in a form that an AI system can use for reasoning?,knowledge representation,Knowledge representation organizes information in a form that an AI system can use for reasoning.
+AI,What applies rules to known facts to derive additional conclusions?,forward chaining,Forward chaining applies rules to known facts to derive additional conclusions.
+AI,What starts with a proposed conclusion and searches for facts or rules that support it?,backward chaining,Backward chaining starts with a proposed conclusion and searches for facts or rules that support it.
+AI,What applies logical rules to stored knowledge to derive conclusions?,inference engine,An inference engine applies logical rules to stored knowledge to derive conclusions.
+AI,What divides text into units such as words or subword tokens for processing?,tokenization,Tokenization divides text into units such as words or subword tokens for processing.
+AI,What searches for solutions by iteratively evolving a population using selection and variation?,genetic algorithm,A genetic algorithm searches for solutions by iteratively evolving a population using selection and variation.
+AI,What occurs when a model learns training-specific patterns or noise and performs poorly on unseen examples?,overfitting,Overfitting occurs when a model learns training-specific patterns or noise and performs poorly on unseen examples.
+AI,What is an agent that selects actions expected to achieve its goals given available information?,rational agent,An agent that selects actions expected to achieve its goals given available information.
+AI,What is an agent that chooses actions by considering whether they lead to desired goal states?,goal-based agent,An agent that chooses actions by considering whether they lead to desired goal states.
+AI,What is a numerical representation used to compare the desirability of outcomes?,utility function,A numerical representation used to compare the desirability of outcomes.
+AI,What is an agent that chooses actions using current perceptions and predefined rules?,reflex agent,An agent that chooses actions using current perceptions and predefined rules.
+AI,What is an agent that improves its performance from experience or feedback?,learning agent,An agent that improves its performance from experience or feedback.
+AI,What is a specification of initial state actions transition rules goal and path cost?,problem formulation,A specification of initial state actions transition rules goal and path cost.
+AI,What is the set of discovered search nodes that have not yet been explored?,search frontier,The set of discovered search nodes that have not yet been explored.
+AI,What is a test determining whether a state satisfies the problem objective?,goal test,A test determining whether a state satisfies the problem objective.
+AI,What is a search that expands the frontier node with the lowest cumulative path cost?,uniform cost search,A search that expands the frontier node with the lowest cumulative path cost.
+AI,What is a search that prioritizes states with the most promising heuristic estimate?,greedy best-first search,A search that prioritizes states with the most promising heuristic estimate.
+AI,What is a heuristic that never overestimates the minimum remaining cost to a goal?,admissible heuristic,A heuristic that never overestimates the minimum remaining cost to a goal.
+AI,What is a problem defined by variables domains and rules restricting allowed value combinations?,constraint satisfaction problem,A problem defined by variables domains and rules restricting allowed value combinations.
+AI,What is an organized collection of facts and rules used by a reasoning system?,knowledge base,An organized collection of facts and rules used by a reasoning system.
+AI,What is a logical system using statements that can be true or false and logical connectives?,propositional logic,A logical system using statements that can be true or false and logical connectives.
+AI,What is an expression describing a property or relationship that depends on its arguments?,predicate,An expression describing a property or relationship that depends on its arguments.
+DBMS,What is software used to manage databases?,DBMS,DBMS is software used to manage databases.
+DBMS,What stands for Structured Query Language and is used to query and manage relational data?,SQL,SQL stands for Structured Query Language and is used to query and manage relational data.
+DBMS,Which key uniquely identifies a row and cannot contain NULL values?,primary key,A primary key uniquely identifies each record in a table. It cannot contain duplicate keys or NULL values.
+DBMS,What references a key in another or the same table to support relational integrity?,foreign key,A foreign key references a key in another or the same table to support relational integrity.
+DBMS,What is an organized collection of data that can be accessed and managed?,database,A database is an organized collection of data that can be accessed and managed.
+DBMS,What represents data using tables and relationships between them?,relational database,A relational database represents data using tables and relationships between them.
+DBMS,What defines the structure of database objects and their relationships?,database schema,A database schema defines the structure of database objects and their relationships.
+DBMS,What organizes relational tables to reduce unnecessary redundancy and update anomalies?,normalization,Database normalization organizes relational tables to reduce unnecessary redundancy and update anomalies.
+DBMS,What requires relational attributes to contain atomic values without repeating groups?,first normal form,First normal form requires relational attributes to contain atomic values without repeating groups.
+DBMS,What combines rows from tables according to a specified condition?,SQL join,A SQL join combines rows from tables according to a specified condition.
+DBMS,What returns rows that satisfy the join condition in both inputs?,inner join,An inner join returns rows that satisfy the join condition in both inputs.
+DBMS,What returns every row from the left input and matching rows from the right input when available?,left join,A left join returns every row from the left input and matching rows from the right input when available.
+DBMS,What is a logical unit of database operations that is committed or rolled back together?,transaction,A transaction is a logical unit of database operations that is committed or rolled back together.
+DBMS,What stands for atomicity consistency isolation and durability in transaction processing?,ACID,ACID stands for atomicity consistency isolation and durability in transaction processing.
+DBMS,What is a data structure that can speed up retrieval of records?,database index,A database index is a data structure that can speed up retrieval of records.
+DBMS,What is a named query that can be used like a virtual table?,view,A view is a named query that can be used like a virtual table.
+DBMS,What retrieves data from a table or another query result?,SELECT query,SELECT retrieves data from a table or another query result.
+DBMS,What filters rows according to a condition?,WHERE clause,A WHERE clause filters rows according to a condition.
+DBMS,What groups rows so aggregate functions can summarize each group?,GROUP BY clause,GROUP BY groups rows so aggregate functions can summarize each group.
+DBMS,What is a recoverable copy of database information used to restore data after loss or failure?,database backup,A database backup is a recoverable copy of database information used to restore data after loss or failure.
+DBMS,What is a minimal combination of attributes that uniquely identifies a row?,candidate key,A candidate key is a minimal combination of attributes that uniquely identifies a row.
+DBMS,What uniquely identifies records using more than one attribute?,composite key,A composite key uniquely identifies records using more than one attribute.
+DBMS,What is a distinguishable object or concept represented in a database model?,entity,An entity is a distinguishable object or concept represented in a database model.
+DBMS,"Which diagram shows entities, their attributes and relationships?",ER diagram,An entity relationship diagram represents entities their attributes and their relationships.
+DBMS,What requires first normal form and no partial dependencies of non-key attributes on a candidate key?,second normal form,Second normal form requires first normal form and no partial dependencies of non-key attributes on a candidate key.
+DBMS,What requires first and second normal form and generally removes transitive dependencies of non-key attributes on keys?,third normal form,Third normal form requires first and second normal form and generally removes transitive dependencies of non-key attributes on keys.
+DBMS,What states that one set of attribute values determines another set?,functional dependency,A functional dependency states that one set of attribute values determines another set.
+DBMS,What occurs when the same information is stored unnecessarily in multiple places?,data redundancy,Data redundancy occurs when the same information is stored unnecessarily in multiple places.
+DBMS,What ensures foreign key values refer to existing referenced keys or allowed null values?,referential integrity,Referential integrity ensures foreign key values refer to existing referenced keys or allowed null values.
+DBMS,What adds new rows to a database table?,SQL INSERT,INSERT adds new rows to a database table.
+DBMS,What modifies existing rows that satisfy a specified condition?,SQL UPDATE,UPDATE modifies existing rows that satisfy a specified condition.
+DBMS,What removes rows from a table according to a selection condition?,SQL DELETE,DELETE removes rows from a table according to a selection condition.
+DBMS,What filters grouped query results after aggregation?,HAVING clause,HAVING filters grouped query results after aggregation.
+DBMS,What occurs when transactions wait on resources held by each other with no progress possible?,database deadlock,A database deadlock occurs when transactions wait on resources held by each other with no progress possible.
+DBMS,What cancels uncommitted transaction changes and restores the relevant prior state?,rollback,Rollback cancels uncommitted transaction changes and restores the relevant prior state.
+DBMS,What is an artificial identifier created independently of the business attributes of a record?,surrogate key,An artificial identifier created independently of the business attributes of a record.
+DBMS,What is a key formed from attributes that already have meaning in the represented domain?,natural key,A key formed from attributes that already have meaning in the represented domain.
+DBMS,What is a database constraint that restricts duplicate values or combinations according to its rules?,unique constraint,A database constraint that restricts duplicate values or combinations according to its rules.
+DBMS,What is a database constraint requiring a column to contain a non-null value?,NOT NULL constraint,A database constraint requiring a column to contain a non-null value.
+DBMS,What is a constraint that limits stored values using a specified condition?,CHECK constraint,A constraint that limits stored values using a specified condition.
+DBMS,What is a row representing one combination of attribute values in a relation?,database tuple,A row representing one combination of attribute values in a relation.
+DBMS,What is a named column describing a property in a relational schema?,relation attribute,A named column describing a property in a relational schema.
+DBMS,What is a relationship where one entity can be associated with many instances of another entity?,one-to-many relationship,A relationship where one entity can be associated with many instances of another entity.
+DBMS,What is a relationship where multiple instances of either entity can relate to multiple instances of the other?,many-to-many relationship,A relationship where multiple instances of either entity can relate to multiple instances of the other.
+DBMS,What is a join producing the Cartesian product of its two inputs?,cross join,A join producing the Cartesian product of its two inputs.
+DBMS,What is a query nested within another SQL statement?,SQL subquery,A query nested within another SQL statement.
+DBMS,What is a function such as SUM or COUNT that summarizes a group of values?,aggregate function,A function such as SUM or COUNT that summarizes a group of values.
+DBMS,What is a keyword that removes duplicate rows from the selected result columns?,SQL DISTINCT keyword,A keyword that removes duplicate rows from the selected result columns.
+DBMS,What is a clause that specifies the ordering of query results?,ORDER BY clause,A clause that specifies the ordering of query results.
+DBMS,What is a named database program that can be invoked to execute a defined operation?,stored procedure,A named database program that can be invoked to execute a defined operation.
+Networking,What is a Local Area Network covering a limited area?,LAN,LAN is a Local Area Network covering a limited area.
+Networking,What resolves domain names to records such as IP addresses?,DNS,DNS resolves domain names to records such as IP addresses.
+Networking,What identifies a network interface for communication using Internet Protocol?,IP address,An IP address identifies a network interface for communication using Internet Protocol.
+Networking,What connects networks across large geographical distances?,WAN,A Wide Area Network connects networks across large geographical distances.
+Networking,What connects networks across a city or similar area?,MAN,A Metropolitan Area Network connects networks across a city or similar area.
+Networking,What describes the physical or logical arrangement of devices and communication links?,network topology,Network topology describes the physical or logical arrangement of devices and communication links.
+Networking,What organizes network communication into seven conceptual layers?,OSI model,The OSI model organizes network communication into seven conceptual layers.
+Networking,What is a suite of protocols used for communication across interconnected networks?,TCP/IP,TCP/IP is a suite of protocols used for communication across interconnected networks.
+Networking,What forwards packets between networks based on routing information?,router,A router forwards packets between networks based on routing information.
+Networking,What forwards frames within a network using information such as MAC addresses?,switch,A network switch forwards frames within a network using information such as MAC addresses.
+Networking,What repeats received signals to its other ports?,hub,A hub repeats received signals to its other ports.
+Networking,What is a link-layer identifier used by network interfaces?,MAC address,A MAC address is a link-layer identifier used by network interfaces.
+Networking,What is an Internet Protocol version that uses 32-bit addresses?,IPv4,IPv4 is an Internet Protocol version that uses 32-bit addresses.
+Networking,What is an Internet Protocol version that uses 128-bit addresses?,IPv6,IPv6 is an Internet Protocol version that uses 128-bit addresses.
+Networking,What provides devices with network configuration such as IP addresses automatically?,DHCP,DHCP provides devices with network configuration such as IP addresses automatically.
+Networking,What resolves an IPv4 address to a link-layer address on a local network?,ARP,ARP resolves an IPv4 address to a link-layer address on a local network.
+Networking,What separates the network portion of an IPv4 address from its host portion?,subnet mask,A subnet mask separates the network portion of an IPv4 address from its host portion.
+Networking,What combines multiple signals or data streams for transmission over a shared channel?,multiplexing,Multiplexing combines multiple signals or data streams for transmission over a shared channel.
+Networking,What uses polynomial calculations to help detect transmission errors?,CRC,Cyclic Redundancy Check uses polynomial calculations to help detect transmission errors.
+Networking,What controls network traffic according to configured security rules?,firewall,A firewall controls network traffic according to configured security rules.
+Networking,What regenerates or retransmits signals to extend a communication link?,repeater,A repeater regenerates or retransmits signals to extend a communication link.
+Networking,What describes a channel's capacity to carry data over time?,network bandwidth,Bandwidth describes a channel's capacity to carry data over time.
+Networking,What is the time required for data or a signal to travel from source to destination?,network latency,Latency is the time required for data or a signal to travel from source to destination.
+Networking,What divides data into packets that share network links and are forwarded toward their destinations?,packet switching,Packet switching divides data into packets that share network links and are forwarded toward their destinations.
+Networking,What reserves a communication path for the duration of a connection?,circuit switching,Circuit switching reserves a communication path for the duration of a connection.
+Networking,What represents each bit using a transition at the middle of its bit interval?,Manchester encoding,Manchester encoding represents each bit using a transition at the middle of its bit interval.
+Networking,What allocates different time slots on a shared channel to different signals?,time division multiplexing,Time division multiplexing allocates different time slots on a shared channel to different signals.
+Networking,What assigns separate frequency bands to multiple signals sharing a channel?,frequency division multiplexing,Frequency division multiplexing assigns separate frequency bands to multiple signals sharing a channel.
+Networking,What is the reduction in signal strength as a signal travels through a medium?,attenuation,Attenuation is the reduction in signal strength as a signal travels through a medium.
+Networking,What checks whether transmitted data may have been altered during communication?,error detection,Error detection checks whether transmitted data may have been altered during communication.
+Networking,What sends one frame and waits for acknowledgment before sending or retransmitting another?,Stop-and-Wait ARQ,Stop-and-Wait ARQ sends one frame and waits for acknowledgment before sending or retransmitting another.
+Networking,Which protocol carries network errors and diagnostic messages?,ICMP,ICMP carries control and diagnostic messages associated with Internet Protocol communication.
+Networking,What modifies packet address information when traffic crosses between address domains?,network address translation,Network address translation modifies packet address information when traffic crosses between address domains.
+Networking,What represents IP address prefixes using variable-length network prefix notation?,CIDR,Classless Inter-Domain Routing represents IP address prefixes using variable-length network prefix notation.
+Networking,Which transport protocol sends datagrams without guaranteeing delivery or ordering?,UDP,TCP provides a reliable ordered byte stream while UDP sends independent datagrams without built-in delivery guarantees.
+Networking,Which term describes communication that allows simultaneous transmission in both directions?,full-duplex communication,Communication that allows simultaneous transmission in both directions.
+Networking,Which term describes communication that supports both directions but not simultaneously?,half-duplex communication,Communication that supports both directions but not simultaneously.
+Networking,Which term describes communication that sends information in only one direction?,simplex communication,Communication that sends information in only one direction.
+Networking,What is a material path such as copper cable or optical fiber that supports signal propagation?,guided transmission medium,A material path such as copper cable or optical fiber that supports signal propagation.
+Networking,What is a communication channel that carries signals through free space without a physical guiding cable?,unguided transmission medium,A communication channel that carries signals through free space without a physical guiding cable.
+Networking,What is a transmission medium that carries information using light guided through a fiber?,optical fiber,A transmission medium that carries information using light guided through a fiber.
+Networking,What is a cable made of twisted conductor pairs to reduce electromagnetic interference?,twisted-pair cable,A cable made of twisted conductor pairs to reduce electromagnetic interference.
+Networking,What is a cable containing a central conductor surrounded by insulation and a conductive shield?,coaxial cable,A cable containing a central conductor surrounded by insulation and a conductive shield.
+Networking,What is an error pattern affecting multiple bit positions within a span of transmitted data?,burst error,An error pattern affecting multiple bit positions within a span of transmitted data.
+Networking,What is an extra bit that makes a chosen count of ones even or odd for basic error detection?,parity bit,An extra bit that makes a chosen count of ones even or odd for basic error detection.
+Networking,What is an error-control method that retransmits only selected missing or damaged frames?,selective repeat ARQ,An error-control method that retransmits only selected missing or damaged frames.
+Networking,What is an error-control method that may retransmit a failed frame and subsequent outstanding frames?,Go-Back-N ARQ,An error-control method that may retransmit a failed frame and subsequent outstanding frames.
+Networking,What is a table containing route information used to select packet forwarding paths?,routing table,A table containing route information used to select packet forwarding paths.
+Networking,What is a router used to reach networks outside a host's local subnet?,default gateway,A router used to reach networks outside a host's local subnet.
+Networking,What is a formatted unit of information exchanged by entities at a particular communication layer?,protocol data unit,A formatted unit of information exchanged by entities at a particular communication layer.
+Cloud,What delivers computing resources over a network?,cloud computing,Cloud computing delivers computing resources over a network.
+Cloud,What stands for Amazon Web Services?,AWS,AWS stands for Amazon Web Services.
+Cloud,What is a cloud object storage service?,Amazon S3,Amazon S3 is a cloud object storage service.
+Cloud,What provides virtualized computing resources such as servers and storage?,IaaS,Infrastructure as a Service provides virtualized computing resources such as servers and storage.
+Cloud,What provides a managed environment for developing and deploying applications?,PaaS,Platform as a Service provides a managed environment for developing and deploying applications.
+Cloud,What delivers an application to users over a network?,SaaS,Software as a Service delivers an application to users over a network.
+Cloud,What offers computing services through a cloud provider to multiple customers?,public cloud,A public cloud offers computing services through a cloud provider to multiple customers.
+Cloud,What provides cloud infrastructure for exclusive use by one organization?,private cloud,A private cloud provides cloud infrastructure for exclusive use by one organization.
+Cloud,What combines separate cloud environments with integration between them?,hybrid cloud,A hybrid cloud combines separate cloud environments with integration between them.
+Cloud,What supplies virtual computing instances in the AWS cloud?,Amazon EC2,Amazon EC2 supplies virtual computing instances in the AWS cloud.
+Cloud,What provides block storage volumes that can be used with EC2 instances?,Amazon EBS,Amazon EBS provides block storage volumes that can be used with EC2 instances.
+Cloud,What is a container for objects stored in Amazon S3?,S3 bucket,An S3 bucket is a container for objects stored in Amazon S3.
+Cloud,What is a managed service for relational database engines?,Amazon RDS,Amazon RDS is a managed service for relational database engines.
+Cloud,What is a managed NoSQL database service supporting key-value and document data models?,Amazon DynamoDB,Amazon DynamoDB is a managed NoSQL database service supporting key-value and document data models.
+Cloud,What controls access to AWS resources?,AWS IAM,AWS Identity and Access Management controls access to AWS resources.
+Cloud,What is an identity with permissions that authorized entities can assume?,IAM role,An IAM role is an identity with permissions that authorized entities can assume.
+Cloud,What collects and monitors operational metrics and logs?,Amazon CloudWatch,Amazon CloudWatch collects and monitors operational metrics and logs.
+Cloud,What records supported AWS account activity and API events for auditing?,AWS CloudTrail,AWS CloudTrail records supported AWS account activity and API events for auditing.
+Cloud,What divides cloud security responsibilities between the provider and the customer depending on the service?,shared responsibility model,The shared responsibility model divides cloud security responsibilities between the provider and the customer depending on the service.
+Cloud,What is the ability to adjust computing capacity to changing resource demands?,cloud scalability,Cloud scalability is the ability to adjust computing capacity to changing resource demands.
+Cloud,What enables resources to expand or shrink as demand changes?,elasticity,Elasticity enables resources to expand or shrink as demand changes.
+Cloud,What designs systems to continue operating despite failures of individual components?,high availability,High availability designs systems to continue operating despite failures of individual components.
+Cloud,What abstracts physical computing resources into virtual environments that can be managed independently?,cloud virtualization,Cloud virtualization abstracts physical computing resources into virtual environments that can be managed independently.
+Cloud,What manages data as objects that contain content and associated metadata?,object storage,Object storage manages data as objects that contain content and associated metadata.
+Cloud,What organizes data into addressable blocks typically presented as virtual disks?,block storage,Block storage organizes data into addressable blocks typically presented as virtual disks.
+Cloud,What is a geographic area containing a provider's infrastructure resources?,cloud region,A cloud region is a geographic area containing a provider's infrastructure resources.
+Cloud,What is an isolated infrastructure location within a cloud region?,availability zone,An availability zone is an isolated infrastructure location within a cloud region.
+Cloud,What distributes incoming requests among backend resources to improve service availability and capacity?,load balancer,A load balancer distributes incoming requests among backend resources to improve service availability and capacity.
+Cloud,What adjusts available computing capacity according to configured demand or performance conditions?,automatic scaling,Automatic scaling adjusts available computing capacity according to configured demand or performance conditions.
+Cloud,What acts as a virtual traffic filter for supported AWS resources?,EC2 security group,A security group acts as a virtual traffic filter for supported AWS resources.
+Cloud,What is a point-in-time backup of data from a block storage volume?,EBS snapshot,An EBS snapshot is a point-in-time backup of data from a block storage volume.
+Cloud,What is an individual stored item consisting of data and metadata within a bucket?,S3 object,An S3 object is an individual stored item consisting of data and metadata within a bucket.
+Cloud,What handles selected administrative infrastructure tasks on behalf of the customer?,managed database service,A managed database service handles selected administrative infrastructure tasks on behalf of the customer.
+Cloud,What observes resource health usage and performance through measurements and events?,cloud monitoring,Cloud monitoring observes resource health usage and performance through measurements and events.
+Cloud,What balances workload requirements with efficient resource usage and spending?,cloud cost optimization,Cloud cost optimization balances workload requirements with efficient resource usage and spending.
+Cloud,Which term describes allocating computing storage or network resources for an application or workload?,resource provisioning,Allocating computing storage or network resources for an application or workload.
+Cloud,What is a reusable template for creating configured virtual machines?,cloud machine image,A reusable template for creating configured virtual machines.
+Cloud,What is a running or provisioned virtual computer in a virtualized environment?,virtual machine instance,A running or provisioned virtual computer in a virtualized environment.
+Cloud,What is a packaged template including application files and dependencies for container execution?,container image,A packaged template including application files and dependencies for container execution.
+Cloud,Which term describes code executed on demand through a service that manages the underlying computing environment?,serverless function,Code executed on demand through a service that manages the underlying computing environment.
+Cloud,Which term describes coordinating deployment configuration and operation of multiple cloud resources?,cloud orchestration,Coordinating deployment configuration and operation of multiple cloud resources.
+Cloud,Which term describes managing infrastructure through versioned machine-readable configuration or code?,infrastructure as code,Managing infrastructure through versioned machine-readable configuration or code.
+Cloud,What is a logically defined network connecting cloud resources under configured rules?,cloud virtual network,A logically defined network connecting cloud resources under configured rules.
+Cloud,What is a subdivision of a cloud network address range used to organize resources?,subnet,A subdivision of a cloud network address range used to organize resources.
+Cloud,What is a plan defining what data is backed up how often and how long copies are retained?,cloud backup policy,A plan defining what data is backed up how often and how long copies are retained.
+Cloud,What is a target duration for restoring a service after disruption?,recovery time objective,A target duration for restoring a service after disruption.
+Cloud,What is a target maximum acceptable age of restored data following a disruption?,recovery point objective,A target maximum acceptable age of restored data following a disruption.
+Cloud,What is a numerical measurement of resource behavior such as CPU usage or request count?,monitoring metric,A numerical measurement of resource behavior such as CPU usage or request count.
+Cloud,What is a record of relevant system or account activities used for investigation and accountability?,audit log,A record of relevant system or account activities used for investigation and accountability.
+Cloud,What is a planned spending threshold used to monitor and manage cloud costs?,cloud billing budget,A planned spending threshold used to monitor and manage cloud costs.
+Data Mining,What is the process of discovering meaningful patterns and relationships in data?,data mining,Data mining is the process of discovering meaningful patterns and relationships in data.
+Data Mining,What is a broader process of selecting preparing analyzing and interpreting data to discover useful knowledge?,KDD,Knowledge Discovery in Databases is a broader process of selecting preparing analyzing and interpreting data to discover useful knowledge.
+Data Mining,What transforms raw data into a suitable form for analysis or model training?,data preprocessing,Data preprocessing transforms raw data into a suitable form for analysis or model training.
+Data Mining,What addresses missing inaccurate inconsistent or duplicate observations?,data cleaning,Data cleaning addresses missing inaccurate inconsistent or duplicate observations.
+Data Mining,What combines information from multiple data sources?,data integration,Data integration combines information from multiple data sources.
+Data Mining,What transforms numerical variables to comparable scales for suitable algorithms?,feature scaling,Feature scaling transforms numerical variables to comparable scales for suitable algorithms.
+Data Mining,What predicts a discrete category or class label for an input?,classification,Classification predicts a discrete category or class label for an input.
+Data Mining,What groups similar data points without requiring predefined class labels?,clustering,Clustering groups similar data points without requiring predefined class labels.
+Data Mining,What partitions data into a specified number of clusters by iteratively assigning points and updating cluster centers?,K-means clustering,K-means partitions data into a specified number of clusters by iteratively assigning points and updating cluster centers.
+Data Mining,What makes predictions through a sequence of feature-based rules?,decision tree,A decision tree makes predictions through a sequence of feature-based rules.
+Data Mining,What is a probabilistic classifier based on Bayes' theorem and a conditional independence assumption?,naive Bayes,Naive Bayes is a probabilistic classifier based on Bayes' theorem and a conditional independence assumption.
+Data Mining,What describes a relationship between itemsets occurring together in transactions?,association rule,An association rule describes a relationship between itemsets occurring together in transactions.
+Data Mining,What is the fraction of transactions that contain a specified itemset?,support,Support is the fraction of transactions that contain a specified itemset.
+Data Mining,What is the fraction of transactions containing the antecedent that also contain the consequent?,confidence,Confidence is the fraction of transactions containing the antecedent that also contain the consequent.
+Data Mining,What discovers frequent itemsets by using the principle that subsets of a frequent itemset must also be frequent?,Apriori algorithm,Apriori discovers frequent itemsets by using the principle that subsets of a frequent itemset must also be frequent.
+Data Mining,What integrates historical information for analysis and decision support?,data warehouse,A data warehouse integrates historical information for analysis and decision support.
+Data Mining,What stands for Extract Transform Load and describes moving prepared data into a target system?,ETL,ETL stands for Extract Transform Load and describes moving prepared data into a target system.
+Data Mining,What supports interactive multidimensional analysis of data?,OLAP,Online Analytical Processing supports interactive multidimensional analysis of data.
+Data Mining,What organizes a central fact table connected to surrounding dimension tables?,star schema,A star schema organizes a central fact table connected to surrounding dimension tables.
+Data Mining,What is the fraction of predicted positive cases that are actually positive?,precision,Precision is the fraction of predicted positive cases that are actually positive.
+Data Mining,What describes how suitable data is for its intended use including accuracy completeness and consistency?,data quality,Data quality describes how suitable data is for its intended use including accuracy completeness and consistency.
+Data Mining,What is an observation for which an attribute has no available recorded value?,missing value,A missing value is an observation for which an attribute has no available recorded value.
+Data Mining,What contains random errors or irrelevant variation that can obscure meaningful patterns?,noisy data,Noisy data contains random errors or irrelevant variation that can obscure meaningful patterns.
+Data Mining,What rescales a feature using its minimum and maximum to place values in a chosen interval?,min-max normalization,Min-max normalization rescales a feature using its minimum and maximum to place values in a chosen interval.
+Data Mining,What centers a feature at its mean and scales values using its standard deviation?,z-score standardization,Z-score standardization centers a feature at its mean and scales values using its standard deviation.
+Data Mining,What chooses a useful subset of variables for a machine learning task?,feature selection,Feature selection chooses a useful subset of variables for a machine learning task.
+Data Mining,What is a data point that differs substantially from the surrounding observations?,outlier,An outlier is a data point that differs substantially from the surrounding observations.
+Data Mining,What is the fraction of actual positive cases that a classifier correctly identifies?,recall,Recall is the fraction of actual positive cases that a classifier correctly identifies.
+Data Mining,What is the fraction of evaluated predictions that have the correct class label?,classification accuracy,Classification accuracy is the fraction of evaluated predictions that have the correct class label.
+Data Mining,What is the harmonic mean of precision and recall?,F1 score,The F1 score is the harmonic mean of precision and recall.
+Data Mining,What counts classification predictions according to their predicted and actual classes?,confusion matrix,A confusion matrix counts classification predictions according to their predicted and actual classes.
+Data Mining,What is a set of items whose transaction support meets a specified minimum?,frequent itemset,A frequent itemset is a set of items whose transaction support meets a specified minimum.
+Data Mining,What has no proper superset with the same support?,closed frequent itemset,A closed frequent itemset has no proper superset with the same support.
+Data Mining,What is a structured analytical data repository focused on a particular business area?,data mart,A data mart is a structured analytical data repository focused on a particular business area.
+Data Mining,What connects a fact table to dimensions whose related attributes are further normalized into tables?,snowflake schema,A snowflake schema connects a fact table to dimensions whose related attributes are further normalized into tables.
+Data Mining,Which term describes data organized as transactions containing items or events?,transactional dataset,Data organized as transactions containing items or events.
+Data Mining,What is a collection of items considered together in association mining?,itemset,A collection of items considered together in association mining.
+Data Mining,What is the ratio of an association rule's confidence to the baseline support of its consequent?,lift,The ratio of an association rule's confidence to the baseline support of its consequent.
+Data Mining,What is a representative center of a group typically calculated as the mean of its points?,centroid,A representative center of a group typically calculated as the mean of its points.
+Data Mining,What is the straight-line distance between two points in a coordinate space?,Euclidean distance,The straight-line distance between two points in a coordinate space.
+Data Mining,What is the sum of absolute coordinate differences between two points?,Manhattan distance,The sum of absolute coordinate differences between two points.
+Data Mining,What is a tree-like diagram showing successive hierarchical clustering merges or splits?,dendrogram,A tree-like diagram showing successive hierarchical clustering merges or splits.
+Data Mining,Which term describes clustering that forms a nested hierarchy of groups?,hierarchical clustering,Clustering that forms a nested hierarchy of groups.
+Data Mining,Which term describes clustering that divides observations into a specified collection of groups?,partitioning clustering,Clustering that divides observations into a specified collection of groups.
+Data Mining,What is a warehouse table containing measures and references to related dimensions?,fact table,A warehouse table containing measures and references to related dimensions.
+Data Mining,What is a warehouse table containing descriptive attributes used to analyze facts?,dimension table,A warehouse table containing descriptive attributes used to analyze facts.
+Data Mining,What is a multidimensional representation of aggregated measures across analytical dimensions?,data cube,A multidimensional representation of aggregated measures across analytical dimensions.
+Data Mining,What is an operation that aggregates data at a higher level of a dimension hierarchy?,OLAP roll-up,An operation that aggregates data at a higher level of a dimension hierarchy.
+Data Mining,What is an operation that moves from summarized information toward more detailed information?,OLAP drill-down,An operation that moves from summarized information toward more detailed information.
+Data Mining,What is an operation selecting a particular value of a dimension in a multidimensional dataset?,OLAP slice,An operation selecting a particular value of a dimension in a multidimensional dataset.
+Data Structures,What organizes data and defines operations for accessing or modifying it efficiently?,data structure,A data structure organizes data and defines operations for accessing or modifying it efficiently.
+Data Structures,What stores elements in an indexed sequence allowing direct access by position?,array,An array stores elements in an indexed sequence allowing direct access by position.
+Data Structures,What stores elements in nodes connected through references to other nodes?,linked list,A linked list stores elements in nodes connected through references to other nodes.
+Data Structures,What uses each node's reference to connect it to the next node?,singly linked list,A singly linked list uses each node's reference to connect it to the next node.
+Data Structures,What stores references to both the previous and next nodes?,doubly linked list,A doubly linked list stores references to both the previous and next nodes.
+Data Structures,What is a linear collection that removes the most recently inserted item first?,stack,A stack is a linear collection that removes the most recently inserted item first.
+Data Structures,What is a collection that ordinarily removes items in the order they were inserted?,queue,A queue is a collection that ordinarily removes items in the order they were inserted.
+Data Structures,What reuses storage by wrapping its positions around a fixed-size buffer?,circular queue,A circular queue reuses storage by wrapping its positions around a fixed-size buffer.
+Data Structures,What supports insertion and removal at both ends of a sequence?,deque,A deque supports insertion and removal at both ends of a sequence.
+Data Structures,What retrieves elements according to assigned priority rather than ordinary insertion order?,priority queue,A priority queue retrieves elements according to assigned priority rather than ordinary insertion order.
+Data Structures,What is a hierarchical structure of connected nodes with no cycles?,tree,A tree is a hierarchical structure of connected nodes with no cycles.
+Data Structures,What allows each node to have at most two children?,binary tree,A binary tree allows each node to have at most two children.
+Data Structures,What arranges keys so ordered comparisons guide searching through left and right subtrees?,binary search tree,A binary search tree arranges keys so ordered comparisons guide searching through left and right subtrees.
+Data Structures,Which node in a tree has no children?,leaf node,A leaf node in a tree has no children.
+Data Structures,What is a tree-based structure that maintains an ordering rule between each parent and its children?,heap,A heap is a tree-based structure that maintains an ordering rule between each parent and its children.
+Data Structures,What represents a set of vertices and the edges connecting them?,graph,A graph represents a set of vertices and the edges connecting them.
+Data Structures,What stores the neighboring vertices associated with each vertex of a graph?,adjacency list,An adjacency list stores the neighboring vertices associated with each vertex of a graph.
+Data Structures,What represents graph edges using a matrix indexed by pairs of vertices?,adjacency matrix,An adjacency matrix represents graph edges using a matrix indexed by pairs of vertices.
+Data Structures,What maps keys to hash values that can help locate stored data efficiently?,hashing,Hashing maps keys to hash values that can help locate stored data efficiently.
+Data Structures,What occurs when distinct keys map to the same hash location or hash value?,hash collision,A hash collision occurs when distinct keys map to the same hash location or hash value.
+Data Structures,What checks elements sequentially until the target is found or the sequence ends?,linear search,Linear search checks elements sequentially until the target is found or the sequence ends.
+Data Structures,What repeatedly halves an ordered search interval to locate a target?,binary search,Binary search repeatedly halves an ordered search interval to locate a target.
+Data Structures,What repeatedly compares adjacent elements and swaps those that are out of order?,bubble sort,Bubble sort repeatedly compares adjacent elements and swaps those that are out of order.
+Data Structures,What repeatedly selects the smallest remaining element and moves it to the next sorted position?,selection sort,Selection sort repeatedly selects the smallest remaining element and moves it to the next sorted position.
+Data Structures,What builds a sorted section by inserting each new element into its appropriate position?,insertion sort,Insertion sort builds a sorted section by inserting each new element into its appropriate position.
+Data Structures,What divides a sequence into smaller parts sorts them and merges the sorted results?,merge sort,Merge sort divides a sequence into smaller parts sorts them and merges the sorted results.
+Data Structures,What partitions elements around a pivot and recursively sorts the resulting partitions?,quicksort,Quicksort partitions elements around a pivot and recursively sorts the resulting partitions.
+Data Structures,What describes how an algorithm's operation count grows with its input size?,time complexity,Time complexity describes how an algorithm's operation count grows with its input size.
+Data Structures,What describes how an algorithm's memory requirements grow with input size?,space complexity,Space complexity describes how an algorithm's memory requirements grow with input size.
+Data Structures,What expresses an asymptotic upper bound on the growth of a function?,Big O notation,Big O notation expresses an asymptotic upper bound on the growth of a function.
+Data Structures,What specifies a condition that ends recursive calls?,recursive base case,A recursive base case specifies a condition that ends recursive calls.
+Data Structures,What solves overlapping subproblems and reuses their stored results?,dynamic programming,Dynamic programming solves overlapping subproblems and reuses their stored results.
+Data Structures,What constructs a solution through locally preferred choices?,greedy algorithm,A greedy algorithm constructs a solution through locally preferred choices.
+Data Structures,What searches through candidate choices and abandons a partial solution when it cannot satisfy the constraints?,backtracking,Backtracking searches through candidate choices and abandons a partial solution when it cannot satisfy the constraints.
+Data Structures,What is a path that returns to its starting vertex without repeating other vertices in a simple cycle?,graph cycle,A graph cycle is a path that returns to its starting vertex without repeating other vertices in a simple cycle.
+Data Structures,What is a graph whose edges do not have an orientation?,undirected graph,A graph whose edges do not have an orientation.
+Data Structures,What is a graph whose edges have specified directions from one vertex to another?,directed graph,A graph whose edges have specified directions from one vertex to another.
+Data Structures,What is a graph whose edges or vertices carry numerical weights used in analysis?,weighted graph,A graph whose edges or vertices carry numerical weights used in analysis.
+Data Structures,What is a graph that contains no cycles?,acyclic graph,A graph that contains no cycles.
+Data Structures,What is an undirected graph in which every pair of vertices is joined by a path?,connected graph,An undirected graph in which every pair of vertices is joined by a path.
+Data Structures,What is a method for visiting the nodes of a tree in a defined order?,tree traversal,A method for visiting the nodes of a tree in a defined order.
+Data Structures,What is a binary tree traversal that visits the left subtree the root and then the right subtree?,inorder traversal,A binary tree traversal that visits the left subtree the root and then the right subtree.
+Data Structures,What is a traversal that visits the root before its subtrees?,preorder traversal,A traversal that visits the root before its subtrees.
+Data Structures,What is a traversal that visits the subtrees before the root?,postorder traversal,A traversal that visits the subtrees before the root.
+Data Structures,What is a search tree that constrains its shape to help limit operation costs?,balanced search tree,A search tree that constrains its shape to help limit operation costs.
+Data Structures,What is a spanning tree of a connected weighted undirected graph with minimum total edge weight?,minimum spanning tree,A spanning tree of a connected weighted undirected graph with minimum total edge weight.
+Data Structures,What is a linear ordering of directed acyclic graph vertices that places each prerequisite before its dependent?,topological ordering,A linear ordering of directed acyclic graph vertices that places each prerequisite before its dependent.
+Data Structures,What is the ratio of stored entries to available hash-table slots or buckets?,hash table load factor,The ratio of stored entries to available hash-table slots or buckets.
+Data Structures,What is a sorting algorithm preserving the relative input order of elements with equal keys?,stable sorting algorithm,A sorting algorithm preserving the relative input order of elements with equal keys.
+Data Structures,What is a bound on average operation cost over a sequence of operations without requiring probabilistic inputs?,amortized complexity,A bound on average operation cost over a sequence of operations without requiring probabilistic inputs.
+Operating Systems,What manages computer hardware resources and provides services to applications?,operating system,An operating system manages computer hardware resources and provides services to applications.
+Operating Systems,What is an executing program together with its allocated resources and execution state?,process,A process is an executing program together with its allocated resources and execution state.
+Operating Systems,What is a unit of execution within a process that can share process resources with other threads?,thread,A thread is a unit of execution within a process that can share process resources with other threads.
+Operating Systems,What allows multiple tasks to make progress by coordinating access to processing resources?,multitasking,Multitasking allows multiple tasks to make progress by coordinating access to processing resources.
+Operating Systems,What uses multiple processing units to execute work in parallel?,multiprocessing,Multiprocessing uses multiple processing units to execute work in parallel.
+Operating Systems,What selects which ready process or thread receives processor time?,CPU scheduling,CPU scheduling selects which ready process or thread receives processor time.
+Operating Systems,What processes ready jobs in their arrival order?,FCFS scheduling,First Come First Served scheduling processes ready jobs in their arrival order.
+Operating Systems,What selects the ready job with the smallest estimated execution time?,shortest job first scheduling,Shortest job first scheduling selects the ready job with the smallest estimated execution time.
+Operating Systems,What divides CPU time into quanta and cycles through ready processes?,Round Robin scheduling,Round Robin scheduling divides CPU time into quanta and cycles through ready processes.
+Operating Systems,What is the processing time allocated to a task before it may be preempted?,time quantum,A time quantum is the processing time allocated to a task before it may be preempted.
+Operating Systems,What saves one execution context and restores another so processing can continue?,context switch,A context switch saves one execution context and restores another so processing can continue.
+Operating Systems,What coordinates concurrent execution to protect shared resources and maintain consistency?,process synchronization,Process synchronization coordinates concurrent execution to protect shared resources and maintain consistency.
+Operating Systems,What is code that accesses shared resources and must be executed with appropriate coordination?,critical section,A critical section is code that accesses shared resources and must be executed with appropriate coordination.
+Operating Systems,What is a mutual exclusion mechanism that permits only one owner to access a protected resource at a time?,mutex,A mutex is a mutual exclusion mechanism that permits only one owner to access a protected resource at a time.
+Operating Systems,What is a synchronization mechanism that manages access to shared resources through a counter?,semaphore,A semaphore is a synchronization mechanism that manages access to shared resources through a counter.
+Operating Systems,What occurs when processes wait indefinitely for resources held by one another?,deadlock,Deadlock occurs when processes wait indefinitely for resources held by one another.
+Operating Systems,What occurs when a task repeatedly fails to obtain a resource or scheduling opportunity?,starvation,Starvation occurs when a task repeatedly fails to obtain a resource or scheduling opportunity.
+Operating Systems,What gradually increases the priority of waiting tasks to reduce starvation?,aging,Aging gradually increases the priority of waiting tasks to reduce starvation.
+Operating Systems,What holds instructions and data accessible to a processor during execution?,main memory,Main memory holds instructions and data accessible to a processor during execution.
+Operating Systems,What provides an address-space abstraction that may use physical memory and secondary storage?,virtual memory,Virtual memory provides an address-space abstraction that may use physical memory and secondary storage.
+Operating Systems,What divides virtual memory into fixed-size pages mapped to physical memory frames?,paging,Paging divides virtual memory into fixed-size pages mapped to physical memory frames.
+Operating Systems,What divides an address space into logical variable-sized regions?,segmentation,Segmentation divides an address space into logical variable-sized regions.
+Operating Systems,What occurs when a memory access requires operating system intervention to resolve the requested page?,page fault,A page fault occurs when a memory access requires operating system intervention to resolve the requested page.
+Operating Systems,What brings a page into physical memory when it is first needed?,demand paging,Demand paging brings a page into physical memory when it is first needed.
+Operating Systems,What selects a resident page to remove when another page requires a physical frame?,page replacement,Page replacement selects a resident page to remove when another page requires a physical frame.
+Operating Systems,What removes the page that has been resident for the longest time?,FIFO page replacement,FIFO page replacement removes the page that has been resident for the longest time.
+Operating Systems,What removes the page that was used least recently?,LRU page replacement,LRU page replacement removes the page that was used least recently.
+Operating Systems,What occurs when excessive paging leaves too little time for useful computation?,thrashing,Thrashing occurs when excessive paging leaves too little time for useful computation.
+Operating Systems,What organizes stored files directories and associated information?,file system,A file system organizes stored files directories and associated information.
+Operating Systems,What organizes named file system entries?,directory,A directory organizes named file system entries.
+Operating Systems,What is the core component that manages privileged system operations and resources?,operating system kernel,The kernel is the core component that manages privileged system operations and resources.
+Operating Systems,What is a controlled request from an application to an operating system service?,system call,A system call is a controlled request from an application to an operating system service.
+Operating Systems,What enables the operating system to communicate with a particular hardware device?,device driver,A device driver enables the operating system to communicate with a particular hardware device.
+Operating Systems,What signals the processor to handle an event that may require its immediate attention?,interrupt,An interrupt signals the processor to handle an event that may require its immediate attention.
+Operating Systems,What provides an interface for interacting with the operating system through commands or graphical controls?,shell,A shell provides an interface for interacting with the operating system through commands or graphical controls.
+Operating Systems,What is a process eligible to run that is waiting for processor time?,ready process,A process eligible to run that is waiting for processor time.
+Operating Systems,What is a process waiting for an event or resource before it can proceed?,blocked process,A process waiting for an event or resource before it can proceed.
+Operating Systems,What is a data structure holding information needed to manage a process?,process control block,A data structure holding information needed to manage a process.
+Operating Systems,What is the operating system component that transfers processor control to a selected task?,dispatcher,The operating system component that transfers processor control to a selected task.
+Operating Systems,What is the elapsed time from a task's arrival to its completion?,turnaround time,The elapsed time from a task's arrival to its completion.
+Operating Systems,What is the accumulated time a task spends ready but not executing?,waiting time,The accumulated time a task spends ready but not executing.
+Operating Systems,What is the elapsed time from a request's arrival to its first response or execution?,response time,The elapsed time from a request's arrival to its first response or execution.
+Operating Systems,Which term describes scheduling that can interrupt a running task to allocate processing time elsewhere?,preemptive scheduling,Scheduling that can interrupt a running task to allocate processing time elsewhere.
+Operating Systems,Which term describes scheduling that typically allows a task to retain the processor until it finishes or blocks?,non-preemptive scheduling,Scheduling that typically allows a task to retain the processor until it finishes or blocks.
+Operating Systems,Which term describes unused space within an allocated memory region?,internal fragmentation,Unused space within an allocated memory region.
+Operating Systems,Which term describes free memory divided into separated regions that may not satisfy a larger contiguous request?,external fragmentation,Free memory divided into separated regions that may not satisfy a larger contiguous request.
+Operating Systems,What is a cache of recent virtual-to-physical address translation entries?,translation lookaside buffer,A cache of recent virtual-to-physical address translation entries.
+Operating Systems,What is a structure recording virtual page mappings and related permission or status information?,page table,A structure recording virtual page mappings and related permission or status information.
+Operating Systems,Which term describes temporarily queuing work for a peripheral device that processes requests at its own rate?,spooling,Temporarily queuing work for a peripheral device that processes requests at its own rate.
+Operating Systems,Which term describes software that loads or starts the operating system during system startup?,bootloader,Software that loads or starts the operating system during system startup.
+Web Development,What is a markup language used to structure content and meaning on web pages?,HTML,HTML is a markup language used to structure content and meaning on web pages.
+Web Development,What is a stylesheet language used to control the presentation and layout of web content?,CSS,CSS is a stylesheet language used to control the presentation and layout of web content.
+Web Development,What is a programming language commonly used for interactive web applications?,JavaScript,JavaScript is a programming language commonly used for interactive web applications.
+Web Development,What represents a component of a document such as a paragraph or link?,HTML element,An HTML element represents a component of a document such as a paragraph or link.
+Web Development,What provides additional information or configuration for an element?,HTML attribute,An HTML attribute provides additional information or configuration for an element.
+Web Development,What uses elements that communicate the purpose and structure of content?,semantic HTML,Semantic HTML uses elements that communicate the purpose and structure of content.
+Web Development,What collects user input through controls such as text fields and select boxes?,HTML form,An HTML form collects user input through controls such as text fields and select boxes.
+Web Development,What provides an accessible description associated with a form control?,HTML label,An HTML label provides an accessible description associated with a form control.
+Web Development,What allows a user to navigate to a resource or location?,hyperlink,A hyperlink allows a user to navigate to a resource or location.
+Web Development,What provides a text alternative describing meaningful image content?,image alt attribute,An alt attribute provides a text alternative describing meaningful image content.
+Web Development,What identifies elements to which a set of style rules applies?,CSS selector,A CSS selector identifies elements to which a set of style rules applies.
+Web Development,What describes an element's content padding border and margin?,CSS box model,The box model describes an element's content padding border and margin.
+Web Development,What helps determine which competing selector rules apply to an element?,CSS specificity,CSS specificity helps determine which competing selector rules apply to an element.
+Web Development,What is a reusable identifier for grouping and styling elements?,CSS class,A CSS class is a reusable identifier for grouping and styling elements.
+Web Development,What is a CSS layout mechanism for arranging items along a main axis with alignment and distribution controls?,Flexbox,Flexbox is a CSS layout mechanism for arranging items along a main axis with alignment and distribution controls.
+Web Development,What is a two-dimensional layout system that arranges elements across rows and columns?,CSS Grid,CSS Grid is a two-dimensional layout system that arranges elements across rows and columns.
+Web Development,What adapts content and layout to different screen sizes and device capabilities?,responsive web design,Responsive web design adapts content and layout to different screen sizes and device capabilities.
+Web Development,What applies CSS rules when specified device or viewport conditions are satisfied?,media query,A media query applies CSS rules when specified device or viewport conditions are satisfied.
+Web Development,What represents a web document as objects that scripts can inspect and modify?,DOM,The Document Object Model represents a web document as objects that scripts can inspect and modify.
+Web Development,What executes designated code when a particular event occurs?,event listener,An event listener executes designated code when a particular event occurs.
+Web Development,What is an indexed object used to store an ordered collection of values?,JavaScript array,A JavaScript array is an indexed object used to store an ordered collection of values.
+Web Development,What groups properties identified by keys along with their associated values?,JavaScript object,A JavaScript object groups properties identified by keys along with their associated values.
+Web Development,What is a text-based data format used to represent structured values for exchange and storage?,JSON,JSON is a text-based data format used to represent structured values for exchange and storage.
+Web Development,What represents the eventual completion or failure of an asynchronous operation?,JavaScript promise,A promise represents the eventual completion or failure of an asynchronous operation.
+Web Development,What allows a program to continue coordinating work while awaiting operations that complete later?,asynchronous programming,Asynchronous programming allows a program to continue coordinating work while awaiting operations that complete later.
+Web Development,What is the part of an application that presents content and interaction to users?,frontend,The frontend is the part of an application that presents content and interaction to users.
+Web Development,What processes application logic manages data and communicates with clients?,backend,The backend processes application logic manages data and communicates with clients.
+Web Development,What defines a way for applications to exchange requests and responses over web protocols?,web API,A web API defines a way for applications to exchange requests and responses over web protocols.
+Web Development,What is an architectural style for distributed systems that commonly uses resources and uniform interfaces?,REST,REST is an architectural style for distributed systems that commonly uses resources and uniform interfaces.
+Web Development,What is an HTTP method intended to retrieve a resource representation without changing its state?,HTTP GET,GET is an HTTP method intended to retrieve a resource representation without changing its state.
+Web Development,What is an HTTP method used to submit data for processing according to a resource's semantics?,HTTP POST,POST is an HTTP method used to submit data for processing according to a resource's semantics.
+Web Development,Which HTTP status code means “Not Found”?,HTTP 404,HTTP 404 indicates that the server could not find a current representation of the requested resource.
+Web Development,What is a small value managed by a browser for a website and included in applicable requests?,web cookie,A cookie is a small value managed by a browser for a website and included in applicable requests.
+Web Development,What stores origin-specific string values that can persist across browser sessions?,browser local storage,Browser local storage stores origin-specific string values that can persist across browser sessions.
+Web Development,What aims to make web content and interactions usable by people with different abilities and assistive technologies?,web accessibility,Web accessibility aims to make web content and interactions usable by people with different abilities and assistive technologies.
+Web Development,What is an HTML element defining the hierarchical heading structure of content?,HTML heading,An HTML element defining the hierarchical heading structure of content.
+Web Development,What is a group of related items represented through ordered unordered or description list elements?,HTML list,A group of related items represented through ordered unordered or description list elements.
+Web Development,What is a selector component that matches elements in specified states or conditions?,CSS pseudo-class,A selector component that matches elements in specified states or conditions.
+Web Development,What is the process that resolves competing declarations using origin importance specificity and order?,CSS cascade,The process that resolves competing declarations using origin importance specificity and order.
+Web Development,What is a mechanism where some style property values pass from parent elements to descendants?,CSS inheritance,A mechanism where some style property values pass from parent elements to descendants.
+Web Development,What is a CSS measurement whose size depends on another value such as font size or viewport dimensions?,relative CSS unit,A CSS measurement whose size depends on another value such as font size or viewport dimensions.
+Web Development,What is a CSS length unit with a fixed relationship to other absolute units?,absolute CSS unit,A CSS length unit with a fixed relationship to other absolute units.
+Web Development,What is a viewport or other condition where responsive layout rules change?,CSS breakpoint,A viewport or other condition where responsive layout rules change.
+Web Development,Which term describes event propagation from a target element through its ancestors?,event bubbling,Event propagation from a target element through its ancestors.
+Web Development,What is a function together with access to the lexical environment in which it was created?,JavaScript closure,A function together with access to the lexical environment in which it was created.
+Web Development,What is a function supplied for execution in response to an operation or event?,JavaScript callback,A function supplied for execution in response to an operation or event.
+Web Development,What is a unit of code supporting explicit imports and exports?,JavaScript module,A unit of code supporting explicit imports and exports.
+Web Development,What is an HTTP method intended to create or replace the state represented at a target resource?,HTTP PUT,An HTTP method intended to create or replace the state represented at a target resource.
+Web Development,What is an HTTP method requesting removal of the association between a resource identifier and its current functionality?,HTTP DELETE,An HTTP method requesting removal of the association between a resource identifier and its current functionality.
+Web Development,Which term describes input checking performed in the browser before or during submission?,client-side validation,Input checking performed in the browser before or during submission.
+Software Engineering,What applies systematic methods to the development operation and maintenance of software?,software engineering,Software engineering applies systematic methods to the development operation and maintenance of software.
+Software Engineering,What organizes work from requirements and design through implementation testing deployment and maintenance?,SDLC,The software development life cycle organizes work from requirements and design through implementation testing deployment and maintenance.
+Software Engineering,What identifies clarifies and validates the needs and constraints of stakeholders?,requirement analysis,Requirement analysis identifies clarifies and validates the needs and constraints of stakeholders.
+Software Engineering,What specifies behavior or capability a system should provide?,functional requirement,A functional requirement specifies behavior or capability a system should provide.
+Software Engineering,What specifies qualities or constraints such as reliability performance or usability?,non-functional requirement,A non-functional requirement specifies qualities or constraints such as reliability performance or usability.
+Software Engineering,What translates requirements into a solution structure and component responsibilities?,software design,Software design translates requirements into a solution structure and component responsibilities.
+Software Engineering,What describes a system's major components relationships and significant design decisions?,software architecture,Software architecture describes a system's major components relationships and significant design decisions.
+Software Engineering,What organizes development into planned phases that generally progress in sequence?,waterfall model,The waterfall model organizes development into planned phases that generally progress in sequence.
+Software Engineering,What develops a system through repeated cycles of refinement?,iterative model,The iterative model develops a system through repeated cycles of refinement.
+Software Engineering,What delivers a system in successive usable portions?,incremental development,Incremental development delivers a system in successive usable portions.
+Software Engineering,What emphasizes iterative feedback collaboration and adapting work to changing needs?,agile development,Agile development emphasizes iterative feedback collaboration and adapting work to changing needs.
+Software Engineering,What is a framework for managing complex work through short cycles defined responsibilities and inspection?,Scrum,Scrum is a framework for managing complex work through short cycles defined responsibilities and inspection.
+Software Engineering,What is a timeboxed period during which a Scrum team works toward a defined goal?,sprint,A sprint is a timeboxed period during which a Scrum team works toward a defined goal.
+Software Engineering,What is an evolving ordered list of work needed to improve a product?,product backlog,A product backlog is an evolving ordered list of work needed to improve a product.
+Software Engineering,What briefly describes a desired capability from a user's perspective?,user story,A user story briefly describes a desired capability from a user's perspective.
+Software Engineering,What conditions must a work item meet to be accepted?,acceptance criteria,Acceptance criteria state observable conditions that a work item must satisfy.
+Software Engineering,What evaluates behavior to discover problems and assess whether requirements are met?,software testing,Software testing evaluates behavior to discover problems and assess whether requirements are met.
+Software Engineering,What checks a small isolated component or function?,unit testing,Unit testing checks a small isolated component or function.
+Software Engineering,What checks whether connected components interact as intended?,integration testing,Integration testing checks whether connected components interact as intended.
+Software Engineering,What evaluates the behavior of a complete integrated system?,system testing,System testing evaluates the behavior of a complete integrated system.
+Software Engineering,What evaluates whether a system satisfies stakeholder acceptance conditions?,acceptance testing,Acceptance testing evaluates whether a system satisfies stakeholder acceptance conditions.
+Software Engineering,What checks that changes have not broken previously working behavior?,regression testing,Regression testing checks that changes have not broken previously working behavior.
+Software Engineering,What examines externally observable behavior without relying on implementation details?,black-box testing,Black-box testing examines externally observable behavior without relying on implementation details.
+Software Engineering,What examines behavior with knowledge of the internal implementation?,white-box testing,White-box testing examines behavior with knowledge of the internal implementation.
+Software Engineering,What checks whether a work product conforms to specified requirements or design?,verification,Verification checks whether a work product conforms to specified requirements or design.
+Software Engineering,What checks whether the software addresses its intended purpose and user needs?,validation,Validation checks whether the software addresses its intended purpose and user needs.
+Software Engineering,What identifies the cause of incorrect behavior and corrects the underlying problem?,debugging,Debugging identifies the cause of incorrect behavior and corrects the underlying problem.
+Software Engineering,What records changes to files so revisions can be compared managed and recovered?,version control,Version control records changes to files so revisions can be compared managed and recovered.
+Software Engineering,What is a distributed version control system for tracking and integrating changes to files?,Git,Git is a distributed version control system for tracking and integrating changes to files.
+Software Engineering,What records a project snapshot and associated history information?,Git commit,A Git commit records a project snapshot and associated history information.
+Software Engineering,What is a named reference to a line of development?,Git branch,A Git branch is a named reference to a line of development.
+Software Engineering,What frequently integrates changes and runs automated checks?,continuous integration,Continuous integration frequently integrates changes and runs automated checks.
+Software Engineering,What modifies software after release to correct problems adapt to changes or improve it?,software maintenance,Software maintenance modifies software after release to correct problems adapt to changes or improve it.
+Software Engineering,What describes future effort created by expedient or incomplete technical decisions?,technical debt,Technical debt describes future effort created by expedient or incomplete technical decisions.
+Software Engineering,What explains project purpose behavior design usage or maintenance information?,software documentation,Software documentation explains project purpose behavior design usage or maintenance information.
+Software Engineering,What is an early assessment of whether a proposed project is practical under its constraints?,feasibility study,An early assessment of whether a proposed project is practical under its constraints.
+Software Engineering,What is a definition of the work and deliverables included in a project?,project scope,A definition of the work and deliverables included in a project.
+Software Engineering,What is a description of interactions that enable an actor to achieve a system-related goal?,use case,A description of interactions that enable an actor to achieve a system-related goal.
+Software Engineering,What is a visual representation of actors and the system capabilities with which they interact?,use case diagram,A visual representation of actors and the system capabilities with which they interact.
+Software Engineering,What is a diagram showing interactions between participants over time?,sequence diagram,A diagram showing interactions between participants over time.
+Software Engineering,What is a structural diagram showing classes attributes operations and relationships?,class diagram,A structural diagram showing classes attributes operations and relationships.
+Software Engineering,What is a diagram describing a workflow through actions decisions and control flows?,activity diagram,A diagram describing a workflow through actions decisions and control flows.
+Software Engineering,What is a model showing how information moves among processes stores and external entities?,data flow diagram,A model showing how information moves among processes stores and external entities.
+Software Engineering,What is a preliminary implementation or representation used to explore and validate ideas?,prototype,A preliminary implementation or representation used to explore and validate ideas.
+Software Engineering,What is a limited viable product intended to test important assumptions with users?,minimum viable product,A limited viable product intended to test important assumptions with users.
+Software Engineering,Which term describes identifying assessing and responding to uncertainties that could affect project objectives?,risk management,Identifying assessing and responding to uncertainties that could affect project objectives.
+Software Engineering,Which term describes planned activities that help ensure development processes and products meet quality expectations?,software quality assurance,Planned activities that help ensure development processes and products meet quality expectations.
+Software Engineering,What is an examination of code changes to improve correctness maintainability and shared understanding?,code review,An examination of code changes to improve correctness maintainability and shared understanding.
+Software Engineering,Which term describes restructuring code without intentionally changing its externally observable behavior?,refactoring,Restructuring code without intentionally changing its externally observable behavior.
+Software Engineering,What is a document summarizing noteworthy changes and known issues in a software release?,release note,A document summarizing noteworthy changes and known issues in a software release.
+Cybersecurity,What protects systems networks and information from unauthorized access disruption or damage?,cybersecurity,Cybersecurity protects systems networks and information from unauthorized access disruption or damage.
+Cybersecurity,What limits information access to authorized persons or systems?,confidentiality,Confidentiality limits information access to authorized persons or systems.
+Cybersecurity,What protects the accuracy and completeness of information from unauthorized alteration?,data integrity,Data integrity protects the accuracy and completeness of information from unauthorized alteration.
+Cybersecurity,What ensures authorized users can access necessary systems and data when needed?,availability,Availability ensures authorized users can access necessary systems and data when needed.
+Cybersecurity,What summarizes three security objectives: confidentiality integrity and availability?,CIA triad,The CIA triad summarizes three security objectives: confidentiality integrity and availability.
+Cybersecurity,What verifies a claimed identity?,authentication,Authentication verifies a claimed identity.
+Cybersecurity,What determines which actions or resources an authenticated identity may access?,authorization,Authorization determines which actions or resources an authenticated identity may access.
+Cybersecurity,What verifies identity using factors from more than one category?,multi-factor authentication,Multi-factor authentication verifies identity using factors from more than one category.
+Cybersecurity,What grants only the permissions needed for an authorized task?,principle of least privilege,Least privilege grants only the permissions needed for an authorized task.
+Cybersecurity,What transforms readable information into a protected form that requires appropriate decryption capability?,encryption,Encryption transforms readable information into a protected form that requires appropriate decryption capability.
+Cybersecurity,What uses a shared secret key for encryption and decryption?,symmetric encryption,Symmetric encryption uses a shared secret key for encryption and decryption.
+Cybersecurity,What uses related public and private keys for cryptographic operations?,asymmetric encryption,Asymmetric encryption uses related public and private keys for cryptographic operations.
+Cybersecurity,What maps data to a fixed-length digest designed to resist relevant collision and preimage attacks?,cryptographic hash,A cryptographic hash maps data to a fixed-length digest designed to resist relevant collision and preimage attacks.
+Cybersecurity,What enables verification of message integrity and the signer associated with a cryptographic key?,digital signature,A digital signature enables verification of message integrity and the signer associated with a cryptographic key.
+Cybersecurity,What uses deceptive communications to trick people into revealing information or taking unsafe actions?,phishing,Phishing uses deceptive communications to trick people into revealing information or taking unsafe actions.
+Cybersecurity,What manipulates trust or human behavior to obtain unauthorized access or information?,social engineering,Social engineering manipulates trust or human behavior to obtain unauthorized access or information.
+Cybersecurity,What is software designed to perform unauthorized or harmful operations?,malware,Malware is software designed to perform unauthorized or harmful operations.
+Cybersecurity,What is malicious software that restricts access to data or systems and demands payment?,ransomware,Ransomware is malicious software that restricts access to data or systems and demands payment.
+Cybersecurity,What helps detect block or remove known and suspicious malicious software?,antivirus software,Antivirus software helps detect block or remove known and suspicious malicious software.
+Cybersecurity,What is a weakness that could be exploited to compromise a system?,vulnerability,A vulnerability is a weakness that could be exploited to compromise a system.
+Cybersecurity,What is a potential cause of harm to information or systems?,security threat,A security threat is a potential cause of harm to information or systems.
+Cybersecurity,What considers the likelihood and consequences of a security threat exploiting a weakness?,security risk,Security risk considers the likelihood and consequences of a security threat exploiting a weakness.
+Cybersecurity,What identifies tests and applies software updates to address defects and vulnerabilities?,patch management,Patch management identifies tests and applies software updates to address defects and vulnerabilities.
+Cybersecurity,What evaluates whether controls and practices meet specified security requirements?,security audit,A security audit evaluates whether controls and practices meet specified security requirements.
+Cybersecurity,What monitors activity for signs of potentially unauthorized or malicious behavior?,intrusion detection,Intrusion detection monitors activity for signs of potentially unauthorized or malicious behavior.
+Cybersecurity,What coordinates preparation detection containment recovery and lessons learned after security incidents?,incident response,Incident response coordinates preparation detection containment recovery and lessons learned after security incidents.
+Cybersecurity,What creates recoverable copies of information and restores them after loss or corruption?,data backup and recovery,Backup and recovery creates recoverable copies of information and restores them after loss or corruption.
+Cybersecurity,What protects data in transit through cryptographic communication protocols?,TLS,Transport Layer Security protects data in transit through cryptographic communication protocols.
+Cybersecurity,What is HTTP communication protected by TLS?,HTTPS,HTTPS is HTTP communication protected by TLS.
+Cybersecurity,What stores and helps generate unique passwords using protected storage?,password manager,A password manager stores and helps generate unique passwords using protected storage.
+Cybersecurity,What temporarily or administratively restricts access after specified unsuccessful authentication activity?,account lockout,Account lockout temporarily or administratively restricts access after specified unsuccessful authentication activity.
+Cybersecurity,What establishes rules and responsibilities for protecting organizational resources?,security policy,A security policy establishes rules and responsibilities for protecting organizational resources.
+Cybersecurity,What limits the collection and handling of personal information to what is necessary for a defined purpose?,data minimization,Data minimization limits the collection and handling of personal information to what is necessary for a defined purpose.
+Cybersecurity,What separates networks into controlled zones to constrain access and limit the spread of incidents?,network segmentation,Network segmentation separates networks into controlled zones to constrain access and limit the spread of incidents.
+Cybersecurity,What precaution involves contacting the claimed sender through a separate trusted channel?,Independent verification,Use a trusted contact method to check the message before acting on it.
+Cybersecurity,What is a permissions approach assigning access according to defined organizational roles?,role-based access control,A permissions approach assigning access according to defined organizational roles.
+Cybersecurity,What is an approach evaluating access rules against relevant attributes of subjects resources or context?,attribute-based access control,An approach evaluating access rules against relevant attributes of subjects resources or context.
+Cybersecurity,What is a safeguard intended to prevent detect or reduce security risk?,security control,A safeguard intended to prevent detect or reduce security risk.
+Cybersecurity,What is a security strategy using multiple protective layers rather than depending on a single safeguard?,defense,A security strategy using multiple protective layers rather than depending on a single safeguard.
+Cybersecurity,Which term describes training that helps people recognize and respond to common information-security risks?,security awareness program,Training that helps people recognize and respond to common information-security risks.
+Cybersecurity,Which term describes organizing information into categories based on sensitivity and handling requirements?,data classification,Organizing information into categories based on sensitivity and handling requirements.
+Cybersecurity,Which term describes information stored on media rather than actively transmitted?,data at rest,Information stored on media rather than actively transmitted.
+Cybersecurity,Which term describes information being transferred between locations or systems?,data,Information being transferred between locations or systems.
+Cybersecurity,What is a connection using appropriate cryptographic and authentication measures to protect communication?,secure connection,A connection using appropriate cryptographic and authentication measures to protect communication.
+Cybersecurity,What is an entity that issues and signs digital certificates under a trust framework?,certificate authority,An entity that issues and signs digital certificates under a trust framework.
+Cybersecurity,What is a signed electronic document binding identity information to a public key or other specified attributes?,digital certificate,A signed electronic document binding identity information to a public key or other specified attributes.
+Cybersecurity,What is a backup authentication credential intended for recovery when normal access methods are unavailable?,recovery code,A backup authentication credential intended for recovery when normal access methods are unavailable.
+Cybersecurity,What is a notification to a trusted service or administrator about a suspected deceptive communication?,phishing report,A notification to a trusted service or administrator about a suspected deceptive communication.
+Cybersecurity,What is a documented set of minimum protective settings and practices?,security baseline,A documented set of minimum protective settings and practices.
+Cybersecurity,What is a disclosure describing how an organization collects uses and handles personal information?,privacy notice,A disclosure describing how an organization collects uses and handles personal information.
+Java and OOP,Which class-based language compiles .java source files into JVM bytecode?,Java,Java is a class-based programming language commonly executed through the Java Virtual Machine.
+Java and OOP,What executes Java bytecode and provides a managed runtime environment?,JVM,The Java Virtual Machine executes Java bytecode and provides a managed runtime environment.
+Java and OOP,What includes tools needed to develop compile and run Java programs?,JDK,The Java Development Kit includes tools needed to develop compile and run Java programs.
+Java and OOP,What is an intermediate instruction format executed by a compatible Java Virtual Machine?,Java bytecode,Java bytecode is an intermediate instruction format executed by a compatible Java Virtual Machine.
+Java and OOP,What organizes software around objects that combine state and behavior?,object-oriented programming,Object-oriented programming organizes software around objects that combine state and behavior.
+Java and OOP,What is an instance with its own state and behavior defined by its type?,object,An object is an instance with its own state and behavior defined by its type.
+Java and OOP,What defines the common structure and behavior of its objects?,OOP class,An OOP class defines the common structure and behavior of its objects.
+Java and OOP,What groups related data and operations while controlling access to internal implementation details?,encapsulation,Encapsulation groups related data and operations while controlling access to internal implementation details.
+Java and OOP,What exposes relevant behavior while hiding unnecessary implementation details?,abstraction,Abstraction exposes relevant behavior while hiding unnecessary implementation details.
+Java and OOP,What allows a class to extend another class and inherit accessible members?,inheritance,Inheritance allows a class to extend another class and inherit accessible members.
+Java and OOP,What allows code to work with different object types through a common interface or operation?,polymorphism,Polymorphism allows code to work with different object types through a common interface or operation.
+Java and OOP,What declares multiple methods with the same name but different parameter lists?,method overloading,Method overloading declares multiple methods with the same name but different parameter lists.
+Java and OOP,What defines a subtype implementation of an inherited instance method?,method overriding,Method overriding defines a subtype implementation of an inherited instance method.
+Java and OOP,What initializes a newly created object?,Java constructor,A Java constructor initializes a newly created object.
+Java and OOP,What cannot be instantiated directly and can provide both abstract and implemented behavior?,abstract class,An abstract class cannot be instantiated directly and can provide both abstract and implemented behavior.
+Java and OOP,What declares a type contract that implementing classes can satisfy?,Java interface,A Java interface declares a type contract that implementing classes can satisfy.
+Java and OOP,What refers to the current object in an instance context?,this keyword,The this keyword refers to the current object in an instance context.
+Java and OOP,What refers to inherited superclass members or invokes a superclass constructor?,super keyword,The super keyword refers to inherited superclass members or invokes a superclass constructor.
+Java and OOP,What belongs to a class rather than to an individual instance?,static member,A static member belongs to a class rather than to an individual instance.
+Java and OOP,What can be assigned only once after declaration or during allowed initialization?,final variable,A final variable can be assigned only once after declaration or during allowed initialization.
+Java and OOP,What reclaims memory used by objects that are no longer reachable through live references?,Java garbage collection,Garbage collection reclaims memory used by objects that are no longer reachable through live references.
+Java and OOP,What organizes related Java types and provides a namespace?,Java package,A package organizes related Java types and provides a namespace.
+Java and OOP,What represents an event that disrupts normal program execution?,Java exception,An exception represents an event that disrupts normal program execution.
+Java and OOP,What handles exceptions thrown while executing a protected block of code?,try-catch,Try-catch handles exceptions thrown while executing a protected block of code.
+Java and OOP,What specifies cleanup code that normally runs when control leaves its associated try statement?,finally block,A finally block specifies cleanup code that normally runs when control leaves its associated try statement.
+Java and OOP,What is one that Java generally requires code to catch or declare?,checked exception,A checked exception is one that Java generally requires code to catch or declare.
+Java and OOP,Which property prevents a Java string from being changed after creation?,String immutability,Java String objects cannot have their contents changed after creation.
+Java and OOP,What is a resizable array-based implementation of the Java List interface?,ArrayList,An ArrayList is a resizable array-based implementation of the Java List interface.
+Java and OOP,What is a Java map implementation that stores key-value associations using hashing?,HashMap,A HashMap is a Java map implementation that stores key-value associations using hashing.
+Java and OOP,What is a Java set implementation that stores distinct elements without guaranteeing iteration order?,HashSet,A HashSet is a Java set implementation that stores distinct elements without guaranteeing iteration order.
+Java and OOP,What enables multiple execution threads within a program?,Java multithreading,Java multithreading enables multiple execution threads within a program.
+Java and OOP,What coordinates access to a block or method using an object's monitor lock?,synchronized,The synchronized keyword coordinates access to a block or method using an object's monitor lock.
+Java and OOP,What controls visibility of a class or member from other code locations?,access modifier,An access modifier controls visibility of a class or member from other code locations.
+Java and OOP,What builds objects by combining references to other objects that provide parts of their behavior?,composition,Composition builds objects by combining references to other objects that provide parts of their behavior.
+Java and OOP,What is an individual object created from a class called?,Instance,A class describes a type's structure and behavior while an object is a particular instance of that type.
+Java and OOP,What is a built-in non-reference type representing values such as integers booleans or floating-point numbers?,Java primitive type,A built-in non-reference type representing values such as integers booleans or floating-point numbers.
+Java and OOP,What is a type whose values refer to objects or represent null?,Java reference type,A type whose values refer to objects or represent null.
+Java and OOP,Which term describes converting a value or reference to another compatible type using language conversion rules?,type casting,Converting a value or reference to another compatible type using language conversion rules.
+Java and OOP,What is the automatic conversion of a primitive value to its corresponding wrapper object?,autoboxing,The automatic conversion of a primitive value to its corresponding wrapper object.
+Java and OOP,What is the automatic conversion of a wrapper object to its corresponding primitive value?,unboxing,The automatic conversion of a wrapper object to its corresponding primitive value.
+Java and OOP,What is a type parameterized with one or more type arguments for safer reusable code?,Java generic type,A type parameterized with one or more type arguments for safer reusable code.
+Java and OOP,What is a type that defines a fixed set of named constants?,Java enum,A type that defines a fixed set of named constants.
+Java and OOP,What is a class-like declaration designed to represent a fixed set of data components?,Java record,A class-like declaration designed to represent a fixed set of data components.
+Java and OOP,What is a Java loop syntax used to iterate over elements of an array or iterable?,enhanced for loop,A Java loop syntax used to iterate over elements of an array or iterable.
+Java and OOP,What is a method used to test an object's logical equality according to its implementation?,Java equals method,A method used to test an object's logical equality according to its implementation.
+Java and OOP,What is a method returning an integer hash value consistent with the object's equality contract?,Java hashCode method,A method returning an integer hash value consistent with the object's equality contract.
+Java and OOP,What is an implicit no-argument constructor supplied if the class declares no constructors?,default constructor,An implicit no-argument constructor supplied if the class declares no constructors.
+Java and OOP,Which term describes named values accepted by a method declaration?,Java method parameters,Named values accepted by a method declaration.
+Java and OOP,What is an unnamed class declared and instantiated in a single expression?,Java anonymous class,An unnamed class declared and instantiated in a single expression.
+Java and OOP,What is an interface with one abstract method that can serve as a lambda expression target?,Java functional interface,An interface with one abstract method that can serve as a lambda expression target.
+Machine Learning,Which term describes examples used to fit a model's parameters?,training dataset,Examples used to fit a model's parameters.
+Machine Learning,Which term describes examples used to compare settings and guide model development without fitting model parameters on them?,validation dataset,Examples used to compare settings and guide model development without fitting model parameters on them.
+Machine Learning,Which term describes held-out examples used for final performance evaluation?,test dataset,Held-out examples used for final performance evaluation.
+Machine Learning,What is the output value or label a supervised model is trained to predict?,target variable,The output value or label a supervised model is trained to predict.
+Machine Learning,What is a measurable property supplied to a model as part of its input?,input feature,A measurable property supplied to a model as part of its input.
+Machine Learning,What is an ordered collection of feature values representing one observation?,feature vector,An ordered collection of feature values representing one observation.
+Machine Learning,What is a simple reference model used to contextualize more complex model performance?,baseline model,A simple reference model used to contextualize more complex model performance.
+Machine Learning,What is a value learned from training data that controls model behavior?,model parameter,A value learned from training data that controls model behavior.
+Machine Learning,What is a configurable setting selected during model development rather than directly learned as a model parameter?,hyperparameter,A configurable setting selected during model development rather than directly learned as a model parameter.
+Machine Learning,What is a model's failure to capture sufficiently useful relationships in the data?,underfitting,A model's failure to capture sufficiently useful relationships in the data.
+Machine Learning,What is the balance between systematic model limitations and sensitivity to variations in training samples?,bias-variance tradeoff,The balance between systematic model limitations and sensitivity to variations in training samples.
+Machine Learning,What is the ability of a trained model to perform effectively on unseen examples?,generalization,The ability of a trained model to perform effectively on unseen examples.
+Machine Learning,Which term describes use of information during development that would not legitimately be available at prediction time?,data leakage,Use of information during development that would not legitimately be available at prediction time.
+Machine Learning,What is a resampling method using multiple train-validation splits to estimate performance?,cross-validation,A resampling method using multiple train-validation splits to estimate performance.
+Machine Learning,Which term describes cross-validation that partitions data into k folds and rotates which fold is held out?,k-fold cross-validation,Cross-validation that partitions data into k folds and rotates which fold is held out.
+Machine Learning,Which term describes sampling that preserves selected group proportions within data subsets?,stratified sampling,Sampling that preserves selected group proportions within data subsets.
+Machine Learning,What is a regression method that models a target through a linear combination of inputs?,linear regression,A regression method that models a target through a linear combination of inputs.
+Machine Learning,Which term describes linear regression using two or more predictor variables?,multiple linear regression,Linear regression using two or more predictor variables.
+Machine Learning,What is a classification model that estimates class probabilities using a logistic link?,logistic regression,A classification model that estimates class probabilities using a logistic link.
+Machine Learning,What is a linear regression approach penalizing squared coefficient magnitudes?,ridge regression,A linear regression approach penalizing squared coefficient magnitudes.
+Machine Learning,What is a linear regression approach penalizing absolute coefficient magnitudes?,lasso regression,A linear regression approach penalizing absolute coefficient magnitudes.
+Machine Learning,What is a function that quantifies the error or cost associated with model predictions?,loss function,A function that quantifies the error or cost associated with model predictions.
+Machine Learning,What is an optimization method updating parameters in a direction intended to decrease the objective function?,gradient descent,An optimization method updating parameters in a direction intended to decrease the objective function.
+Machine Learning,What is a setting controlling the size of optimization updates?,learning rate,A setting controlling the size of optimization updates.
+Machine Learning,Which term describes one complete pass through the training dataset during an iterative training procedure?,epoch,One complete pass through the training dataset during an iterative training procedure.
+Machine Learning,What is a subset of training examples processed together in a training step?,batch,A subset of training examples processed together in a training step.
+Machine Learning,What is an optimization approach estimating updates from randomly selected examples or small batches?,stochastic gradient descent,An optimization approach estimating updates from randomly selected examples or small batches.
+Machine Learning,What is an ensemble of decision trees whose predictions are combined?,random forest,An ensemble of decision trees whose predictions are combined.
+Machine Learning,What is an ensemble method training models on resampled datasets and combining their predictions?,bagging,An ensemble method training models on resampled datasets and combining their predictions.
+Machine Learning,What is an ensemble method building successive models to improve earlier prediction errors?,boosting,An ensemble method building successive models to improve earlier prediction errors.
+Machine Learning,What is a model that uses margin-based decision boundaries for classification or related tasks?,support vector machine,A model that uses margin-based decision boundaries for classification or related tasks.
+Machine Learning,What is a method estimating outputs from nearby labeled examples in feature space?,k-nearest neighbors,A method estimating outputs from nearby labeled examples in feature space.
+Machine Learning,What is a model combining predictions from multiple component models?,ensemble model,A model combining predictions from multiple component models.
+Machine Learning,Which term describes creating or transforming inputs to better represent relevant information for modeling?,feature engineering,Creating or transforming inputs to better represent relevant information for modeling.
+Machine Learning,Which term describes encoding categories with separate indicator columns?,one-hot encoding,Encoding categories with separate indicator columns.
+Machine Learning,Which term describes encoding categories as numerical values reflecting an assumed order?,ordinal encoding,Encoding categories as numerical values reflecting an assumed order.
+Machine Learning,Which term describes representing distinct labels with numerical identifiers?,label encoding,Representing distinct labels with numerical identifiers.
+Machine Learning,What is a reproducible sequence of preprocessing and modeling stages?,machine learning pipeline,A reproducible sequence of preprocessing and modeling stages.
+Machine Learning,What is a method transforming data into orthogonal directions ordered by explained variance?,principal component analysis,A method transforming data into orthogonal directions ordered by explained variance.
+Machine Learning,Which term describes reducing the number of input dimensions while retaining useful information?,dimensionality reduction,Reducing the number of input dimensions while retaining useful information.
+Machine Learning,What is a situation where class frequencies differ substantially in a dataset?,class imbalance,A situation where class frequencies differ substantially in a dataset.
+Machine Learning,Which term describes changing or reusing examples to construct training or evaluation samples?,resampling,Changing or reusing examples to construct training or evaluation samples.
+Machine Learning,What is a decision cutoff used to convert estimated probabilities or scores into class predictions?,classification threshold,A decision cutoff used to convert estimated probabilities or scores into class predictions.
+Machine Learning,What is the average absolute difference between actual and predicted numerical values?,mean absolute error,The average absolute difference between actual and predicted numerical values.
+Machine Learning,What is the average squared difference between actual and predicted numerical values?,mean squared error,The average squared difference between actual and predicted numerical values.
+Machine Learning,What is the square root of the average squared prediction error?,root mean squared error,The square root of the average squared prediction error.
+Machine Learning,R-squared compares regression errors with errors from a mean-target baseline. Which concept is this?,coefficient of determination,R-squared compares regression errors with errors from a mean-target baseline.
+Machine Learning,What is the difference between an actual target value and its prediction?,residual,The difference between an actual target value and its prediction.
+Machine Learning,What is a model-dependent measure of how features contribute to or influence predictions?,feature importance,A model-dependent measure of how features contribute to or influence predictions.
+Machine Learning,What is a change over time that reduces the relevance or performance of a previously developed model?,model drift,A change over time that reduces the relevance or performance of a previously developed model.
+Statistics and Probability,What is the full group of observations or individuals of interest?,population,The full group of observations or individuals of interest.
+Statistics and Probability,What is a subset of observations selected from a population?,statistical sample,A subset of observations selected from a population.
+Statistics and Probability,What is a variable describing categories rather than numerical measurements?,categorical variable,A variable describing categories rather than numerical measurements.
+Statistics and Probability,What is a variable described using numbers representing measurable or countable quantities?,numerical variable,A variable described using numbers representing measurable or countable quantities.
+Statistics and Probability,Which term describes data taking distinct countable values?,discrete data,Data taking distinct countable values.
+Statistics and Probability,Which term describes measurements that can take values across a numerical interval?,continuous data,Measurements that can take values across a numerical interval.
+Statistics and Probability,What is the sum of values divided by the number of values?,arithmetic mean,The sum of values divided by the number of values.
+Statistics and Probability,What is the middle value of ordered observations or the average of the middle two?,median,The middle value of ordered observations or the average of the middle two.
+Statistics and Probability,What is a value occurring most frequently in a dataset?,statistical mode,A value occurring most frequently in a dataset.
+Statistics and Probability,What is the difference between the largest and smallest observation?,range of data,The difference between the largest and smallest observation.
+Statistics and Probability,What is a measure of dispersion based on squared deviations from the mean?,variance,A measure of dispersion based on squared deviations from the mean.
+Statistics and Probability,What is the square root of variance?,standard deviation,The square root of variance.
+Statistics and Probability,What is a boundary dividing ordered observations into four portions?,quartile,A boundary dividing ordered observations into four portions.
+Statistics and Probability,What is the difference between the third and first quartiles?,interquartile range,The difference between the third and first quartiles.
+Statistics and Probability,What is a value representing a specified relative position within a distribution?,percentile,A value representing a specified relative position within a distribution.
+Statistics and Probability,What is a summary showing counts or proportions for values or intervals?,frequency distribution,A summary showing counts or proportions for values or intervals.
+Statistics and Probability,What is a graph showing frequencies or densities across intervals of numerical data?,histogram,A graph showing frequencies or densities across intervals of numerical data.
+Statistics and Probability,What is a graph using bars to compare quantities across categories?,bar graph,A graph using bars to compare quantities across categories.
+Statistics and Probability,What is a graph placing observations by paired numerical coordinates?,scatter plot,A graph placing observations by paired numerical coordinates.
+Statistics and Probability,What is a graph summarizing a distribution through quartiles and other spread information?,box plot,A graph summarizing a distribution through quartiles and other spread information.
+Statistics and Probability,What is a numerical measure of uncertainty about an event ranging from zero to one?,probability,A numerical measure of uncertainty about an event ranging from zero to one.
+Statistics and Probability,What is the set of possible outcomes of a random experiment?,sample space,The set of possible outcomes of a random experiment.
+Statistics and Probability,What is a subset of outcomes from a sample space?,event,A subset of outcomes from a sample space.
+Statistics and Probability,Which term describes events that cannot occur together?,mutually exclusive events,Events that cannot occur together.
+Statistics and Probability,Which term describes events whose probabilities are unchanged by conditioning on the other event?,independent events,Events whose probabilities are unchanged by conditioning on the other event.
+Statistics and Probability,What is the probability of an event given that another event has occurred?,conditional probability,The probability of an event given that another event has occurred.
+Statistics and Probability,What is the probability of an intersection equals the first event probability times the appropriate conditional probability?,multiplication rule,The probability of an intersection equals the first event probability times the appropriate conditional probability.
+Statistics and Probability,What is the probability of a union equals the sum of individual probabilities minus the intersection probability?,addition rule,The probability of a union equals the sum of individual probabilities minus the intersection probability.
+Statistics and Probability,What is a relationship for updating a conditional probability using evidence and prior probabilities?,Bayes' theorem,A relationship for updating a conditional probability using evidence and prior probabilities.
+Statistics and Probability,What is a function assigning numerical values to outcomes of a random experiment?,random variable,A function assigning numerical values to outcomes of a random experiment.
+Statistics and Probability,What is a probability-weighted average of possible numerical outcomes?,expected value,A probability-weighted average of possible numerical outcomes.
+Statistics and Probability,What is a function giving probabilities of values of a discrete random variable?,probability mass function,A function giving probabilities of values of a discrete random variable.
+Statistics and Probability,What is a continuous probability model whose integrals over intervals give probabilities?,probability density function,A continuous probability model whose integrals over intervals give probabilities.
+Statistics and Probability,What is a function giving the probability that a random variable is no greater than a specified value?,cumulative distribution function,A function giving the probability that a random variable is no greater than a specified value.
+Statistics and Probability,What is a probability distribution representing a single binary outcome?,Bernoulli distribution,A probability distribution representing a single binary outcome.
+Statistics and Probability,What is a distribution for the count of successes in independent Bernoulli trials with equal success probabilities?,binomial distribution,A distribution for the count of successes in independent Bernoulli trials with equal success probabilities.
+Statistics and Probability,What is a continuous symmetric bell-shaped distribution determined by its mean and variance?,normal distribution,A continuous symmetric bell-shaped distribution determined by its mean and variance.
+Statistics and Probability,What is a distribution assigning equal density or probability to equally represented outcomes across its support?,uniform distribution,A distribution assigning equal density or probability to equally represented outcomes across its support.
+Statistics and Probability,What is the number of standard deviations an observation is from a specified mean?,z-score,The number of standard deviations an observation is from a specified mean.
+Statistics and Probability,What is a measure of how two variables vary together?,covariance,A measure of how two variables vary together.
+Statistics and Probability,What is a measure of linear association between numerical variables scaled from negative one to positive one?,Pearson correlation,A measure of linear association between numerical variables scaled from negative one to positive one.
+Statistics and Probability,What is a specified statistical claim evaluated using observed evidence?,null hypothesis,A specified statistical claim evaluated using observed evidence.
+Statistics and Probability,What is a competing claim considered when assessing a null hypothesis?,alternative hypothesis,A competing claim considered when assessing a null hypothesis.
+Statistics and Probability,What is a prespecified bound on the probability of a Type I error under the null hypothesis?,significance level,A prespecified bound on the probability of a Type I error under the null hypothesis.
+Statistics and Probability,What is the probability under the null model of obtaining a test statistic at least as extreme as the observed statistic?,p-value,The probability under the null model of obtaining a test statistic at least as extreme as the observed statistic.
+Statistics and Probability,Which term describes rejecting a true null hypothesis?,Type I error,Rejecting a true null hypothesis.
+Statistics and Probability,Which term describes failing to reject a false null hypothesis?,Type II error,Failing to reject a false null hypothesis.
+Statistics and Probability,What is an interval constructed by a procedure with a specified repeated-sampling coverage rate?,confidence interval,An interval constructed by a procedure with a specified repeated-sampling coverage rate.
+Statistics and Probability,Which term describes systematic differences caused by a sampling process that does not adequately represent its intended population?,sampling bias,Systematic differences caused by a sampling process that does not adequately represent its intended population.
+Statistics and Probability,Under suitable conditions standardized sums or means approach a normal distribution as sample size grows. Which concept is this?,central limit theorem,Under suitable conditions standardized sums or means approach a normal distribution as sample size grows.
+Computer Organization,What is the programmer-visible structure and behavior of a computing system?,computer architecture,The programmer-visible structure and behavior of a computing system.
+Computer Organization,What is the arrangement and implementation of hardware units that realize a computer architecture?,computer organization,The arrangement and implementation of hardware units that realize a computer architecture.
+Computer Organization,What is the central processing unit that executes instructions?,CPU,The central processing unit that executes instructions.
+Computer Organization,What is the arithmetic logic unit performing arithmetic and logical operations?,ALU,The arithmetic logic unit performing arithmetic and logical operations.
+Computer Organization,What is the processor component coordinating the execution of instructions?,control unit,The processor component coordinating the execution of instructions.
+Computer Organization,What is a small high-speed storage location within a processor?,register,A small high-speed storage location within a processor.
+Computer Organization,What is a register that tracks the address of an instruction to be fetched or executed according to the architecture?,program counter,A register that tracks the address of an instruction to be fetched or executed according to the architecture.
+Computer Organization,What is a register temporarily holding an instruction being processed?,instruction register,A register temporarily holding an instruction being processed.
+Computer Organization,What is a register holding an address used for a memory operation?,memory address register,A register holding an address used for a memory operation.
+Computer Organization,What is a register temporarily holding data read from or written to memory?,memory data register,A register temporarily holding data read from or written to memory.
+Computer Organization,What is the collection of machine instructions supported by a processor architecture?,instruction set,The collection of machine instructions supported by a processor architecture.
+Computer Organization,What is the part of a machine instruction specifying the operation to perform?,opcode,The part of a machine instruction specifying the operation to perform.
+Computer Organization,What is a value or location used by an instruction?,operand,A value or location used by an instruction.
+Computer Organization,What is a rule specifying how an instruction obtains operand values or addresses?,addressing mode,A rule specifying how an instruction obtains operand values or addresses.
+Computer Organization,What is an addressing mode providing an operand value within the instruction itself?,immediate addressing mode,An addressing mode providing an operand value within the instruction itself.
+Computer Organization,What is an addressing mode in which an instruction specifies an operand's address?,direct addressing mode,An addressing mode in which an instruction specifies an operand's address.
+Computer Organization,What is an addressing mode obtaining an operand address through another location or reference?,indirect addressing mode,An addressing mode obtaining an operand address through another location or reference.
+Computer Organization,What is the sequence of operations used to fetch decode and execute an instruction?,instruction cycle,The sequence of operations used to fetch decode and execute an instruction.
+Computer Organization,What is a staged design allowing different instructions to undergo different processing phases simultaneously?,instruction pipeline,A staged design allowing different instructions to undergo different processing phases simultaneously.
+Computer Organization,What is a condition that prevents an instruction from proceeding through a pipeline as planned?,pipeline hazard,A condition that prevents an instruction from proceeding through a pipeline as planned.
+Computer Organization,What is a design approach emphasizing streamlined instruction sets and regular execution?,RISC,A design approach emphasizing streamlined instruction sets and regular execution.
+Computer Organization,What is a design approach using instruction sets that include relatively complex operations?,CISC,A design approach using instruction sets that include relatively complex operations.
+Computer Organization,Which term describes shared communication pathways connecting computer components?,system bus,Shared communication pathways connecting computer components.
+Computer Organization,Which term describes connections carrying address information used to select locations or devices?,address bus,Connections carrying address information used to select locations or devices.
+Computer Organization,Which term describes connections carrying transferred data values?,data bus,Connections carrying transferred data values.
+Computer Organization,Which term describes connections carrying coordination and control signals?,control bus,Connections carrying coordination and control signals.
+Computer Organization,Which term describes volatile working memory used to store data and instructions during operation?,RAM,Volatile working memory used to store data and instructions during operation.
+Computer Organization,Which term describes nonvolatile memory traditionally used to retain instructions or data?,ROM,Nonvolatile memory traditionally used to retain instructions or data.
+Computer Organization,Which term describes memory using bistable storage circuits that retain values while powered without periodic refresh?,SRAM,Memory using bistable storage circuits that retain values while powered without periodic refresh.
+Computer Organization,Which term describes memory storing bits in structures that require periodic refreshing?,DRAM,Memory storing bits in structures that require periodic refreshing.
+Computer Organization,Which term describes fast memory storing copies of frequently or recently accessed data?,cache memory,Fast memory storing copies of frequently or recently accessed data.
+Computer Organization,What is a requested value being found in the cache?,cache hit,A requested value being found in the cache.
+Computer Organization,What is a requested value not being found in the cache?,cache miss,A requested value not being found in the cache.
+Computer Organization,What is an organization of storage levels with different costs capacities and access times?,memory hierarchy,An organization of storage levels with different costs capacities and access times.
+Computer Organization,What is the tendency of programs to reuse nearby or recently accessed information?,locality of reference,The tendency of programs to reuse nearby or recently accessed information.
+Computer Organization,What is the tendency to access a recently used location again?,temporal locality,The tendency to access a recently used location again.
+Computer Organization,What is the tendency to access locations close to a recently used location?,spatial locality,The tendency to access locations close to a recently used location.
+Computer Organization,What is a timing signal coordinating synchronous processor operations?,CPU clock,A timing signal coordinating synchronous processor operations.
+Computer Organization,What is the number of clock cycles per unit of time?,clock frequency,The number of clock cycles per unit of time.
+Computer Organization,What is an electronic circuit performing a Boolean operation?,logic gate,An electronic circuit performing a Boolean operation.
+Computer Organization,What is a gate that outputs one only when all relevant inputs are one?,AND gate,A gate that outputs one only when all relevant inputs are one.
+Computer Organization,What is a gate that outputs one when at least one input is one?,OR gate,A gate that outputs one when at least one input is one.
+Computer Organization,What is a gate that reverses a binary input?,NOT gate,A gate that reverses a binary input.
+Computer Organization,What is a two-input gate that outputs one when the inputs differ?,XOR gate,A two-input gate that outputs one when the inputs differ.
+Computer Organization,What is a bistable circuit that stores one binary state using specified control signals?,flip-flop,A bistable circuit that stores one binary state using specified control signals.
+Computer Organization,What is a circuit selecting one of several input signals for its output?,multiplexer,A circuit selecting one of several input signals for its output.
+Computer Organization,What is a circuit mapping a binary input code to a selected output pattern?,decoder circuit,A circuit mapping a binary input code to a selected output pattern.
+Computer Organization,What is a basic binary digit representing zero or one?,bit,A basic binary digit representing zero or one.
+Computer Organization,What is a unit of storage commonly consisting of eight bits?,byte,A unit of storage commonly consisting of eight bits.
+Computer Organization,What is a binary representation of signed integers permitting consistent addition and subtraction operations?,two's complement,A binary representation of signed integers permitting consistent addition and subtraction operations.
+Discrete Mathematics,What is a collection of distinct well-defined elements?,set,A collection of distinct well-defined elements.
+Discrete Mathematics,What is a set containing only elements belonging to another set?,subset,A set containing only elements belonging to another set.
+Discrete Mathematics,What is the set of all elements under consideration in a specified context?,universal set,The set of all elements under consideration in a specified context.
+Discrete Mathematics,What is a set containing no elements?,empty set,A set containing no elements.
+Discrete Mathematics,What is the set of elements belonging to at least one of the given sets?,union of sets,The set of elements belonging to at least one of the given sets.
+Discrete Mathematics,What is the set of elements common to all the given sets?,intersection of sets,The set of elements common to all the given sets.
+Discrete Mathematics,What is the elements of the universal set not belonging to the specified set?,complement of a set,The elements of the universal set not belonging to the specified set.
+Discrete Mathematics,What is the elements of one set that do not belong to another?,set difference,The elements of one set that do not belong to another.
+Discrete Mathematics,What is the set containing every subset of a given set?,power set,The set containing every subset of a given set.
+Discrete Mathematics,What is the number of elements in the set?,cardinality of a finite set,The number of elements in the set.
+Discrete Mathematics,What is the set of ordered pairs formed from elements of two sets?,Cartesian product,The set of ordered pairs formed from elements of two sets.
+Discrete Mathematics,What is a subset of the Cartesian product of two sets?,binary relation,A subset of the Cartesian product of two sets.
+Discrete Mathematics,What is a relation in which each element is related to itself?,reflexive relation,A relation in which each element is related to itself.
+Discrete Mathematics,What is a relation where reversing every related pair preserves membership in the relation?,symmetric relation,A relation where reversing every related pair preserves membership in the relation.
+Discrete Mathematics,What is a relation where related consecutive pairs imply the corresponding direct pair?,transitive relation,A relation where related consecutive pairs imply the corresponding direct pair.
+Discrete Mathematics,What is a relation that is reflexive symmetric and transitive?,equivalence relation,A relation that is reflexive symmetric and transitive.
+Discrete Mathematics,What is a relation that is reflexive antisymmetric and transitive?,partial order,A relation that is reflexive antisymmetric and transitive.
+Discrete Mathematics,What is a mapping assigning exactly one output to each element of its domain?,mathematical function,A mapping assigning exactly one output to each element of its domain.
+Discrete Mathematics,What is a function assigning distinct outputs to distinct inputs?,injective function,A function assigning distinct outputs to distinct inputs.
+Discrete Mathematics,What is a function whose image equals its specified codomain?,surjective function,A function whose image equals its specified codomain.
+Discrete Mathematics,What is a function that is both injective and surjective?,bijective function,A function that is both injective and surjective.
+Discrete Mathematics,Which term describes applying one function to the output of another compatible function?,function composition,Applying one function to the output of another compatible function.
+Discrete Mathematics,What is a function reversing the mapping of a bijection?,inverse function,A function reversing the mapping of a bijection.
+Discrete Mathematics,What is a statement with a truth value?,logical proposition,A statement with a truth value.
+Discrete Mathematics,What is an operation that is true exactly when both propositions are true?,logical conjunction,An operation that is true exactly when both propositions are true.
+Discrete Mathematics,What is an operation that is true when at least one of two propositions is true?,logical disjunction,An operation that is true when at least one of two propositions is true.
+Discrete Mathematics,What is an operation reversing a proposition's truth value?,logical negation,An operation reversing a proposition's truth value.
+Discrete Mathematics,What is a connective that is false only when its antecedent is true and consequent false?,logical implication,A connective that is false only when its antecedent is true and consequent false.
+Discrete Mathematics,What is a connective that is true when its two propositions have the same truth value?,logical biconditional,A connective that is true when its two propositions have the same truth value.
+Discrete Mathematics,What is a table listing the truth results of an expression for all combinations of inputs?,truth table,A table listing the truth results of an expression for all combinations of inputs.
+Discrete Mathematics,What is a logical formula that is true under every assignment of its variables?,tautology,A logical formula that is true under every assignment of its variables.
+Discrete Mathematics,What is a logical formula that is false under every assignment of its variables?,contradiction,A logical formula that is false under every assignment of its variables.
+Discrete Mathematics,What is a relationship between formulas with equal truth values under all assignments?,logical equivalence,A relationship between formulas with equal truth values under all assignments.
+Discrete Mathematics,Which term describes rules relating negation of conjunctions and disjunctions to negated operands?,De Morgan's laws,Rules relating negation of conjunctions and disjunctions to negated operands.
+Discrete Mathematics,What is a logical quantifier stating that a property holds for all elements in a domain?,universal quantifier,A logical quantifier stating that a property holds for all elements in a domain.
+Discrete Mathematics,What is a logical quantifier stating that a property holds for at least one element in a domain?,existential quantifier,A logical quantifier stating that a property holds for at least one element in a domain.
+Discrete Mathematics,What is a proof deriving its conclusion from accepted premises through valid logical steps?,direct proof,A proof deriving its conclusion from accepted premises through valid logical steps.
+Discrete Mathematics,What is a proof that derives a contradiction from assuming the intended conclusion is false?,proof by contradiction,A proof that derives a contradiction from assuming the intended conclusion is false.
+Discrete Mathematics,What is a proof method establishing a base case and showing that validity propagates to successive cases?,mathematical induction,A proof method establishing a base case and showing that validity propagates to successive cases.
+Discrete Mathematics,What is an ordered arrangement of selected elements?,permutation,An ordered arrangement of selected elements.
+Discrete Mathematics,What is a selection of elements where order is not considered?,combination,A selection of elements where order is not considered.
+Discrete Mathematics,What is the product of all positive integers from 1 through n called?,factorial,For a nonnegative integer n the product of all positive integers up to n with zero factorial defined as one.
+Discrete Mathematics,If more objects than containers are assigned then at least one container contains multiple objects. Which concept is this?,pigeonhole principle,If more objects than containers are assigned then at least one container contains multiple objects.
+Discrete Mathematics,What is a counting principle correcting repeated counts when combining overlapping sets?,principle of inclusion and exclusion,A counting principle correcting repeated counts when combining overlapping sets.
+Discrete Mathematics,What is an equation defining sequence terms using earlier terms?,recurrence relation,An equation defining sequence terms using earlier terms.
+Discrete Mathematics,What is an ordered indexed list of values?,sequence,An ordered indexed list of values.
+Discrete Mathematics,What is an algebraic structure describing operations such as conjunction disjunction and complement?,Boolean algebra,An algebraic structure describing operations such as conjunction disjunction and complement.
+Discrete Mathematics,What is a graph that can be drawn in the plane without edges crossing except at vertices?,planar graph,A graph that can be drawn in the plane without edges crossing except at vertices.
+Discrete Mathematics,What is a walk using every edge of a graph exactly once?,Euler trail,A walk using every edge of a graph exactly once.
+Discrete Mathematics,What is a path visiting every vertex of a graph exactly once?,Hamiltonian path,A path visiting every vertex of a graph exactly once.
+Linux and Shell,What is an open-source operating system kernel used in many distributions?,Linux,An open-source operating system kernel used in many distributions.
+Linux and Shell,What is a packaged operating system combining the Linux kernel with supporting software?,Linux distribution,A packaged operating system combining the Linux kernel with supporting software.
+Linux and Shell,What is an interface for interacting with software through textual commands?,command-line interface,An interface for interacting with software through textual commands.
+Linux and Shell,What is an application providing a text interface to command-line programs?,terminal emulator,An application providing a text interface to command-line programs.
+Linux and Shell,What is a widely used shell and scripting language that interprets commands?,Bash,A widely used shell and scripting language that interprets commands.
+Linux and Shell,What is a command that displays the current working directory?,pwd command,A command that displays the current working directory.
+Linux and Shell,What is a command that lists directory entries?,ls command,A command that lists directory entries.
+Linux and Shell,What is a shell command that changes the current working directory?,cd command,A shell command that changes the current working directory.
+Linux and Shell,What is a command used to create directories?,mkdir command,A command used to create directories.
+Linux and Shell,What is a command that updates file timestamps and can create an empty file?,touch command,A command that updates file timestamps and can create an empty file.
+Linux and Shell,What is a command that concatenates input and writes it to standard output?,cat command,A command that concatenates input and writes it to standard output.
+Linux and Shell,What is a command that displays the beginning of input?,head command,A command that displays the beginning of input.
+Linux and Shell,What is a command that displays the end of input?,tail command,A command that displays the end of input.
+Linux and Shell,What is a pager used to browse text one screen at a time?,less command,A pager used to browse text one screen at a time.
+Linux and Shell,What is a command that counts lines words or bytes of input?,wc command,A command that counts lines words or bytes of input.
+Linux and Shell,What is a command that sorts input lines according to chosen criteria?,sort command,A command that sorts input lines according to chosen criteria.
+Linux and Shell,What is a command that reports or removes adjacent repeating lines?,uniq command,A command that reports or removes adjacent repeating lines.
+Linux and Shell,What is a command that searches text for lines matching a pattern?,grep command,A command that searches text for lines matching a pattern.
+Linux and Shell,What is a command that selects fields or character ranges from input lines?,cut command,A command that selects fields or character ranges from input lines.
+Linux and Shell,What is a command that writes specified text or expanded arguments to standard output?,echo command,A command that writes specified text or expanded arguments to standard output.
+Linux and Shell,What is a command that displays system date and time by default?,date command,A command that displays system date and time by default.
+Linux and Shell,What is a command showing the current effective user name?,whoami command,A command showing the current effective user name.
+Linux and Shell,What is a command displaying selected operating system or machine information?,uname command,A command displaying selected operating system or machine information.
+Linux and Shell,What is a command displaying system manual pages?,man command,A command displaying system manual pages.
+Linux and Shell,What is a command that searches executable commands in the current PATH?,which command,A command that searches executable commands in the current PATH.
+Linux and Shell,What is the directory used as the starting context for relative file paths?,working directory,The directory used as the starting context for relative file paths.
+Linux and Shell,What is a path specifying a file location from a filesystem root?,absolute file path,A path specifying a file location from a filesystem root.
+Linux and Shell,What is a path interpreted in relation to a current directory or specified base?,relative file path,A path interpreted in relation to a current directory or specified base.
+Linux and Shell,What is the highest-level directory of a Unix-style filesystem?,filesystem root,The highest-level directory of a Unix-style filesystem.
+Linux and Shell,What is a directory allocated for a user's files and settings?,home directory,A directory allocated for a user's files and settings.
+Linux and Shell,What is a file whose name starts with a dot and is omitted from many default listings?,hidden file,A file whose name starts with a dot and is omitted from many default listings.
+Linux and Shell,What is a pattern character used by a shell to match file names?,shell wildcard,A pattern character used by a shell to match file names.
+Linux and Shell,Which term describes syntax used to control interpretation of characters and expansions by a shell?,shell quoting,Syntax used to control interpretation of characters and expansions by a shell.
+Linux and Shell,What is a named string value supplied as part of a process environment?,environment variable,A named string value supplied as part of a process environment.
+Linux and Shell,What is an environment variable listing directories searched for executable commands?,PATH variable,An environment variable listing directories searched for executable commands.
+Linux and Shell,What is the default input stream from which a command or process reads data?,standard input,The default input stream from which a command or process reads data.
+Linux and Shell,What is the default stream to which a command writes ordinary results?,standard output,The default stream to which a command writes ordinary results.
+Linux and Shell,What is a separate stream commonly used for diagnostic messages?,standard error,A separate stream commonly used for diagnostic messages.
+Linux and Shell,What is a connection that passes one command's output to another command's input?,shell pipeline,A connection that passes one command's output to another command's input.
+Linux and Shell,Which term describes syntax that changes the input or output destination of a command?,shell redirection,Syntax that changes the input or output destination of a command.
+Linux and Shell,What is a file containing commands interpreted by a shell?,shell script,A file containing commands interpreted by a shell.
+Linux and Shell,What is an initial script line indicating a preferred interpreter for execution?,shebang,An initial script line indicating a preferred interpreter for execution.
+Linux and Shell,Which term describes software managing installation updates and dependencies of packaged applications?,package manager,Software managing installation updates and dependencies of packaged applications.
+Linux and Shell,What is the user identifier associated with a file's ownership metadata?,file owner,The user identifier associated with a file's ownership metadata.
+Linux and Shell,Which term describes bits controlling selected read write and execute permissions for specified user categories?,file permission bits,Bits controlling selected read write and execute permissions for specified user categories.
+Linux and Shell,What is a file-system reference pointing to another path?,symbolic link,A file-system reference pointing to another path.
+Linux and Shell,What is a filesystem metadata structure identifying a file and recording relevant attributes?,inode,A filesystem metadata structure identifying a file and recording relevant attributes.
+Linux and Shell,What is a filesystem attached to a location in the directory tree?,mounted filesystem,A filesystem attached to a location in the directory tree.
+Linux and Shell,What is a process executing without occupying the shell's foreground interaction?,background process,A process executing without occupying the shell's foreground interaction.
+Linux and Shell,What is a numerical identifier associated with a running process?,process ID,A numerical identifier associated with a running process.
+Computer Graphics,What is the study and development of techniques for creating and manipulating visual content using computers?,computer graphics,The study and development of techniques for creating and manipulating visual content using computers.
+Computer Graphics,What is an individual picture element in a raster image?,pixel,An individual picture element in a raster image.
+Computer Graphics,What is an image represented by a grid of pixel values?,raster image,An image represented by a grid of pixel values.
+Computer Graphics,What is a graphic represented through geometric descriptions such as paths and shapes?,vector graphic,A graphic represented through geometric descriptions such as paths and shapes.
+Computer Graphics,What is the spatial detail or pixel dimensions of a digital image depending on context?,image resolution,The spatial detail or pixel dimensions of a digital image depending on context.
+Computer Graphics,What is the number of pixels represented per unit of physical or logical display area?,pixel density,The number of pixels represented per unit of physical or logical display area.
+Computer Graphics,Which term describes memory storing image values intended for display or rendering?,framebuffer,Memory storing image values intended for display or rendering.
+Computer Graphics,What is the number of bits used to represent color information?,color depth,The number of bits used to represent color information.
+Computer Graphics,What is an additive color model combining red green and blue components?,RGB color model,An additive color model combining red green and blue components.
+Computer Graphics,What is a subtractive color model using cyan magenta yellow and black inks?,CMYK color model,A subtractive color model using cyan magenta yellow and black inks.
+Computer Graphics,What is a color representation organized by hue saturation and value?,HSV color model,A color representation organized by hue saturation and value.
+Computer Graphics,What is a channel representing transparency or opacity information?,alpha channel,A channel representing transparency or opacity information.
+Computer Graphics,What is an image containing intensity shades rather than multiple color channels?,grayscale image,An image containing intensity shades rather than multiple color channels.
+Computer Graphics,Which term describes graphics using two spatial coordinates to describe its geometry?,2D graphics,Graphics using two spatial coordinates to describe its geometry.
+Computer Graphics,Which term describes graphics using three spatial coordinates to represent geometric objects?,3D graphics,Graphics using three spatial coordinates to represent geometric objects.
+Computer Graphics,Which term describes moving geometry by adding a displacement to its coordinates?,translation,Moving geometry by adding a displacement to its coordinates.
+Computer Graphics,Which term describes turning geometry about a point or axis by a specified angle?,rotation,Turning geometry about a point or axis by a specified angle.
+Computer Graphics,Which term describes changing the size of geometry using coordinate scale factors?,scaling,Changing the size of geometry using coordinate scale factors.
+Computer Graphics,Which term describes transforming geometry across a line or plane?,reflection,Transforming geometry across a line or plane.
+Computer Graphics,What is a transformation that displaces coordinates in proportion to another coordinate?,shearing,A transformation that displaces coordinates in proportion to another coordinate.
+Computer Graphics,What is an augmented coordinate representation supporting transformations such as translations using matrices?,homogeneous coordinate,An augmented coordinate representation supporting transformations such as translations using matrices.
+Computer Graphics,What is a matrix representing a linear or homogeneous coordinate transformation?,transformation matrix,A matrix representing a linear or homogeneous coordinate transformation.
+Computer Graphics,What is a display region in which rendered content is mapped?,viewport,A display region in which rendered content is mapped.
+Computer Graphics,What is a selected coordinate-space region defining what content is considered for display?,graphics window,A selected coordinate-space region defining what content is considered for display.
+Computer Graphics,Which term describes restricting geometry or drawing to a specified visible region?,clipping,Restricting geometry or drawing to a specified visible region.
+Computer Graphics,What is a line clipping algorithm classifying endpoints by regions relative to a rectangular window?,Cohen-Sutherland algorithm,A line clipping algorithm classifying endpoints by regions relative to a rectangular window.
+Computer Graphics,What is a raster line-drawing algorithm using incremental integer-style decisions to select pixels?,Bresenham line algorithm,A raster line-drawing algorithm using incremental integer-style decisions to select pixels.
+Computer Graphics,What is an incremental raster drawing method that calculates successive points along a line?,digital differential analyzer algorithm,An incremental raster drawing method that calculates successive points along a line.
+Computer Graphics,What is a closed shape formed by connected straight-line segments?,polygon,A closed shape formed by connected straight-line segments.
+Computer Graphics,What is a parametric curve shaped by a set of control points?,Bézier curve,A parametric curve shaped by a set of control points.
+Computer Graphics,What is a point used to influence the shape of a curve or surface?,control point,A point used to influence the shape of a curve or surface.
+Computer Graphics,What is a geometric representation formed from interconnected vertices edges and faces?,mesh,A geometric representation formed from interconnected vertices edges and faces.
+Computer Graphics,What is a point defining part of a geometric object?,vertex,A point defining part of a geometric object.
+Computer Graphics,What is a vector perpendicular to a surface at a specified location?,surface normal,A vector perpendicular to a surface at a specified location.
+Computer Graphics,What is a projection using parallel viewing rays without perspective foreshortening?,orthographic projection,A projection using parallel viewing rays without perspective foreshortening.
+Computer Graphics,What is a projection in which apparent size varies with distance from the viewer?,perspective projection,A projection in which apparent size varies with distance from the viewer.
+Computer Graphics,What is a representation describing viewing position orientation and projection?,camera model,A representation describing viewing position orientation and projection.
+Computer Graphics,Which term describes generating visual output from scene descriptions geometry materials and lighting?,rendering,Generating visual output from scene descriptions geometry materials and lighting.
+Computer Graphics,Which term describes converting geometric primitives to raster fragments or pixels?,rasterization,Converting geometric primitives to raster fragments or pixels.
+Computer Graphics,What is a rendering approach tracing rays through a scene to evaluate visibility and lighting?,ray tracing,A rendering approach tracing rays through a scene to evaluate visibility and lighting.
+Computer Graphics,What is an image or data pattern sampled to modify the appearance of a surface?,texture map,An image or data pattern sampled to modify the appearance of a surface.
+Computer Graphics,Which term describes associating texture coordinates with geometry to apply surface detail?,texture mapping,Associating texture coordinates with geometry to apply surface detail.
+Computer Graphics,What is a program performing a stage of graphics computation such as vertex transformation or pixel shading?,shader,A program performing a stage of graphics computation such as vertex transformation or pixel shading.
+Computer Graphics,What is a simplified illumination component representing indirect background light?,ambient lighting,A simplified illumination component representing indirect background light.
+Computer Graphics,Which term describes light scattering from a surface in a broadly distributed manner?,diffuse reflection,Light scattering from a surface in a broadly distributed manner.
+Computer Graphics,Which term describes directional reflection contributing to highlight appearance?,specular reflection,Directional reflection contributing to highlight appearance.
+Computer Graphics,What is a buffer recording depth information to determine which surfaces are visible?,depth buffer,A buffer recording depth information to determine which surfaces are visible.
+Computer Graphics,Which term describes techniques reducing visible sampling artifacts such as jagged edges?,anti-aliasing,Techniques reducing visible sampling artifacts such as jagged edges.
+Computer Graphics,Which term describes animation specifying important states at selected times and interpolating intermediate states?,keyframe animation,Animation specifying important states at selected times and interpolating intermediate states.
+Computer Graphics,What is a graphics processing unit supporting highly parallel graphics and related computations?,graphics GPU,A graphics processing unit supporting highly parallel graphics and related computations.
+Data Science,What is an interdisciplinary practice of extracting useful information through data analysis computation and domain knowledge?,data science,An interdisciplinary practice of extracting useful information through data analysis computation and domain knowledge.
+Data Science,What is a recorded example or unit of analysis in a dataset?,observation,A recorded example or unit of analysis in a dataset.
+Data Science,What is a description of the expected variables types and structural constraints?,dataset schema,A description of the expected variables types and structural constraints.
+Data Science,Which term describes documentation describing dataset fields meanings units and allowed values?,data dictionary,Documentation describing dataset fields meanings units and allowed values.
+Data Science,Which term describes information about the origin and history of data?,data provenance,Information about the origin and history of data.
+Data Science,What is a record describing how data moves and changes across processing steps?,data lineage,A record describing how data moves and changes across processing steps.
+Data Science,Which term describes collecting and bringing data from sources into an analytical environment?,data ingestion,Collecting and bringing data from sources into an analytical environment.
+Data Science,Which term describes data organized using a defined schema such as relational tables?,structured data,Data organized using a defined schema such as relational tables.
+Data Science,Which term describes data containing organizational markers without requiring a rigid tabular schema?,semi-structured data,Data containing organizational markers without requiring a rigid tabular schema.
+Data Science,Which term describes data whose information is not represented in a predefined structured format?,unstructured data,Data whose information is not represented in a predefined structured format.
+Data Science,What is a text-based tabular format using delimiters and rules for representing field values?,CSV file,A text-based tabular format using delimiters and rules for representing field values.
+Data Science,What is a classification defining the kind of value and supported operations?,data type,A classification defining the kind of value and supported operations.
+Data Science,Which term describes examining data to understand its structure content and quality characteristics?,data profiling,Examining data to understand its structure content and quality characteristics.
+Data Science,Which term describes initial investigation of data using summaries visualizations and questions about patterns?,exploratory data analysis,Initial investigation of data using summaries visualizations and questions about patterns.
+Data Science,Which term describes summarizing observed historical data to describe what occurred?,descriptive analytics,Summarizing observed historical data to describe what occurred.
+Data Science,Which term describes investigating patterns and evidence to understand potential explanations for observed outcomes?,diagnostic analytics,Investigating patterns and evidence to understand potential explanations for observed outcomes.
+Data Science,Which term describes using data-derived models to estimate unknown or future outcomes?,predictive analytics,Using data-derived models to estimate unknown or future outcomes.
+Data Science,Which term describes evaluating possible actions using models constraints and objectives?,prescriptive analytics,Evaluating possible actions using models constraints and objectives.
+Data Science,What is a defined condition used to check the validity or consistency of information?,data quality rule,A defined condition used to check the validity or consistency of information.
+Data Science,What is a record representing information already represented elsewhere in a dataset?,duplicate record,A record representing information already represented elsewhere in a dataset.
+Data Science,Which term describes estimating or replacing missing values using a specified method?,imputation,Estimating or replacing missing values using a specified method.
+Data Science,Which term describes replacing missing numerical values with the median of appropriate observed values?,median imputation,Replacing missing numerical values with the median of appropriate observed values.
+Data Science,What is a consistent transformation associating category values with target labels or identifiers?,category mapping,A consistent transformation associating category values with target labels or identifiers.
+Data Science,What is an input variable calculated from one or more original variables?,derived feature,An input variable calculated from one or more original variables.
+Data Science,Which term describes transforming raw information into representations suitable for analysis or modeling?,feature extraction,Transforming raw information into representations suitable for analysis or modeling.
+Data Science,Which term describes combining multiple observations into summarized measures?,data aggregation,Combining multiple observations into summarized measures.
+Data Science,What is an operation that computes results separately for defined groups?,grouped calculation,An operation that computes results separately for defined groups.
+Data Science,What is a summary table organizing aggregated data by selected row and column categories?,pivot table,A summary table organizing aggregated data by selected row and column categories.
+Data Science,Which term describes observations indexed in chronological order?,time series,Observations indexed in chronological order.
+Data Science,What is an average calculated over a moving window of consecutive observations?,rolling average,An average calculated over a moving window of consecutive observations.
+Data Science,What is a pattern that repeats at approximately regular calendar or time intervals?,seasonality,A pattern that repeats at approximately regular calendar or time intervals.
+Data Science,What is a persistent tendency for a measured quantity to increase decrease or otherwise change over time?,time-series trend,A persistent tendency for a measured quantity to increase decrease or otherwise change over time.
+Data Science,What is an observation or pattern differing from a defined expectation?,anomaly,An observation or pattern differing from a defined expectation.
+Data Science,What is an interface that summarizes relevant measurements and visualizations for monitoring or analysis?,dashboard,An interface that summarizes relevant measurements and visualizations for monitoring or analysis.
+Data Science,What is a specified measurement used to track progress toward an objective?,key performance indicator,A specified measurement used to track progress toward an objective.
+Data Science,What is a graphical representation that helps communicate information in data?,data visualization,A graphical representation that helps communicate information in data.
+Data Science,What is a collection of colors used to distinguish different groups without implying numeric order?,categorical color scale,A collection of colors used to distinguish different groups without implying numeric order.
+Data Science,What is an ordered progression of colors representing increasing or decreasing numerical values?,sequential color scale,An ordered progression of colors representing increasing or decreasing numerical values.
+Data Science,What is a scale representing values extending in different directions from a meaningful midpoint?,diverging color scale,A scale representing values extending in different directions from a meaningful midpoint.
+Data Science,What is an explanation mapping visual encodings such as colors or symbols to their meanings?,chart legend,An explanation mapping visual encodings such as colors or symbols to their meanings.
+Data Science,What is an interactive document combining executable analysis code with explanation and outputs?,analytical notebook,An interactive document combining executable analysis code with explanation and outputs.
+Data Science,Which term describes analysis that can be repeated from its recorded data code and configuration?,reproducible analysis,Analysis that can be repeated from its recorded data code and configuration.
+Data Science,What is an initial value used to make pseudorandom processes reproducible under the same implementation?,random seed,An initial value used to make pseudorandom processes reproducible under the same implementation.
+Data Science,Which term describes processing data to reduce or remove the possibility of identifying individuals?,data anonymization,Processing data to reduce or remove the possibility of identifying individuals.
+Data Science,What is the source list or mechanism from which a sample is drawn?,sampling frame,The source list or mechanism from which a sample is drawn.
+Data Science,What is a sequence of automated or manual steps that transport and transform data?,data pipeline,A sequence of automated or manual steps that transport and transform data.
+Data Science,What is a repository designed to retain large quantities of data in diverse formats?,data lake,A repository designed to retain large quantities of data in diverse formats.
+Data Science,What is an organized inventory describing available datasets their metadata and access context?,data catalog,An organized inventory describing available datasets their metadata and access context.
+Data Science,Which term describes rules and responsibilities for managing data quality accessibility and appropriate use?,data governance policy,Rules and responsibilities for managing data quality accessibility and appropriate use.
+Data Science,Which term describes observing deployed model behavior and relevant data to identify degradation or other issues?,model monitoring,Observing deployed model behavior and relevant data to identify degradation or other issues.
+Mobile App Development,Which term describes software designed to operate on mobile computing devices?,mobile application,Software designed to operate on mobile computing devices.
+Mobile App Development,What is an application developed for a particular mobile platform using platform-compatible tools?,native mobile app,An application developed for a particular mobile platform using platform-compatible tools.
+Mobile App Development,What is an application designed to share significant code or logic across multiple platforms?,cross-platform app,An application designed to share significant code or logic across multiple platforms.
+Mobile App Development,What is a web application accessed through a mobile browser?,web app on mobile,A web application accessed through a mobile browser.
+Mobile App Development,What is a web application that uses supported browser capabilities to provide app-like experiences?,progressive web app,A web application that uses supported browser capabilities to provide app-like experiences.
+Mobile App Development,What is the visible interactive components through which a user operates a mobile application?,mobile user interface,The visible interactive components through which a user operates a mobile application.
+Mobile App Development,Which term describes user interaction using contacts and gestures on a touch-sensitive display?,touch interaction,User interaction using contacts and gestures on a touch-sensitive display.
+Mobile App Development,What is a brief touch used to activate or select a screen control?,tap gesture,A brief touch used to activate or select a screen control.
+Mobile App Development,What is a touch movement commonly used to navigate or reveal content?,swipe gesture,A touch movement commonly used to navigate or reveal content.
+Mobile App Development,What is a gesture involving changes in distance between two touch points?,pinch gesture,A gesture involving changes in distance between two touch points.
+Mobile App Development,What is the physical alignment of a device display commonly portrait or landscape?,mobile screen orientation,The physical alignment of a device display commonly portrait or landscape.
+Mobile App Development,What is a layout that adapts its structure to available display space?,responsive mobile layout,A layout that adapts its structure to available display space.
+Mobile App Development,What is a structure tracking screens in their order of navigation for returning to previous screens?,navigation stack,A structure tracking screens in their order of navigation for returning to previous screens.
+Mobile App Development,What is a control near the bottom of a screen for switching between primary destinations?,bottom navigation bar,A control near the bottom of a screen for switching between primary destinations.
+Mobile App Development,What is a region presenting context-specific actions and navigation controls?,app toolbar,A region presenting context-specific actions and navigation controls.
+Mobile App Development,What is a temporary interface requiring interaction before returning to the underlying screen?,modal dialog,A temporary interface requiring interaction before returning to the underlying screen.
+Mobile App Development,What is an interface control allowing users to enter text?,text input field,An interface control allowing users to enter text.
+Mobile App Development,Which term describes platform-mediated authorization for an app to access specified device capabilities or data?,app permission,Platform-mediated authorization for an app to access specified device capabilities or data.
+Mobile App Development,What is a hardware component measuring conditions or device movement?,device sensor,A hardware component measuring conditions or device movement.
+Mobile App Development,What is a sensor measuring acceleration along one or more axes?,accelerometer,A sensor measuring acceleration along one or more axes.
+Mobile App Development,What is a sensor measuring angular velocity?,gyroscope,A sensor measuring angular velocity.
+Mobile App Development,What is a notification delivered through a service capable of sending messages to registered app instances?,push notification,A notification delivered through a service capable of sending messages to registered app instances.
+Mobile App Development,What is a notification generated or scheduled by an application on the device?,local notification,A notification generated or scheduled by an application on the device.
+Mobile App Development,What is the sequence of states and transitions an application experiences during execution?,app lifecycle,The sequence of states and transitions an application experiences during execution.
+Mobile App Development,What is an application currently receiving primary visible user interaction?,foreground app,An application currently receiving primary visible user interaction.
+Mobile App Development,What is an application that is not the active visible interface but may retain permitted background activity?,background app,An application that is not the active visible interface but may retain permitted background activity.
+Mobile App Development,Which term describes organizing and updating data that controls application behavior and display?,state management,Organizing and updating data that controls application behavior and display.
+Mobile App Development,What is an architectural component exposing presentation state and interactions for a user interface?,view model,An architectural component exposing presentation state and interactions for a user interface.
+Mobile App Development,What is an architectural pattern separating application data presentation and coordination responsibilities?,model-view-controller,An architectural pattern separating application data presentation and coordination responsibilities.
+Mobile App Development,What is an architectural pattern separating data and logic from UI presentation through view-model state?,model-view-viewmodel,An architectural pattern separating data and logic from UI presentation through view-model state.
+Mobile App Development,Which term describes storing information on a device for later use?,local persistence,Storing information on a device for later use.
+Mobile App Development,Which term describes designing an application to provide useful functionality when the network is unavailable?,offline-first design,Designing an application to provide useful functionality when the network is unavailable.
+Mobile App Development,Which term describes stored copies of data kept on the device to reduce repeated retrieval?,local cache,Stored copies of data kept on the device to reduce repeated retrieval.
+Mobile App Development,Which term describes reconciling data between local and remote representations?,sync operation,Reconciling data between local and remote representations.
+Mobile App Development,What is an operation sending data to or retrieving data from a network endpoint?,network request,An operation sending data to or retrieving data from a network endpoint.
+Mobile App Development,What is a visual or programmatic indication that an operation is not complete?,loading state,A visual or programmatic indication that an operation is not complete.
+Mobile App Development,What is an interface displayed when no relevant items are available?,empty state,An interface displayed when no relevant items are available.
+Mobile App Development,What is an interface communicating that an operation failed and describing suitable next steps?,error state,An interface communicating that an operation failed and describing suitable next steps.
+Mobile App Development,Which term describes text or semantics that helps assistive technology identify an interface element?,mobile accessibility label,Text or semantics that helps assistive technology identify an interface element.
+Mobile App Development,What is the area of the screen in which a touch activates a specific control?,touch target,The area of the screen in which a touch activates a specific control.
+Mobile App Development,Which term describes software reproducing aspects of a mobile device environment for development or testing?,emulator,Software reproducing aspects of a mobile device environment for development or testing.
+Mobile App Development,Which term describes testing an application on actual hardware rather than only simulated environments?,physical-device test,Testing an application on actual hardware rather than only simulated environments.
+Mobile App Development,Which term describes tools and libraries provided to develop applications for a mobile environment?,mobile SDK,Tools and libraries provided to develop applications for a mobile environment.
+Mobile App Development,What is a packaged or compiled version of application code and assets?,app build,A packaged or compiled version of application code and assets.
+Mobile App Development,What is an application build intended for development and diagnostic work?,debug build,An application build intended for development and diagnostic work.
+Mobile App Development,What is an application build prepared for distribution under specified production settings?,release build,An application build prepared for distribution under specified production settings.
+Mobile App Development,Which term describes cryptographically signing an application package to support verification of its publisher and integrity?,app signing,Cryptographically signing an application package to support verification of its publisher and integrity.
+Mobile App Development,What is a version-number convention expressing major minor and patch version changes?,semantic versioning,A version-number convention expressing major minor and patch version changes.
+Mobile App Development,Which term describes measurements of an application's resource use responsiveness or execution behavior?,mobile performance profile,Measurements of an application's resource use responsiveness or execution behavior.
+Mobile App Development,Which term describes diagnostic information describing an unexpected application termination?,crash report,Diagnostic information describing an unexpected application termination.

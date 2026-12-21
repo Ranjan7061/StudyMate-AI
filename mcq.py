@@ -1,4 +1,4 @@
-"""Short Python tests. Preserve choice order and raw values for marking."""
+"""Short subject tests. Preserve choice order and raw values for marking."""
 from pathlib import Path
 import random
 import csv
@@ -9,13 +9,37 @@ with Path(__file__).with_name("python_mcq.psv").open(encoding="utf8") as source:
                       explanation=r["explanation"], short=True)
                  for r in csv.DictReader(source,delimiter="|"))
 
-LOOKUP = {(q["subject"], q["question"]):q for q in BANK}
+def subject_banks():
+    groups = {}
+    with Path(__file__).with_name("subject_mcq.csv").open(encoding="utf8") as source:
+        for row in csv.DictReader(source):
+            groups.setdefault(row["subject"], []).append(row)
+    banks = {"Python": BANK}
+    for subject, rows in groups.items():
+        # Stable choices across reruns, downloads and retries.
+        rng = random.Random(subject)
+        positions = [i % 4 for i in range(len(rows))]
+        rng.shuffle(positions)
+        for i, (row, slot) in enumerate(zip(rows, positions)):
+            neighbors = sorted((j for j in range(len(rows)) if j != i),
+                               key=lambda j: abs(i - j))[:10]
+            choices = [rows[j]["correct"] for j in rng.sample(neighbors, 3)]
+            choices.insert(slot, row["correct"])
+            row.update(options=choices, short=True)
+        banks[subject] = tuple(rows)
+    return banks
 
 
-def build(size, rng=None):
-    if size==len(BANK):
-        return list(BANK)
-    return (rng or random).sample(BANK,size)
+BANKS = subject_banks()
+SUBJECTS = ["Python", *sorted(set(BANKS) - {"Python"})]
+LOOKUP = {(q["subject"], q["question"]): q for bank in BANKS.values() for q in bank}
+
+
+def build(size, rng=None, subject="Python"):
+    bank = BANKS[subject]
+    if size == len(bank):
+        return list(bank)
+    return (rng or random).sample(bank, size)
 
 
 def question(st, item, number, key):
@@ -39,15 +63,15 @@ def setup(st):
     return size,st.button("Start Test",type="primary",key="python_start")
 
 
-def written(st):
+def written(st, subject):
     """Short written practice is self-reviewed, separate from objective scores."""
     import secrets
     amount=st.selectbox("Short questions",[5,10],key="written_size")
     st.caption("Write a word or one line per question. Compare your answers after submitting.")
     if st.button("Start Test",type="primary",key="written_start"):
-        st.session_state.written_test={"items":build(amount),"id":secrets.token_hex(8)}
+        st.session_state.written_test={"subject":subject,"items":build(amount, subject=subject),"id":secrets.token_hex(8)}
     test=st.session_state.get("written_test")
-    if not test:
+    if not test or test.get("subject") != subject:
         return
     if "answers" not in test:
         with st.form("write_"+test["id"]):

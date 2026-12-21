@@ -11,9 +11,9 @@ A Python and Streamlit learning app that helps students practise coursework, und
 3. Take an **MCQ & Quiz** set. Retry missed questions and check the **Mistake Notebook** for corrected answers.
 4. Open **Guided practice → Visual binary search** on the dashboard. Explore how a sorted list is narrowed at each comparison.
 
-## Python practice
+## Practice across 20 subjects
 
-Open **MCQ Test** on the dashboard. Pick 5, 10, 20 or 25 random questions, or select 50 for the complete ordered test. Choose A, B, C or D and press **Submit Test**. Review explanations and retry missed questions. Choose **Python · Short answers** for five or ten written prompts with model answers. The **All subjects** option retains the original question bank. For a timer, open **Mock Test** and choose Python basics.
+Open **MCQ Test** on the dashboard. Choose **Subject MCQs** and a subject. Each has 50 questions. Python uses the original test and the other 19 sets use concepts from core_dataset.csv. Pick 5, 10, 20 or 25 random questions, or select 50 for the complete ordered test. Choose A, B, C or D and press **Submit Test**. Review explanations and retry missed questions. Choose **Short answers** for five or ten written prompts with model answers. The **All subjects** option retains the original question bank. For a timer, open **Mock Test** and choose **Subject MCQs** and your subject.
 
 ## How it works
 

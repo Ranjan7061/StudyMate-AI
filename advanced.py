@@ -643,9 +643,10 @@ def revision_page(st,data,core):
 
 def mock_page(st,data,core):
     core.page_header(st,"Mock test","Practice under an optional self-paced time limit, then see corrections and quiz history.","📋")
-    quick=st.selectbox("Test type",["All subjects · Question bank","Python basics · MCQs"],key="mock_source")=="Python basics · MCQs"
+    quick=st.selectbox("Test type",["All subjects · Question bank","Subject MCQs"],key="mock_source")=="Subject MCQs"
     if quick:
-        subject,pool="Python",core.mcq.BANK
+        subject = st.selectbox("Subject", core.mcq.SUBJECTS, key="mock_mcq_subject")
+        pool = core.mcq.BANKS[subject]
     else:
         subject,pool=select_pool(st,data,"mock")
     a,b,c=st.columns(3)
@@ -656,11 +657,12 @@ def mock_page(st,data,core):
     if st.button("Start new mock test",type="primary"):
         if len(pool)<count:st.warning("Not enough questions. Increase the selection or reduce question count.")
         else:
-            quiz=core.mcq.build(count) if quick else core.make_quiz(pool,"All Subjects",count)
+            quiz=core.mcq.build(count, subject=subject) if quick else core.make_quiz(pool,"All Subjects",count)
             if not quiz:st.warning("At least four distinct answers are needed.")
             else: st.session_state.mock_test={"id":secrets.token_hex(8),"items":quiz,"subject":subject,"deadline":time.time()+duration*60 if duration else None,"result":None}
     test=st.session_state.get("mock_test")
-    if not test:return
+    if not test or test["subject"] != subject or bool(test["items"][0].get("short")) != quick:
+        return
     deadline=test["deadline"]
     if deadline and test["result"] is None:
         st.caption("Time remaining at last refresh: "+str(max(0,int(deadline-time.time())//60))+" minutes. On submission, late tests are marked untimed/late.")
